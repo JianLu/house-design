@@ -130,7 +130,7 @@ p.sub{color:var(--mute);margin:0 0 18px}
 </details>
 <section>
 <h3 style="margin:6px 0 6px;font-size:16px">生成设计文档</h3>
-<ol class="steps"><li>在上面选好配色、岛台和灯具，下面的设计文档会自动更新</li><li>选要生成效果图的视角</li><li>点「下载设计文档」存进 03_design/wip_&lt;设计编号&gt;/ 工作文件夹，或点「复制」直接粘贴到 VS Code 的 Copilot 聊天</li><li>对 Copilot 说「按这份设计文档生成效果图」</li></ol>
+<ol class="steps"><li>在上面选好配色、岛台和灯具，下面的设计文档会自动更新</li><li>选要生成效果图的视角</li><li>点「下载设计文档」（文件名统一为 design_spec.md）存进 03_design/&lt;设计名称&gt;/ 工作文件夹，或点「复制」直接粘贴到 VS Code 的 Copilot 聊天</li><li>对 Copilot 说「按这份设计文档生成效果图」</li></ol>
 <div class="row" id="r-views" style="margin:8px 0"><span class="lab">生成视角</span></div>
 <textarea id="prompt" readonly></textarea>
 <div class="pbar"><button id="copy" type="button">复制设计文档</button><button id="dlmd" type="button">下载设计文档 .md</button><span id="copied" style="color:var(--mute);font-size:14px"></span>
@@ -275,12 +275,12 @@ function choices(){const isl=st.island,p=Object.values(PRESETS).find(q=>q[1]===s
   ...(isl==='none'?[]:[['岛台柜体',icn],['岛台台面',ITOP[st.itop][0]+' '+ITOP[st.itop][1]+(st.itop==='oak'||st.itop==='walnut'?'，厚约 1½ in；':'，厚约 1¼ in（3 cm）；')+ITOP[st.itop][3]],['岛台吊灯',PEND[st.pend]+'，灯罩底离地约 68 in']]),
   ['厨房灯','保留现有吸顶 LED'],['餐厅筒灯','超薄 LED 筒灯 '+DL[st.dl]],['餐桌',isl==='A'||isl==='P'?'横放，靠近凸窗':'纵放，居中'],['色温','所有灯统一，例如 3000K，可调光']];}
 function makeDoc(){const id=docId(),vs=st.views,md=[];const tb=(h,rows)=>md.push('| '+h.join(' | ')+' |','|'+h.map(()=>' --- |').join(''),...rows.map(r=>'| '+r.join(' | ')+' |'));
- md.push('# 厨房餐厅改造设计文档：'+id,'','生成于 '+new Date().toLocaleString('zh-CN')+'，来源：方案设计页面','','工作文件夹：03_design/wip_'+id+'/（本文档存为 design_spec_'+id+'.md，效果图也放这里；定稿后改名为 03_design/archive/<日期>_'+id+'/）','','## 1. 房屋布局（实测，生成效果图时不要改）',LAYOUT_FACTS,'','## 2. 设计选择');
+ md.push('# 厨房餐厅改造设计文档：'+id,'','生成于 '+new Date().toLocaleString('zh-CN')+'，来源：方案设计页面','','工作文件夹：03_design/<设计名称>/（例如 design01）。本文档在文件夹里统一存为 design_spec.md，效果图也放在同一个文件夹；定稿后把文件夹移到 03_design/archive/<日期>_<设计名称>/','','## 1. 房屋布局（实测，生成效果图时不要改）',LAYOUT_FACTS,'','## 2. 设计选择');
  tb(['项目','选择'],choices());md.push('','## 3. 岛台与灯具检查');
  if(CLR.length)tb(['项目','结果','标准','说明'],CLR);else md.push('只有「岛台甲」有尺寸检查。');
- md.push('','## 4. 要生成的效果图');tb(['视角','底图','注意','输出文件'],vs.map(v=>[v+' '+VIEWS[v][0],VIEWS[v][2],VIEWS[v][3],'03_design/wip_'+id+'/render_'+v+'_'+VIEWS[v][4]+'.png']));
+ md.push('','## 4. 要生成的效果图');tb(['视角','底图','注意','输出文件'],vs.map(v=>[v+' '+VIEWS[v][0],VIEWS[v][2],VIEWS[v][3],'render_'+v+'_'+VIEWS[v][4]+'.png']));
  md.push('','## 5. Render brief (English)','',makePrompt(),'',...vs.map(v=>'- View '+v+': '+VIEWS[v][1]+'. Edit the base image for this view; keep its camera, perspective and all architecture; change only finishes, furniture and lighting as described above.'));
- md.push('','## 6. 给 Copilot 的说明','','按第 4 节逐张生成：每张用对应底图做编辑。第 1 节的布局不能改，第 2 节是要改的装修。生成后存成表里的文件名，放在工作文件夹里，并加到 03_design/design.html 的「模拟实物图」里。定稿后把工作文件夹改名为 03_design/archive/<日期>_<编号>/，并更新页面里的图片路径。');
+ md.push('','## 6. 给 Copilot 的说明','','按第 4 节逐张生成：每张用对应底图做编辑。第 1 节的布局不能改，第 2 节是要改的装修。生成后按表里的文件名存在本文档所在的工作文件夹里，并加到 03_design/design.html 的「模拟实物图」里。定稿后把工作文件夹改名为 03_design/archive/<日期>_<编号>/，并更新页面里的图片路径。');
  return md.join('\n');}
 const CEN={warmwhite:'warm white',wood:'medium stained wood',cwhite:'creamy off-white',taupe:'taupe',csage:'grayish sage green',greige:'warm greige',sage:'sage green',bluegray:'misty blue-gray',navy:'navy blue'},UEN={white:'warm white',cream:'soft cream',lgray:'light gray',lgreige:'light greige'};
 function makePrompt(){const wc=CEN[st.wc]||COLORS[st.wc][0],up=UEN[st.up]||UPS[st.up][0],hx=COLORS[st.wc][1];return `Photorealistic interior photo of a colonial house, open kitchen and dining room after removing the wall between them, 7.5 ft (90-inch) ceiling, flat white ceiling with one existing flush-mount LED light over the kitchen${st.island==='none'?'':st.pend==='lin'?', one slim linear pendant light over the island':`, ${st.pend==='2'?'two':'three'} small pendant lights over the island`}, and ${st.dl==='2x2'?'four':'six'} slim recessed LED lights in a ${st.dl.replace('x',' by ')} grid over the dining room. No beam or soffit where the wall was removed.
@@ -368,7 +368,7 @@ function showDesign(i){const d=DS[i];if(!d)return;el('dtitle').textContent=d.lab
 el('dsel').addEventListener('change',e=>showDesign(+e.target.value));
 {const i=Math.max(0,DS.findIndex(d=>d.images.length));el('dsel').value=i;showDesign(i);}
 el('show-real').addEventListener('click',()=>{const d=DS[+el('dsel').value];Object.assign(st,IDEF,d?d.settings:{});update();el('status').scrollIntoView({behavior:'smooth',block:'start'});});
-el('dlmd').addEventListener('click',()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([makeDoc()],{type:'text/markdown;charset=utf-8'}));a.download='design_spec_'+docId()+'.md';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1000);});
+el('dlmd').addEventListener('click',()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([makeDoc()],{type:'text/markdown;charset=utf-8'}));a.download='design_spec.md';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1000);});
 el('copy').addEventListener('click',async()=>{const t=el('prompt');try{await navigator.clipboard.writeText(t.value);el('copied').textContent='已复制';}catch(e){t.select();el('copied').textContent='请按 Ctrl+C 复制';}});
 el('mine').addEventListener('change',e=>{const box=el('minebox');box.textContent='';[...e.target.files].forEach(f=>{const fig=document.createElement('figure');const im=document.createElement('img');im.src=URL.createObjectURL(f);im.alt='';const cap=document.createElement('figcaption');cap.textContent=f.name;fig.append(im,cap);box.append(fig);});});
 }

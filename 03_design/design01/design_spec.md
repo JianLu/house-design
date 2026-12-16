@@ -2,7 +2,7 @@
 
 生成于 2026/12/16 18:18:20，来源：方案设计页面
 
-工作文件夹：03_design/design01/（本文档存为 design_spec_design01.md，效果图也放这里；定稿后改名为 03_design/archive/<日期>_design01/）
+工作文件夹：03_design/design01/。本文档在文件夹里统一存为 design_spec.md，效果图也放在同一个文件夹；定稿后把文件夹移到 03_design/archive/<日期>_design01/
 
 ## 1. 房屋布局（实测，生成效果图时不要改）
 - 殖民式住宅一楼。厨房（后）和餐厅（前）之间的非承重墙已拆除，打通成 13 ft × 25 ft 8 in；天花 90 in 平顶，补平后无梁、无下吊
@@ -53,8 +53,8 @@
 ## 4. 要生成的效果图
 | 视角 | 底图 | 注意 | 输出文件 |
 | --- | --- | --- | --- |
-| 1 餐厅看厨房 | 01_current_photos/dining_to_kitchen.jpg | 最左边是白框走廊门洞，紧挨冰箱，中间没有墙；玻璃门在右墙靠后；右墙厨房段没有窗 | 03_design/design01/render_1_dining_to_kitchen.png |
-| 2 厨房入口看餐厅及楼梯 | 03_design/archive/2026-12-16_A_white_floor_no_island/render_A_white_floor_2_kitchen_to_dining_stairs.png（已确认布局）；参考 01_current_photos/kitchen_to_stairs_and_front_door.jpg | 右边是冰箱和紧挨着的门洞，门洞里看到走廊左侧墙上的地下室门；楼梯缩在墙线后面，正门在楼梯底端正对楼梯；凸窗要有角度 | 03_design/design01/render_2_kitchen_to_dining_stairs.png |
+| 1 餐厅看厨房 | 01_current_photos/dining_to_kitchen.jpg | 最左边是白框走廊门洞，紧挨冰箱，中间没有墙；玻璃门在右墙靠后；右墙厨房段没有窗 | render_1_dining_to_kitchen.png |
+| 2 厨房入口看餐厅及楼梯 | 03_design/archive/2026-12-16_A_white_floor_no_island/render_A_white_floor_2_kitchen_to_dining_stairs.png（已确认布局）；参考 01_current_photos/kitchen_to_stairs_and_front_door.jpg | 右边是冰箱和紧挨着的门洞，门洞里看到走廊左侧墙上的地下室门；楼梯缩在墙线后面，正门在楼梯底端正对楼梯；凸窗要有角度 | render_2_kitchen_to_dining_stairs.png |
 
 ## 5. Render brief (English)
 
@@ -71,4 +71,4 @@ Natural daylight, realistic materials, no people, no clutter.
 
 ## 6. 给 Copilot 的说明
 
-按第 4 节逐张生成：每张用对应底图做编辑。第 1 节的布局不能改，第 2 节是要改的装修。生成后存成表里的文件名，放在工作文件夹里，并加到 03_design/design.html 的「模拟实物图」里。定稿后把工作文件夹改名为 03_design/archive/<日期>_<编号>/，并更新页面里的图片路径。
+按第 4 节逐张生成：每张用对应底图做编辑。第 1 节的布局不能改，第 2 节是要改的装修。生成后按表里的文件名存在本文档所在的工作文件夹里，并加到 03_design/design.html 的「模拟实物图」里。定稿后把工作文件夹改名为 03_design/archive/<日期>_<编号>/，并更新页面里的图片路径。
