@@ -10,7 +10,6 @@ window.DESIGNS = [
     settings: { style: 'groove', wc: 'warmwhite', up: 'lgreige', floor: 'limestone', island: 'A', icol: 'white', dl: '2x2', pend: '2', iL: 54, iD: 36, iO: 12, iR: 40, iS: 0 },
     images: [
       ['render_1_dining_to_kitchen.png', '1 餐厅看厨房'],
-      ['render_2_dining_to_kitchen_wide.png', '2 餐厅看厨房（远景）'],
       ['render_3_kitchen_to_dining_stairs.png', '3 厨房玻璃门处看餐厅和楼梯'],
       ['render_4_kitchen_to_stairs_front_door.png', '4 厨房看楼梯和正门']
     ]
@@ -24,7 +23,6 @@ window.DESIGNS = [
     settings: { style: 'frame', wc: 'warmwhite', up: 'lgreige', floor: 'marble', island: 'A', icol: 'white', iL: 54, iD: 36, iO: 12, iR: 42, iS: 0 },
     images: [
       ['render_A_island_A_1_dining_to_kitchen.png', '餐厅看厨房'],
-      ['render_A_island_A_2_dining_to_kitchen_wide.png', '餐厅看厨房（远景，餐桌横放）'],
       ['render_A_island_A_3_kitchen_to_dining_stairs.png', '厨房玻璃门处看餐厅和楼梯']
     ]
   },
@@ -37,7 +35,6 @@ window.DESIGNS = [
     settings: { style: 'frame', wc: 'warmwhite', up: 'lgreige', floor: 'marble', island: 'none', icol: 'white' },
     images: [
       ['render_A_white_floor_1_dining_to_kitchen.png', '餐厅看厨房'],
-      ['render_A_white_floor_2_dining_to_kitchen_wide.png', '餐厅看厨房（远景）'],
       ['render_A_white_floor_3_kitchen_to_dining_stairs.png', '厨房玻璃门处看餐厅和楼梯']
     ]
   }
