@@ -56,7 +56,7 @@
 | 视角 | 底图 | 注意 | 输出文件 |
 | --- | --- | --- | --- |
 | 1 餐厅看厨房 | 01_current_photos/dining_to_kitchen.jpg | 最左边是白框走廊门洞，紧挨冰箱，中间没有墙；玻璃门在右墙靠后；右墙厨房段没有窗 | render_1_dining_to_kitchen.png |
-| 2 厨房入口看餐厅及楼梯 | 03_design/archive/2026-12-16_A_white_floor_no_island/render_A_white_floor_2_kitchen_to_dining_stairs.png（已确认布局）；参考 01_current_photos/kitchen_to_stairs_and_front_door.jpg | 画面里不要出现厨房吸顶灯（它在相机身后上方）；右边是冰箱和紧挨着的门洞，门洞里看到走廊左侧墙上的地下室门；楼梯缩在墙线后面，正门在楼梯底端正对楼梯；凸窗要有角度 | render_2_kitchen_to_dining_stairs.png |
+| 2 厨房入口看餐厅及楼梯 | 03_design/archive/2026-12-16_design01/render_2_kitchen_to_dining_stairs.png（已确认布局，天花上没有吸顶灯）；参考 01_current_photos/kitchen_to_stairs_and_front_door.jpg | 画面里不要出现厨房吸顶灯（它在相机身后上方）；右边是冰箱和紧挨着的门洞，门洞里看到走廊左侧墙上的地下室门；楼梯缩在墙线后面，正门在楼梯底端正对楼梯；凸窗要有角度 | render_2_kitchen_to_dining_stairs.png |
 
 ## 5. Render brief (English)
 
@@ -69,7 +69,7 @@ Kitchen island: 54 in long with a 36-inch-deep countertop, running left-right ac
 Natural daylight, realistic materials, no people, no clutter.
 
 - View 1: from the dining room looking back into the kitchen (black refrigerator and hallway doorway on the left, glass door on the right). Edit the base image for this view; keep its camera, perspective and all architecture; change only finishes, furniture and lighting as described above.
-- View 2: from the kitchen back-right corner at the glass door, looking diagonally toward the dining room, the bay window, the staircase and the front door, refrigerator on the right. Edit the base image for this view; keep its camera, perspective and all architecture; change only finishes, furniture and lighting as described above.
+- View 2: from the kitchen back-right corner at the glass door, looking diagonally toward the dining room, the bay window, the staircase and the front door, refrigerator on the right. The kitchen flush-mount ceiling light is above and behind the camera and must NOT appear anywhere in this image; the only ceiling fixtures visible are the island pendants and the dining-room recessed lights. Edit the base image for this view; keep its camera, perspective and all architecture; change only finishes, furniture and lighting as described above.
 
 ## 6. 给 Copilot 的说明
 
