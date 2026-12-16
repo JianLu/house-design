@@ -87,13 +87,28 @@ p.sub{color:var(--mute);margin:0 0 18px}
 .pbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:8px 0 0}
 .pbar button,.pbar label{font:inherit;font-size:15px;min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--acc);background:var(--card);color:var(--acc);cursor:pointer;display:inline-flex;align-items:center}
 .pbar input[type=file]{position:absolute;opacity:0;width:1px;height:1px}
+#realbox{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px}
+#realbox img{aspect-ratio:4/3;object-fit:cover}
 #minebox{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:14px}
 .steps{margin:0;padding-left:1.3em}.steps li{margin:4px 0}
 </style>
 <h2>模拟实物图</h2>
 <p style="margin:0 0 12px">照片级的效果图用 AI 画图工具（比如 Copilot）生成。上面的 3D 视角用来核对位置，实物图用来感受氛围和配色。</p>
 <div class="real">
-<figure><img src="copilot_4_color_schemes.png" alt="Copilot 生成的四种方案"><figcaption>参考：你之前用 Copilot 生成的四种方案（门窗位置不一定准确）</figcaption></figure>
+<section>
+<h3 style="margin:6px 0 6px;font-size:16px">A 经典暖白方框 + 岛台甲（白色）+ 柔白大理石地面</h3>
+<p style="margin:0 0 10px;color:var(--mute);font-size:15px">暖白方框墙裙、浅灰褐上墙，厨房为白色石纹 LVP，岛台 4.5 ft 横放在原墙位置，白色柜体配白色石英台面，餐厅侧悬挑放两张高脚凳；餐厅用嵌入式筒灯。<button id="show-real" type="button" style="font:inherit;font-size:14px;min-height:36px;padding:0 12px;margin-left:6px;border-radius:8px;border:1px solid var(--acc);background:var(--card);color:var(--acc);cursor:pointer">在上面的 3D 视角里切换到这个方案</button></p>
+<div id="realbox">
+<figure><a href="render_A_island_A_1_dining_to_kitchen.png"><img src="render_A_island_A_1_dining_to_kitchen.png" alt="餐厅看厨房，带岛台" loading="lazy"></a><figcaption>餐厅看厨房</figcaption></figure>
+<figure><a href="render_A_island_A_2_dining_to_kitchen_wide.png"><img src="render_A_island_A_2_dining_to_kitchen_wide.png" alt="餐厅前部看厨房远景，带岛台，餐桌横放" loading="lazy"></a><figcaption>餐厅看厨房（远景，餐桌横放）</figcaption></figure>
+<figure><a href="render_A_island_A_3_kitchen_to_dining_stairs.png"><img src="render_A_island_A_3_kitchen_to_dining_stairs.png" alt="厨房玻璃门处看餐厅和楼梯，带岛台" loading="lazy"></a><figcaption>厨房玻璃门处看餐厅和楼梯</figcaption></figure>
+</div>
+<p style="margin:8px 0 0;color:var(--mute);font-size:13px">AI 生成，点击看大图。岛台位置和通道宽度为示意，施工前以现场测量为准。</p>
+</section>
+<details>
+<summary style="cursor:pointer;color:var(--mute)">更早的参考图：Copilot 生成的四种配色（门窗位置不一定准确）</summary>
+<figure style="margin-top:10px"><img src="copilot_4_color_schemes.png" alt="Copilot 生成的四种方案" loading="lazy"></figure>
+</details>
 <section>
 <h3 style="margin:6px 0 6px;font-size:16px">为当前选中的方案生成实物图</h3>
 <ol class="steps"><li>在上面选好方案，下面的英文提示词会自动更新</li><li>复制后粘贴到 Copilot（或其他 AI 画图工具）生成图片</li><li>把生成的图存进 03_design 文件夹，告诉我，我把它们加进这个页面</li></ol>
@@ -237,6 +252,7 @@ function update(){sync();buildI();wallMat.color.set(UPS[st.up][1]);kfloor.materi
  const pk=Object.values(PRESETS).find(p=>p[1]===st.style&&p[2]===st.wc&&p[3]===st.up);
  el('status').textContent='当前：'+(pk?pk[0]:'自定义')+' · 造型 '+STYLES[st.style]+' · 墙裙 '+COLORS[st.wc][0]+' · 上半墙 '+UPS[st.up][0]+' · 厨房地面 '+FLOORS[st.floor][0]+' · 岛台 '+ISL[st.island];el('prompt').value=makePrompt();}
 update();
+el('show-real').addEventListener('click',()=>{Object.assign(st,{style:'frame',wc:'warmwhite',up:'lgreige',floor:'marble',island:'A',icol:'white'});update();el('status').scrollIntoView({behavior:'smooth',block:'start'});});
 el('copy').addEventListener('click',async()=>{const t=el('prompt');try{await navigator.clipboard.writeText(t.value);el('copied').textContent='已复制';}catch(e){t.select();el('copied').textContent='请按 Ctrl+C 复制';}});
 el('mine').addEventListener('change',e=>{const box=el('minebox');box.textContent='';[...e.target.files].forEach(f=>{const fig=document.createElement('figure');const im=document.createElement('img');im.src=URL.createObjectURL(f);im.alt='';const cap=document.createElement('figcaption');cap.textContent=f.name;fig.append(im,cap);box.append(fig);});});
 }
