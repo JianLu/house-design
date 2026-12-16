@@ -110,7 +110,8 @@ p.sub{color:var(--mute);margin:0 0 18px}
 #realbox{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px}
 #realbox img{aspect-ratio:4/3;object-fit:cover}
 #dsel{font:inherit;font-size:15px;min-height:44px;padding:0 10px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);max-width:100%}
-#dsel:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+#dname{font:inherit;font-size:15px;min-height:44px;padding:0 10px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);width:16em;max-width:100%}
+#dname:focus-visible,#dsel:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 #minebox{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:14px}
 .steps{margin:0;padding-left:1.3em}.steps li{margin:4px 0}
 </style>
@@ -131,6 +132,7 @@ p.sub{color:var(--mute);margin:0 0 18px}
 <section>
 <h3 style="margin:6px 0 6px;font-size:16px">生成设计文档</h3>
 <ol class="steps"><li>在上面选好配色、岛台和灯具，下面的设计文档会自动更新</li><li>选要生成效果图的视角</li><li>点「下载设计文档」（文件名统一为 design_spec.md）存进 03_design/&lt;设计名称&gt;/ 工作文件夹，或点「复制」直接粘贴到 VS Code 的 Copilot 聊天</li><li>对 Copilot 说「按这份设计文档生成效果图」</li></ol>
+<div class="row" style="margin:8px 0 0"><label class="lab" for="dname">设计名称</label><input id="dname" type="text" maxlength="40" placeholder="例如 design02" autocomplete="off"><span style="color:var(--mute);font-size:13px">也用作文件夹名</span></div>
 <div class="row" id="r-views" style="margin:8px 0"><span class="lab">生成视角</span></div>
 <textarea id="prompt" readonly></textarea>
 <div class="pbar"><button id="copy" type="button">复制设计文档</button><button id="dlmd" type="button">下载设计文档 .md</button><span id="copied" style="color:var(--mute);font-size:14px"></span>
@@ -169,7 +171,7 @@ const LAYOUT_FACTS=`- 殖民式住宅一楼。厨房（后）和餐厅（前）�
 - 墙裙高 30 in，连续贯穿厨房和餐厅`;
 let CLR=[];
 const IDEF={iL:54,iD:36,iO:12,iR:42,iS:0};
-const st={style:'bb',wc:'saybrook',up:'whitedove',floor:'limestone',island:'A',icol:'wc',itop:'whiteqz',dl:'2x2',pend:'2',views:[1,2],...IDEF};
+const st={style:'bb',wc:'saybrook',up:'whitedove',floor:'limestone',island:'A',icol:'wc',itop:'whiteqz',dl:'2x2',pend:'2',views:[1,2],name:'',...IDEF};
 const el=id=>document.getElementById(id);
 function btns(row,obj,key,sw){el(row).insertAdjacentHTML('beforeend',Object.entries(obj).map(([k,v])=>`<button data-k="${k}">${sw?`<span class="sw" style="background:${v[2]||v[1]}"></span>`:''}${Array.isArray(v)?v[0]:v}</button>`).join(''));el(row).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(key==='preset'){const p=PRESETS[b.dataset.k];st.style=p[1];st.wc=p[2];st.up=p[3];st.floor=p[4];}else st[key]=b.dataset.k;update();});}
 btns('r-preset',PRESETS,'preset');btns('r-style',STYLES,'style');btns('r-wc',COLORS,'wc',true);btns('r-up',UPS,'up',true);btns('r-floor',FLOORS,'floor',true);btns('r-island',ISL,'island');btns('r-icolor',ICOL,'icol');btns('r-itop',ITOP,'itop',true);btns('r-dl',DL,'dl');btns('r-pend',PEND,'pend');
@@ -275,7 +277,7 @@ function choices(){const isl=st.island,p=Object.values(PRESETS).find(q=>q[1]===s
   ...(isl==='none'?[]:[['岛台柜体',icn],['岛台台面',ITOP[st.itop][0]+' '+ITOP[st.itop][1]+(st.itop==='oak'||st.itop==='walnut'?'，厚约 1½ in；':'，厚约 1¼ in（3 cm）；')+ITOP[st.itop][3]],['岛台吊灯',PEND[st.pend]+'，灯罩底离地约 68 in']]),
   ['厨房灯','保留现有吸顶 LED'],['餐厅筒灯','超薄 LED 筒灯 '+DL[st.dl]],['餐桌',isl==='A'||isl==='P'?'横放，靠近凸窗':'纵放，居中'],['色温','所有灯统一，例如 3000K，可调光']];}
 function makeDoc(){const id=docId(),vs=st.views,md=[];const tb=(h,rows)=>md.push('| '+h.join(' | ')+' |','|'+h.map(()=>' --- |').join(''),...rows.map(r=>'| '+r.join(' | ')+' |'));
- md.push('# 厨房餐厅改造设计文档：'+id,'','生成于 '+new Date().toLocaleString('zh-CN')+'，来源：方案设计页面','','工作文件夹：03_design/<设计名称>/（例如 design01）。本文档在文件夹里统一存为 design_spec.md，效果图也放在同一个文件夹；定稿后把文件夹移到 03_design/archive/<日期>_<设计名称>/','','## 1. 房屋布局（实测，生成效果图时不要改）',LAYOUT_FACTS,'','## 2. 设计选择');
+ const nm=st.name.trim(),fd=nm||'<设计名称>';md.push('# 厨房餐厅改造设计文档：'+(nm||'未命名'),'','- 设计名称：'+(nm||'（未命名，请在方案设计页面填写）'),'- 设计编号：'+id+'（按设计选择自动生成，用来区分版本）','- 生成于 '+new Date().toLocaleString('zh-CN')+'，来源：方案设计页面','','工作文件夹：03_design/'+fd+'/。本文档在文件夹里统一存为 design_spec.md，效果图也放在同一个文件夹；定稿后把文件夹移到 03_design/archive/<日期>_'+fd+'/','','## 1. 房屋布局（实测，生成效果图时不要改）',LAYOUT_FACTS,'','## 2. 设计选择');
  tb(['项目','选择'],choices());md.push('','## 3. 岛台与灯具检查');
  if(CLR.length)tb(['项目','结果','标准','说明'],CLR);else md.push('只有「岛台甲」有尺寸检查。');
  md.push('','## 4. 要生成的效果图');tb(['视角','底图','注意','输出文件'],vs.map(v=>[v+' '+VIEWS[v][0],VIEWS[v][2],VIEWS[v][3],'render_'+v+'_'+VIEWS[v][4]+'.png']));
@@ -354,6 +356,7 @@ function update(){sync();buildI();buildL();wallMat.color.set(UPS[st.up][1]);kflo
  const pk=Object.values(PRESETS).find(p=>p[1]===st.style&&p[2]===st.wc&&p[3]===st.up);
  el('status').textContent='当前：'+(pk?pk[0]:'自定义')+' · 造型 '+STYLES[st.style]+' · 墙裙 '+COLORS[st.wc][0]+' · 上半墙 '+UPS[st.up][0]+' · 厨房地面 '+FLOORS[st.floor][0]+' · 岛台 '+ISL[st.island]+(st.island==='A'?` ${st.iL}×${st.iD} in`:'')+' · 餐厅筒灯 '+DL[st.dl]+(st.island==='none'?'':' · '+PEND[st.pend]);el('prompt').value=makeDoc();}
 update();
+el('dname').addEventListener('input',e=>{st.name=e.target.value;el('prompt').value=makeDoc();});
 el('r-views').insertAdjacentHTML('beforeend',Object.entries(VIEWS).map(([k,v])=>`<button data-k="${k}">${k} ${v[0]}</button>`).join(''));
 function syncV(){el('r-views').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',st.views.includes(+b.dataset.k)));}
 el('r-views').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const k=+b.dataset.k,i=st.views.indexOf(k);if(i>=0){if(st.views.length>1)st.views.splice(i,1);}else{st.views.push(k);st.views.sort();}syncV();el('prompt').value=makeDoc();});
@@ -367,7 +370,7 @@ function showDesign(i){const d=DS[i];if(!d)return;el('dtitle').textContent=d.lab
  el('dnote').textContent=(d.status==='wip'?'进行中 · ':'存档 · ')+'文件夹 03_design/'+d.folder+'。AI 生成，点击看大图。岛台位置和通道宽度为示意，施工前以现场测量为准。';}
 el('dsel').addEventListener('change',e=>showDesign(+e.target.value));
 {const i=Math.max(0,DS.findIndex(d=>d.images.length));el('dsel').value=i;showDesign(i);}
-el('show-real').addEventListener('click',()=>{const d=DS[+el('dsel').value];Object.assign(st,IDEF,d?d.settings:{});update();el('status').scrollIntoView({behavior:'smooth',block:'start'});});
+el('show-real').addEventListener('click',()=>{const d=DS[+el('dsel').value];Object.assign(st,IDEF,d?d.settings:{});if(d&&d.status==='wip'){st.name=d.name||d.id;el('dname').value=st.name;}update();el('status').scrollIntoView({behavior:'smooth',block:'start'});});
 el('dlmd').addEventListener('click',()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([makeDoc()],{type:'text/markdown;charset=utf-8'}));a.download='design_spec.md';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1000);});
 el('copy').addEventListener('click',async()=>{const t=el('prompt');try{await navigator.clipboard.writeText(t.value);el('copied').textContent='已复制';}catch(e){t.select();el('copied').textContent='请按 Ctrl+C 复制';}});
 el('mine').addEventListener('change',e=>{const box=el('minebox');box.textContent='';[...e.target.files].forEach(f=>{const fig=document.createElement('figure');const im=document.createElement('img');im.src=URL.createObjectURL(f);im.alt='';const cap=document.createElement('figcaption');cap.textContent=f.name;fig.append(im,cap);box.append(fig);});});

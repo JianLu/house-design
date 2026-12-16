@@ -2,6 +2,7 @@
 window.DESIGNS = [
   {
     id: 'design01',
+    name: 'design01',
     status: 'wip',
     label: '进行中 design01：A 暖白方框墙裙 + 暖石灰石地面 + 海军蓝岛台 54×36 配橡木台面 + 2 玻璃吊灯 + 2×2 筒灯',
     folder: 'design01',
