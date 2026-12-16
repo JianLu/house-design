@@ -3,10 +3,10 @@ window.DESIGNS = [
   {
     id: 'design01',
     name: 'design01',
-    status: 'wip',
-    label: '进行中 design01：A 暖白方框墙裙 + 暖石灰石地面 + 海军蓝岛台 54×36 配橡木台面 + 2 玻璃吊灯 + 2×2 筒灯',
-    folder: 'design01',
-    spec: 'design01/design_spec.md',
+    status: 'archive',
+    label: '存档 2026-12-16：design01 A 暖白方框墙裙 + 暖石灰石地面 + 海军蓝岛台 54×36 配橡木台面 + 2 玻璃吊灯 + 2×2 筒灯',
+    folder: 'archive/2026-12-16_design01',
+    spec: 'archive/2026-12-16_design01/design_spec.md',
     desc: '暖白方框墙裙、浅灰褐上墙，厨房暖石灰石 LVP；岛台 54×36 in 横放在原墙线，海军蓝柜体配橡木实木（butcher block）台面，2 个高脚凳；岛台上 2 盏透明玻璃吊灯，餐厅 2×2 筒灯，厨房保留吸顶灯。',
     settings: { style: 'frame', wc: 'warmwhite', up: 'lgreige', floor: 'limestone', island: 'A', icol: 'navy', itop: 'oak', dl: '2x2', pend: '2', iL: 54, iD: 36, iO: 12, iR: 42, iS: 0 },
     images: [
