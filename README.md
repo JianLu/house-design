@@ -1,0 +1,10 @@
+# 厨房餐厅改造 / Kitchen & Dining Renovation
+
+在线查看（GitHub Pages）：https://jianlu.github.io/house-design/
+
+| 文件夹 | 内容 |
+| --- | --- |
+| [01_current_photos](01_current_photos) | 现状照片 |
+| [02_layout](02_layout) | 平面图、立面图、[3D 布局模型](02_layout/layout_3d_model.html)、[布局说明](02_layout/layout_notes.md) |
+| [03_design](03_design) | [方案设计](03_design/design.html)页面和效果图 |
+| 04_materials_and_quotes | 材料与报价（待补充） |

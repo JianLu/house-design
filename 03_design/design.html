@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>墙面与墙裙方案</title>
+<title>方案设计</title>
 <meta name="claude:search" content="厨房和餐厅打通后的墙面与墙裙设计方案对比页。用简化的3D模型同时显示四个室内视角，可切换预设方案，或单独调整墙裙造型、墙裙颜色和上半墙颜色。类似室内配色可视化工具。">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#f6f4f0,#17171a);--ink:light-dark(#1d1d1f,#ececec);--mute:light-dark(#5d5b57,#a8a6a2);--line:light-dark(#dcd8d0,#33333a);--card:light-dark(#ffffff,#202024);--acc:#b3572a}
@@ -19,7 +19,7 @@ p.sub{color:var(--mute);margin:0 0 18px}
 </head>
 <body>
 <main>
-<h1>墙面与墙裙方案对比</h1>
+<h1>方案设计</h1>
 <p class="sub">厨房地面统一为暖调浅石纹 LVP，餐厅保留红橡木。墙纸去掉，上半墙重新刷漆；墙裙高约 32"，门窗框刷白。颜色为屏幕近似，品牌色号的实际效果一定以实物色卡为准。</p>
 
 <style>
@@ -93,10 +93,10 @@ p.sub{color:var(--mute);margin:0 0 18px}
 <h2>模拟实物图</h2>
 <p style="margin:0 0 12px">照片级的效果图用 AI 画图工具（比如 Copilot）生成。上面的 3D 视角用来核对位置，实物图用来感受氛围和配色。</p>
 <div class="real">
-<figure><img src="copilot.jpg" alt="Copilot 生成的四种方案" onerror="if(!this.dataset.f){this.dataset.f=1;this.src='Copilot_四种配色方案.png'}"><figcaption>参考：你之前用 Copilot 生成的四种方案（门窗位置不一定准确）</figcaption></figure>
+<figure><img src="copilot_4_color_schemes.png" alt="Copilot 生成的四种方案"><figcaption>参考：你之前用 Copilot 生成的四种方案（门窗位置不一定准确）</figcaption></figure>
 <section>
 <h3 style="margin:6px 0 6px;font-size:16px">为当前选中的方案生成实物图</h3>
-<ol class="steps"><li>在上面选好方案，下面的英文提示词会自动更新</li><li>复制后粘贴到 Copilot（或其他 AI 画图工具）生成图片</li><li>把生成的图存进 03_设计方案 文件夹，告诉我，我把它们加进这个页面</li></ol>
+<ol class="steps"><li>在上面选好方案，下面的英文提示词会自动更新</li><li>复制后粘贴到 Copilot（或其他 AI 画图工具）生成图片</li><li>把生成的图存进 03_design 文件夹，告诉我，我把它们加进这个页面</li></ol>
 <textarea id="prompt" readonly></textarea>
 <div class="pbar"><button id="copy" type="button">复制提示词</button><span id="copied" style="color:var(--mute);font-size:14px"></span>
 <label for="mine">临时预览我生成的图</label><input id="mine" type="file" accept="image/*" multiple></div>
