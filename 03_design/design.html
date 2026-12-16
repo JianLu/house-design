@@ -108,6 +108,8 @@ p.sub{color:var(--mute);margin:0 0 18px}
 .pbar input[type=file]{position:absolute;opacity:0;width:1px;height:1px}
 #realbox{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px}
 #realbox img{aspect-ratio:4/3;object-fit:cover}
+#dsel{font:inherit;font-size:15px;min-height:44px;padding:0 10px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);max-width:100%}
+#dsel:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 #minebox{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:14px}
 .steps{margin:0;padding-left:1.3em}.steps li{margin:4px 0}
 </style>
@@ -115,14 +117,11 @@ p.sub{color:var(--mute);margin:0 0 18px}
 <p style="margin:0 0 12px">照片级的效果图用 AI 画图工具（比如 Copilot）生成。上面的 3D 视角用来核对位置，实物图用来感受氛围和配色。</p>
 <div class="real">
 <section>
-<h3 style="margin:6px 0 6px;font-size:16px">A 经典暖白方框 + 岛台甲（白色）+ 柔白大理石地面</h3>
-<p style="margin:0 0 10px;color:var(--mute);font-size:15px">暖白方框墙裙、浅灰褐上墙，厨房为白色石纹 LVP，岛台 4.5 ft 横放在原墙位置，白色柜体配白色石英台面，餐厅侧悬挑放两张高脚凳；餐厅用嵌入式筒灯。<button id="show-real" type="button" style="font:inherit;font-size:14px;min-height:36px;padding:0 12px;margin-left:6px;border-radius:8px;border:1px solid var(--acc);background:var(--card);color:var(--acc);cursor:pointer">在上面的 3D 视角里切换到这个方案</button></p>
-<div id="realbox">
-<figure><a href="archive/2026-12-16_A_island_A_54in/render_A_island_A_1_dining_to_kitchen.png"><img src="archive/2026-12-16_A_island_A_54in/render_A_island_A_1_dining_to_kitchen.png" alt="餐厅看厨房，带岛台" loading="lazy"></a><figcaption>餐厅看厨房</figcaption></figure>
-<figure><a href="archive/2026-12-16_A_island_A_54in/render_A_island_A_2_dining_to_kitchen_wide.png"><img src="archive/2026-12-16_A_island_A_54in/render_A_island_A_2_dining_to_kitchen_wide.png" alt="餐厅前部看厨房远景，带岛台，餐桌横放" loading="lazy"></a><figcaption>餐厅看厨房（远景，餐桌横放）</figcaption></figure>
-<figure><a href="archive/2026-12-16_A_island_A_54in/render_A_island_A_3_kitchen_to_dining_stairs.png"><img src="archive/2026-12-16_A_island_A_54in/render_A_island_A_3_kitchen_to_dining_stairs.png" alt="厨房玻璃门处看餐厅和楼梯，带岛台" loading="lazy"></a><figcaption>厨房玻璃门处看餐厅和楼梯</figcaption></figure>
-</div>
-<p style="margin:8px 0 0;color:var(--mute);font-size:13px">AI 生成，点击看大图。岛台位置和通道宽度为示意，施工前以现场测量为准。</p>
+<div class="row" style="margin:0 0 8px"><label class="lab" for="dsel">选择设计</label><select id="dsel"></select></div>
+<h3 id="dtitle" style="margin:6px 0 6px;font-size:16px"></h3>
+<p style="margin:0 0 10px;color:var(--mute);font-size:15px"><span id="ddesc"></span><button id="show-real" type="button" style="font:inherit;font-size:14px;min-height:36px;padding:0 12px;margin-left:6px;border-radius:8px;border:1px solid var(--acc);background:var(--card);color:var(--acc);cursor:pointer">在上面的 3D 视角里切换到这个方案</button></p>
+<div id="realbox"></div>
+<p id="dnote" style="margin:8px 0 0;color:var(--mute);font-size:13px"></p>
 </section>
 <details>
 <summary style="cursor:pointer;color:var(--mute)">更早的参考图：Copilot 生成的四种配色（门窗位置不一定准确）</summary>
@@ -141,6 +140,7 @@ p.sub{color:var(--mute);margin:0 0 18px}
 </div>
 </main>
 
+<script src="designs.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 {
@@ -358,7 +358,14 @@ el('r-views').addEventListener('click',e=>{const b=e.target.closest('button');if
 syncV();el('prompt').value=makeDoc();
 let rq=0;for(const k in IDEF)el('i-'+k).addEventListener('input',e=>{st[k]=+e.target.value;if(!rq)rq=requestAnimationFrame(()=>{rq=0;update();});});
 el('i-reset').addEventListener('click',()=>{Object.assign(st,IDEF);update();});
-el('show-real').addEventListener('click',()=>{Object.assign(st,{style:'frame',wc:'warmwhite',up:'lgreige',floor:'marble',island:'A',icol:'white'},IDEF);update();el('status').scrollIntoView({behavior:'smooth',block:'start'});});
+const DS=window.DESIGNS||[];const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+el('dsel').innerHTML=DS.map((d,i)=>`<option value="${i}">${esc(d.label)}</option>`).join('');
+function showDesign(i){const d=DS[i];if(!d)return;el('dtitle').textContent=d.label;el('ddesc').textContent=d.desc;
+ el('realbox').innerHTML=d.images.length?d.images.map(([f,c])=>{const p=d.folder+'/'+f;return `<figure><a href="${esc(p)}"><img src="${esc(p)}" alt="${esc(c)}" loading="lazy"></a><figcaption>${esc(c)}</figcaption></figure>`;}).join(''):'<p style="margin:0;color:var(--mute)">这个设计还没有效果图。'+(d.spec?`设计文档：<a href="${esc(d.spec)}">${esc(d.spec.split('/').pop())}</a>，`:'')+'让 Copilot 按设计文档生成。</p>';
+ el('dnote').textContent=(d.status==='wip'?'进行中 · ':'存档 · ')+'文件夹 03_design/'+d.folder+'。AI 生成，点击看大图。岛台位置和通道宽度为示意，施工前以现场测量为准。';}
+el('dsel').addEventListener('change',e=>showDesign(+e.target.value));
+{const i=Math.max(0,DS.findIndex(d=>d.images.length));el('dsel').value=i;showDesign(i);}
+el('show-real').addEventListener('click',()=>{const d=DS[+el('dsel').value];Object.assign(st,IDEF,d?d.settings:{});update();el('status').scrollIntoView({behavior:'smooth',block:'start'});});
 el('dlmd').addEventListener('click',()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([makeDoc()],{type:'text/markdown;charset=utf-8'}));a.download='design_spec_'+docId()+'.md';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1000);});
 el('copy').addEventListener('click',async()=>{const t=el('prompt');try{await navigator.clipboard.writeText(t.value);el('copied').textContent='已复制';}catch(e){t.select();el('copied').textContent='请按 Ctrl+C 复制';}});
 el('mine').addEventListener('change',e=>{const box=el('minebox');box.textContent='';[...e.target.files].forEach(f=>{const fig=document.createElement('figure');const im=document.createElement('img');im.src=URL.createObjectURL(f);im.alt='';const cap=document.createElement('figcaption');cap.textContent=f.name;fig.append(im,cap);box.append(fig);});});
