@@ -20,7 +20,7 @@ p.sub{color:var(--mute);margin:0 0 18px}
 <body>
 <main>
 <h1>方案设计</h1>
-<p class="sub">厨房地面统一为暖调浅石纹 LVP，餐厅保留红橡木。墙纸去掉，上半墙重新刷漆；墙裙高约 32"，门窗框刷白。颜色为屏幕近似，品牌色号的实际效果一定以实物色卡为准。</p>
+<p class="sub">厨房地面统一为暖调浅石纹 LVP，餐厅保留红橡木。墙纸去掉，上半墙重新刷漆；墙裙高 30"，门窗框刷白。颜色为屏幕近似，品牌色号的实际效果一定以实物色卡为准。</p>
 
 <style>
 .ctl{display:grid;gap:10px;margin-bottom:16px}
@@ -62,7 +62,7 @@ p.sub{color:var(--mute);margin:0 0 18px}
 </style>
 <h2>四个预设方案</h2>
 <div class="notes">
-<section><h3>A 经典暖白方框</h3><p class="tag">最亮 · 最百搭</p><p>暖白方框墙裙配浅灰褐上墙，跟白橱柜连成一体。7 ft 天花下最显空间，是最不容易出错的选择。</p></section>
+<section><h3>A 经典暖白方框</h3><p class="tag">最亮 · 最百搭</p><p>暖白方框墙裙配浅灰褐上墙，跟白橱柜连成一体。7.5 ft 天花下最显空间，是最不容易出错的选择。</p></section>
 <section><h3>B 鼠尾草绿竖条</h3><p class="tag">有个性 · 配橡木最好</p><p>绿色竖条墙裙配暖白上墙，跟橙黄的橡木和暖色石纹地面最协调，有温暖的农舍或殖民式味道。默认用 BM Saybrook Sage 配 BM White Dove；也可换成 Clary Sage、October Mist 或 Evergreen Fog 比较。</p></section>
 <section><h3>C 暖灰褐方框</h3><p class="tag">耐脏 · 低调</p><p>介于白和彩色之间，有狗、有孩子的家里最省心。效果比较安静，适合以后靠家具和软装出彩。</p></section>
 <section><h3>D 现有木板直接刷</h3><p class="tag">最省钱 · 最快</p><p>不贴面、不加线条，只上封闭底漆再刷雾蓝灰。可以看到厨房和餐厅两段造型还是不同，这就是只刷漆的效果。</p></section>
@@ -141,7 +141,7 @@ const renderer=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:tru
 renderer.setSize(1280,720,false);renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
 const scene=new THREE.Scene();scene.background=new THREE.Color(0xeeeae4);
 scene.add(new THREE.HemisphereLight(0xfffaf2,0x9a8a74,0.5));
-function plight(x,z){const l=new THREE.PointLight(0xfff1dc,0.34,0,1);l.position.set(x,6.55,z);l.castShadow=true;l.shadow.mapSize.set(1024,1024);l.shadow.bias=-0.004;l.shadow.radius=4;l.shadow.camera.near=0.1;l.shadow.camera.far=40;scene.add(l);}
+function plight(x,z){const l=new THREE.PointLight(0xfff1dc,0.34,0,1);l.position.set(x,7.05,z);l.castShadow=true;l.shadow.mapSize.set(1024,1024);l.shadow.bias=-0.004;l.shadow.radius=4;l.shadow.camera.near=0.1;l.shadow.camera.far=40;scene.add(l);}
 plight(6.5,5);plight(6.5,19);
 function spot(x,y,z,tx,tz,i){const l=new THREE.SpotLight(0xf4f7ff,i,40,0.9,0.7,1);l.position.set(x,y,z);l.target.position.set(tx,0,tz);scene.add(l,l.target);}
 spot(6.5,5.5,32,6.5,19,0.32);spot(5,5.5,-6,5,5,0.22);spot(19,5,23,6,23,0.18);
@@ -161,52 +161,52 @@ function box(x0,x1,y0,y1,z0,z1,c,g){const m=new THREE.Mesh(new THREE.BoxGeometry
 const glassMat=new THREE.MeshBasicMaterial({color:0xe6eef4});
 const lampMat=new THREE.MeshBasicMaterial({color:0xfff6e4});
 const wallMat=new THREE.MeshStandardMaterial({color:0xf3efe7,roughness:0.95});
-const T=0.35,HT=7,DH=6.7,WH=2.67;
+const T=0.35,HT=7.5,DH=6.7,WH=2.5;
 const WHITE=0xf7f6f2,TRIM=0xf6f5f0,CT=0xbdb6a8,DOOR=0x9a5b2e,LINE=0x9c9a94,STAIR=0xa8642e;
 function floor(x0,x1,z0,z1,t,size){const m=box(x0,x1,-0.05,0,z0,z1,new THREE.MeshStandardMaterial({map:texFor(t,x1-x0,z1-z0,size),roughness:0.6}));m.castShadow=false;return m;}
-const kfloor=floor(0,13,0,12.05,makeStone('limestone'),6);
-floor(0,13,12.05,26,oakTex,8);
-floor(-3.4,-T,11,26,oakTex,8);
+const kfloor=floor(0,13,0,12.67,makeStone('limestone'),6);
+floor(0,13,12.67,25.67,oakTex,8);
+floor(-3.4,-T,9.83,25.67,oakTex,8);
 const glass=(...a)=>{const m=box(...a,glassMat);m.castShadow=false;return m;};
-box(-T,13+T,HT,HT+0.1,-T,26+T,0xfbfaf8);
+box(-T,13+T,HT,HT+0.1,-T,25.67+T,0xfbfaf8);
 [[5,5],[5,19]].forEach(([_,z])=>{const m=box(5.7,7.3,HT-0.14,HT,z-0.8,z+0.8,lampMat);m.castShadow=false;});
 box(-T,13+T,0,HT,-T,0,wallMat);
-box(-T,13+T,0,HT,26,26+T,wallMat);
-box(13,13+T,0,HT,0,26,wallMat);
-box(-T,0,0,HT,0,9.6,wallMat);box(-T,0,DH,HT,9.6,11.9,wallMat);
-box(-T,0,0,HT,11.9,18.5,wallMat);box(-T,0,0,HT,25.7,26,wallMat);
-box(-3.7,-3.4,0,HT,11,26,wallMat);
-box(3.3,9.7,2.75,6.6,25.86,25.9,TRIM);glass(3.5,9.5,2.95,6.4,25.84,25.88);
-for(const x of[5.5,7.5])box(x-0.05,x+0.05,2.95,6.4,25.8,25.84,TRIM);box(3.5,9.5,4.65,4.73,25.8,25.84,TRIM);
-box(12.88,12.92,2.7,6.5,21.3,24.7,TRIM);glass(12.86,12.9,2.9,6.3,21.5,24.5);box(12.82,12.86,4.56,4.64,21.5,24.5,TRIM);
+box(-T,13+T,0,HT,25.67,25.67+T,wallMat);
+box(13,13+T,0,HT,0,25.67,wallMat);
+box(-T,0,0,HT,0,9.95,wallMat);box(-T,0,DH,HT,9.95,12.5,wallMat);
+box(-T,0,0,HT,12.5,18.67,wallMat);box(-T,0,0,HT,25.37,25.67,wallMat);
+box(-3.7,-3.4,0,HT,9.83,25.67,wallMat);
+box(2,11,2.75,6.6,25.53,25.57,TRIM);glass(2.2,10.8,2.95,6.4,25.51,25.55);
+for(const x of[4.3,8.7])box(x-0.05,x+0.05,2.95,6.4,25.47,25.51,TRIM);box(2.2,10.8,4.65,4.73,25.47,25.51,TRIM);
+box(12.88,12.92,2.5,6.83,18,21.08,TRIM);glass(12.86,12.9,2.67,6.67,18.17,20.91);box(12.82,12.86,4.63,4.71,18.17,20.91,TRIM);
 box(3.3,6.8,3.4,6.5,0.02,0.05,TRIM);glass(3.5,6.6,3.6,6.3,0.05,0.08);box(3.5,6.6,4.9,4.98,0.08,0.11,TRIM);
-box(12.88,12.95,0,6.95,0.85,4.15,TRIM);
-box(12.85,12.92,0,DH,1.1,3.9,DOOR);glass(12.8,12.85,3.6,6.1,1.4,3.6);
+box(12.88,12.95,0,6.95,2.5,5.67,TRIM);
+box(12.85,12.92,0,DH,2.75,5.42,DOOR);glass(12.8,12.85,3.6,6.1,3.05,5.12);
 box(0,9.6,0.35,3,0,2,WHITE);box(0,9.6,0,0.35,0,1.8,0x6f6b64);box(0,9.7,3,3.12,0,2.1,CT);
 for(let x=3.4;x<9.6;x+=1.5)box(x-0.015,x+0.015,0.4,2.95,2,2.02,LINE);box(0,9.6,2.45,2.48,2,2.02,LINE);
 box(4.3,5.8,3.02,3.13,0.4,1.6,0x8a8a8a);
-box(9.6,12.2,0,6.6,0,2,WHITE);box(10.89,10.91,0.1,6.5,2,2.02,LINE);
+box(9.6,12.2,0,6.6,0,2.5,WHITE);box(10.89,10.91,0.1,6.5,2.5,2.52,LINE);
 box(6.8,9.6,4.6,6.6,0,1.1,WHITE);box(8.19,8.21,4.65,6.55,1.1,1.12,LINE);
 box(0,3.4,4.6,6.6,0,1.1,WHITE);
 box(0,1.1,4.6,6.6,1.1,3,WHITE);
 box(0,1.1,5.5,6.6,3,5.5,WHITE);
 box(0,1.7,5.05,5.5,3,5.5,0x9c9c98);
-box(0,1.1,4.6,6.6,5.5,6.6,WHITE);
+box(0,1.1,4.6,6.6,5.5,6.83,WHITE);
 box(1.68,1.72,4.65,6.55,1.1,1.13,LINE);box(1.1,1.13,4.65,6.55,2.04,2.08,LINE);box(1.1,1.13,4.65,6.55,6.03,6.07,LINE);
 box(0,2,0.35,3,2,3,WHITE);box(0,1.8,0,0.35,2,3,0x6f6b64);box(0,2.1,3,3.12,2,3,CT);
 box(0,2.1,0,3.1,3,5.5,0xb4b4b0);box(0,2.1,3.1,3.14,3,5.5,0x222222);
-box(0,2,0.35,3,5.5,6.6,WHITE);box(0,1.8,0,0.35,5.5,6.6,0x6f6b64);box(0,2.1,3,3.12,5.5,6.6,CT);
+box(0,2,0.35,3,5.5,6.83,WHITE);box(0,1.8,0,0.35,5.5,6.83,0x6f6b64);box(0,2.1,3,3.12,5.5,6.83,CT);
 box(2,2.02,0.4,2.95,2.04,2.06,LINE);box(2,2.02,0.4,2.95,6.04,6.06,LINE);
-box(0,2.6,0,5.8,6.6,9.4,0x1c1c1c);
-box(0,2,6,6.8,6.6,9.4,WHITE);
+box(0.4,3,0,5.8,6.83,9.83,0x1c1c1c);
+box(0,2,6,6.8,6.83,9.83,WHITE);
 for(let i=0;i<11;i++){box(-3.4,-0.4,0,0.7*(i+1),22.4-(i+1)*0.9,22.4-i*0.9,STAIR);}
 box(-0.45,-0.3,0,0.7,13,22.4,TRIM);
 box(-0.6,-0.2,0,3.8,22.0,22.4,0x5a3a22);
 const rail=new THREE.Mesh(new THREE.BoxGeometry(0.14,0.14,Math.hypot(2.96,3.8)),mat(0x5a3a22));rail.position.set(-0.4,4.58,20.3);rail.rotation.x=Math.atan2(2.96,3.8);rail.castShadow=true;scene.add(rail);
 for(let i=1;i<5;i++){const z=22.4-i*0.9-0.45;box(-0.45,-0.35,0.7*(i+1),3.1+(22.2-z)*(2.96/3.8),z-0.05,z+0.05,TRIM);}
-box(-3.4,-0.4,0,DH,26,26.15,0x3a2a20);
+box(-3.4,-0.4,0,DH,25.67,25.82,0x3a2a20);
 
-const SEG=[{a:'x',p:13,n:-1,u0:4.15,u1:12.15,k:'kit'},{a:'x',p:13,n:-1,u0:12.15,u1:21.3,k:'din'},{a:'x',p:13,n:-1,u0:21.3,u1:24.7,k:'din',low:true},{a:'x',p:13,n:-1,u0:24.7,u1:26,k:'din'},{a:'x',p:0,n:1,u0:12.05,u1:18.5,k:'din'},{a:'z',p:26,n:-1,u0:0,u1:13,k:'din'}];
+const SEG=[{a:'x',p:13,n:-1,u0:5.67,u1:12.67,k:'kit'},{a:'x',p:13,n:-1,u0:12.67,u1:18,k:'din'},{a:'x',p:13,n:-1,u0:18,u1:21.08,k:'din',low:true},{a:'x',p:13,n:-1,u0:21.08,u1:25.67,k:'din'},{a:'x',p:0,n:1,u0:12.67,u1:18.67,k:'din'},{a:'z',p:25.67,n:-1,u0:0,u1:13,k:'din'}];
 let wg=new THREE.Group();scene.add(wg);
 function pc(s,u0,u1,y0,y1,d0,d1,c){if(s.a==='x'){const xa=s.p+s.n*d0,xb=s.p+s.n*d1;box(Math.min(xa,xb),Math.max(xa,xb),y0,y1,u0,u1,c,wg);}else{const za=s.p+s.n*d0,zb=s.p+s.n*d1;box(u0,u1,y0,y1,Math.min(za,zb),Math.max(za,zb),c,wg);}}
 function buildW(){scene.remove(wg);wg=new THREE.Group();scene.add(wg);
@@ -223,12 +223,12 @@ function buildW(){scene.remove(wg);wg=new THREE.Group();scene.add(wg);
 const V=[['视角1：楼梯口看厨房',[1.4,5,24.6],[8,2.8,0]],['视角2：厨房角看餐厅',[11.6,5,2.6],[4.5,2.8,26]],['视角3：右墙长墙（厨房门到前窗）',[1.3,4.6,3.2],[13,2.2,17]],['视角4：楼梯和正门',[11.5,5,13.5],[-1,3,24]]];
 const EN={frame:'picture-frame (shaker style) wainscoting with applied square moulding panels',bb:'board-and-batten wainscoting with vertical battens about 16 inches apart',groove:'vertical tongue-and-groove beadboard-style wainscoting with narrow V-grooves',paint:'the existing wood panel wainscoting simply painted'};
 const FEN={limestone:'warm beige limestone-look',pearl:'light pearl gray stone-look',marble:'soft white marble-look',travertine:'light travertine-look'};
-function makePrompt(){const wc=COLORS[st.wc][0],up=UPS[st.up][0],hx=COLORS[st.wc][1];return `Photorealistic interior photo of a colonial house, open kitchen and dining room after removing the wall between them, 7 ft ceiling, flat white ceiling with two flush-mount lights. Two views side by side: (1) from the dining room front-left corner looking back toward the kitchen; (2) from the kitchen back-right corner looking toward the dining room front wall.
+function makePrompt(){const wc=COLORS[st.wc][0],up=UPS[st.up][0],hx=COLORS[st.wc][1];return `Photorealistic interior photo of a colonial house, open kitchen and dining room after removing the wall between them, 7.5 ft (90-inch) ceiling, flat white ceiling with two flush-mount lights. Two views side by side: (1) from the dining room front-left corner looking back toward the kitchen; (2) from the kitchen back-right corner looking toward the dining room front wall.
 Kitchen: white raised-panel cabinets; sink under the back-wall window; tall white double-door pantry at the right end of the back wall; wood door with glass panes on the right wall near the back corner; L-shaped run on the left wall with range and hood under upper cabinets, then a black French-door refrigerator, then a doorway.
-Dining room: large window centered on the front wall; a regular window on the right wall near the front; the left wall opens to a staircase with a wood handrail and white balusters, front door visible beyond.
+Dining room: 9 ft wide bay window centered on the front wall; a regular window on the right wall near the front; the left wall opens to a staircase with a wood handrail and white balusters, front door visible beyond.
 Floors: kitchen in ${FEN[st.floor]} LVP, large 18x36 tiles; dining room in honey red oak hardwood; clean straight transition where the wall used to be.
-Walls: continuous 32-inch ${EN[st.style]}, painted ${wc} (approx ${hx}), running along the right wall through both rooms and around the dining room, with a cap rail and matching baseboard; upper walls ${up}; door and window trim white.
-${st.island==='A'?`Kitchen island: 4.5 ft long, where the wall used to be, running left-right across the room (4.5 ft clear from the left-wall doorway and refrigerator, 4 ft walkway to the right wall, which is the main daily path from the side entry door), ${st.icol==='wc'?COLORS[st.wc][0]:{white:'white',wood:'wood-tone',navy:'navy blue'}[st.icol]} cabinets with a white quartz top and 12-inch overhang on the dining side, two counter stools facing the dining room; dining table placed crosswise near the front window.\n`:st.island==='P'?`Kitchen peninsula: 7 ft long, attached to the right wall where the wall used to be and extending left, leaving a 6 ft opening on the left side, ${st.icol==='wc'?COLORS[st.wc][0]:{white:'white',wood:'wood-tone',navy:'navy blue'}[st.icol]} cabinets with a white quartz top and 12-inch overhang on the dining side, three counter stools facing the dining room.\n`:st.island==='B'?`Kitchen island: 6 ft long, parallel to the left-wall cabinet run, white quartz top, three counter stools on the side facing the right wall.\n`:''}Natural daylight, realistic materials, no people, no clutter.`;}
+Walls: continuous 30-inch ${EN[st.style]}, painted ${wc} (approx ${hx}), running along the right wall through both rooms and around the dining room, with a cap rail and matching baseboard; upper walls ${up}; door and window trim white.
+${st.island==='A'?`Kitchen island: 4.5 ft long, where the wall used to be, running left-right across the room (about 5 ft clear in front of the left-wall hallway doorway, 42-inch walkway to the right wall, which is the main daily path from the side entry door), ${st.icol==='wc'?COLORS[st.wc][0]:{white:'white',wood:'wood-tone',navy:'navy blue'}[st.icol]} cabinets with a white quartz top and 12-inch overhang on the dining side, two counter stools facing the dining room; dining table placed crosswise near the front window.\n`:st.island==='P'?`Kitchen peninsula: 7 ft long, attached to the right wall where the wall used to be and extending left, leaving a 6 ft opening on the left side, ${st.icol==='wc'?COLORS[st.wc][0]:{white:'white',wood:'wood-tone',navy:'navy blue'}[st.icol]} cabinets with a white quartz top and 12-inch overhang on the dining side, three counter stools facing the dining room.\n`:st.island==='B'?`Kitchen island: 6 ft long, parallel to the left-wall cabinet run, white quartz top, three counter stools on the side facing the right wall.\n`:''}Natural daylight, realistic materials, no people, no clutter.`;}
 const cam=new THREE.PerspectiveCamera(68,16/9,0.1,300);
 el('grid').innerHTML=V.map((v,i)=>`<figure><img id="im${i}" alt="${v[0]}"><figcaption>${v[0]}</figcaption></figure>`).join('');
 let ig=new THREE.Group();scene.add(ig);
@@ -237,17 +237,17 @@ function buildI(){scene.remove(ig);ig=new THREE.Group();scene.add(ig);const add=
  const stool=(x,z)=>{add([x-0.6,x+0.6,2.05,2.2,z-0.6,z+0.6],STOOL);add([x-0.08,x+0.08,0,2.05,z-0.08,z+0.08],0x333333);add([x-0.45,x+0.45,0.75,0.8,z-0.45,z+0.45],0x333333);};
  const chair=(x,z,bx,bz)=>{add([x-0.7,x+0.7,1.45,1.6,z-0.7,z+0.7],CH);for(const[dx,dz]of[[-0.6,-0.6],[0.6,-0.6],[-0.6,0.6],[0.6,0.6]])add([x+dx-0.05,x+dx+0.05,0,1.45,z+dz-0.05,z+dz+0.05],CH);add([x+bx*0.62-(bx?0.06:0.7),x+bx*0.62+(bx?0.06:0.7),1.6,3.0,z+bz*0.62-(bz?0.06:0.7),z+bz*0.62+(bz?0.06:0.7)],CH);};
  const table=(x0,x1,z0,z1)=>{add([x0,x1,2.4,2.52,z0,z1],TBL);for(const[x,z]of[[x0+0.3,z0+0.3],[x1-0.3,z0+0.3],[x0+0.3,z1-0.3],[x1-0.3,z1-0.3]])add([x-0.09,x+0.09,0,2.4,z-0.09,z+0.09],TBL);};
- if(st.island==='A'){add([4.5,9,0.35,3,10.2,12.2],ic);add([4.6,8.9,0,0.35,10.3,12.1],0x55524c);add([4.4,9.1,3,3.13,10.1,13.2],QZ);
-  for(let x=6;x<9;x+=1.5)add([x-0.015,x+0.015,0.4,2.95,10.18,10.2],0x00000);[5.6,7.9].forEach(x=>stool(x,13.9));
+ if(st.island==='A'){add([5,9.5,0.35,3,10.67,12.67],ic);add([5.1,9.4,0,0.35,10.77,12.57],0x55524c);add([4.9,9.6,3,3.13,10.57,13.67],QZ);
+  for(let x=6.5;x<9.5;x+=1.5)add([x-0.015,x+0.015,0.4,2.95,10.65,10.67],0x000000);[6.1,8.4].forEach(x=>stool(x,14.4));
   table(3.5,9.5,19.6,22.6);[5,8].forEach(x=>{chair(x,18.9,0,-1);chair(x,23.3,0,1);});chair(2.8,21.1,-1,0);chair(10.2,21.1,1,0);}
- else if(st.island==='P'){add([6,13,0.35,3,10.2,12.2],ic);add([6.1,13,0,0.35,10.3,12.1],0x55524c);add([5.9,13,3,3.13,10.1,13.2],QZ);
-  for(let x=7;x<13;x+=1)add([x-0.015,x+0.015,0.4,2.95,10.18,10.2],0x000000);[7.3,9.3,11.3].forEach(x=>stool(x,13.9));
+ else if(st.island==='P'){add([6,13,0.35,3,10.67,12.67],ic);add([6.1,13,0,0.35,10.77,12.57],0x55524c);add([5.9,13,3,3.13,10.57,13.67],QZ);
+  for(let x=7;x<13;x+=1)add([x-0.015,x+0.015,0.4,2.95,10.65,10.67],0x000000);[7.3,9.3,11.3].forEach(x=>stool(x,14.4));
   table(3.5,9.5,19.6,22.6);[5,8].forEach(x=>{chair(x,18.9,0,-1);chair(x,23.3,0,1);});chair(2.8,21.1,-1,0);chair(10.2,21.1,1,0);}
  else{if(st.island==='B'){add([6,8,0.35,3,5.5,11.5],ic);add([6.1,7.9,0,0.35,5.6,11.4],0x55524c);add([5.9,9.0,3,3.13,5.4,11.6],QZ);
   for(let z=6.5;z<11.5;z+=1)add([5.98,6,0.4,2.95,z-0.015,z+0.015],0x000000);[6.5,8.5,10.5].forEach(z=>stool(9.6,z));}
   table(4.85,8.15,16.5,22.5);[18,21].forEach(z=>{chair(4.1,z,-1,0);chair(8.9,z,1,0);});chair(6.5,15.8,0,-1);chair(6.5,23.2,0,1);}
 }
-function update(){sync();buildI();wallMat.color.set(UPS[st.up][1]);kfloor.material.map=texFor(makeStone(st.floor),13,12.05,6);kfloor.material.needsUpdate=true;buildW();
+function update(){sync();buildI();wallMat.color.set(UPS[st.up][1]);kfloor.material.map=texFor(makeStone(st.floor),13,12.67,6);kfloor.material.needsUpdate=true;buildW();
  V.forEach((v,i)=>{cam.position.set(...v[1]);cam.lookAt(...v[2]);cam.updateProjectionMatrix();renderer.render(scene,cam);el('im'+i).src=renderer.domElement.toDataURL('image/jpeg',0.9);});
  const pk=Object.values(PRESETS).find(p=>p[1]===st.style&&p[2]===st.wc&&p[3]===st.up);
  el('status').textContent='当前：'+(pk?pk[0]:'自定义')+' · 造型 '+STYLES[st.style]+' · 墙裙 '+COLORS[st.wc][0]+' · 上半墙 '+UPS[st.up][0]+' · 厨房地面 '+FLOORS[st.floor][0]+' · 岛台 '+ISL[st.island];el('prompt').value=makePrompt();}

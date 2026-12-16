@@ -20,7 +20,7 @@ p.sub{color:var(--mute);margin:0 0 20px}
 <body>
 <main>
 <h1>一楼厨房与餐厅布局模型</h1>
-<p class="sub">原墙已拆除，厨房约 13×12 ft，餐厅约 13×13 ft，天花约 7 ft。示意模型，尺寸为估计值。</p>
+<p class="sub">原墙已拆除。厨房 13 ft × 12 ft 8 in（后墙到原墙线），餐厅 13 × 13 ft，天花 7 ft 6 in。主要尺寸为实测值，其余为估计值。</p>
 
 <style>
 .tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
@@ -61,7 +61,7 @@ p.sub{color:var(--mute);margin:0 0 20px}
 <div class="notes">
 <section><h3>整体</h3><ul>
 <li>主体 34×26 ft 两层殖民式（garrison colonial），前墙二楼悬挑 1 ft</li>
-<li>厨房在后、餐厅在前，宽约 13 ft，总进深 26 ft</li>
+<li>厨房在后、餐厅在前，宽 13 ft，室内总进深约 25 ft 8 in（厨房 12 ft 8 in + 餐厅 13 ft）</li>
 <li>原墙非承重，墙面和天花将补平；无梁</li>
 <li>右侧为 12×20 ft 一层扩建，其右为 22×22 ft 车库</li>
 </ul></section>
@@ -73,8 +73,8 @@ p.sub{color:var(--mute);margin:0 0 20px}
 <li>现有地面为地板革，墙裙为浅木色</li>
 </ul></section>
 <section><h3>餐厅</h3><ul>
-<li>前墙：大窗（实际为凸窗，模型简化为平窗）</li>
-<li>右墙靠前：普通窗</li>
+<li>前墙：凸窗，宽 9 ft（模型简化为平窗）</li>
+<li>右墙靠前：普通窗，宽 37 in、高 52 in，离前墙 55 in，窗台与墙裙顶齐平</li>
 <li>左墙：后段实墙；前段对楼梯敞开，有扶手栏杆</li>
 <li>现有地面为红橡木实木地板，墙裙为深色</li>
 </ul></section>
@@ -100,62 +100,62 @@ const dl=new THREE.DirectionalLight(0xffffff,0.45);dl.position.set(20,30,10);sce
 const dl2=new THREE.DirectionalLight(0xffffff,0.22);dl2.position.set(-10,20,-20);scene.add(dl2);
 const mat=c=>new THREE.MeshLambertMaterial({color:c});
 function box(x0,x1,y0,y1,z0,z1,c,g){const m=new THREE.Mesh(new THREE.BoxGeometry(x1-x0,y1-y0,z1-z0),mat(c));m.position.set((x0+x1)/2,(y0+y1)/2,(z0+z1)/2);(g||scene).add(m);return m;}
-const WALL=0xeae7e0,T=0.35,HT=7,DH=6.7;
+const WALL=0xeae7e0,T=0.35,HT=7.5,DH=6.7;
 const WHITE=0xfafafa,CT=0xbdb6a8,LW=0xc8904f,DW=0x5b3a26,GL=0x8fb8de,DOOR=0x9a5b2e,LINE=0xdcdcdc,STAIR=0xa8642e;
-box(0,13,-0.05,0,0,12.2,0x8f9484);
-box(0,13,-0.05,0,12.2,26,0xc28a4c);
-box(-3.4,-T,-0.05,0,11,26,0xc28a4c);
-box(0,13,0,0.03,12.05,12.35,0xe24b4a);
+box(0,13,-0.05,0,0,12.67,0x8f9484);
+box(0,13,-0.05,0,12.67,25.67,0xc28a4c);
+box(-3.4,-T,-0.05,0,12.67,25.67,0xc28a4c);
+box(0,13,0,0.03,12.52,12.82,0xe24b4a);
 const ceil=new THREE.Group();scene.add(ceil);
-box(-T,13+T,HT,HT+0.1,-T,26+T,0xf7f5f0,ceil);
-box(0,13,HT-0.03,HT,12.05,12.35,0xe24b4a,ceil);
+box(-T,13+T,HT,HT+0.1,-T,25.67+T,0xf7f5f0,ceil);
+box(0,13,HT-0.03,HT,12.52,12.82,0xe24b4a,ceil);
 box(5.6,7.4,HT-0.15,HT,4.3,5.7,0xfff4d6,ceil);box(5.6,7.4,HT-0.15,HT,18.3,19.7,0xfff4d6,ceil);
 box(-T,13+T,0,HT,-T,0,WALL);
-box(-T,13+T,0,HT,26,26+T,WALL);
-box(3.5,9.5,2.2,6.4,25.92,25.98,GL);
-box(13,13+T,0,HT,0,26,WALL);
-box(-T,0,0,HT,0,9.6,WALL);box(-T,0,DH,HT,9.6,11.9,WALL);
-box(-T,0,0,HT,11.9,18.5,WALL);box(-T,0,0,HT,25.7,26,WALL);
-box(-3.7,-3.4,0,HT,11,26,WALL);
+box(-T,13+T,0,HT,25.67,25.67+T,WALL);
+box(2.2,10.8,2.75,6.4,25.59,25.65,GL);
+box(13,13+T,0,HT,0,25.67,WALL);
+box(-T,0,0,HT,0,9.95,WALL);box(-T,0,DH,HT,9.95,12.5,WALL);
+box(-T,0,0,HT,12.5,18.67,WALL);box(-T,0,0,HT,25.37,25.67,WALL);
+box(-3.7,-3.4,0,HT,12.67,25.67,WALL);
 box(3.5,6.6,3.6,6.3,0.02,0.08,GL);
-box(12.92,12.98,2.8,6.3,21.5,24.5,GL);
-box(12.85,12.95,0,DH,1.1,3.9,DOOR);box(12.8,12.85,3.6,6.1,1.4,3.6,GL);
+box(12.92,12.98,2.67,6.67,18.17,20.91,GL);
+box(12.85,12.95,0,DH,2.75,5.42,DOOR);box(12.8,12.85,3.6,6.1,3.05,5.12,GL);
 box(0,9.6,0,3,0,2,WHITE);box(0,9.7,3,3.12,0,2.1,CT);
 box(4.3,5.8,3.02,3.13,0.4,1.6,0x9a9a9a);
-box(9.6,12.2,0,6.6,0,2,WHITE);
+box(9.6,12.2,0,6.6,0,2.5,WHITE);
 box(6.8,9.6,4.6,6.6,0,1.1,WHITE);
 box(0,3.4,4.6,6.6,0,1.1,WHITE);
 box(0,1.1,4.6,6.6,1.1,3,WHITE);
 box(0,1.1,5.5,6.6,3,5.5,WHITE);
 box(0,1.7,5.05,5.5,3,5.5,0x9c9c98);
 box(1.55,1.7,5.0,5.1,3.05,5.45,0x6e6e6a);
-box(0,1.1,4.6,6.6,5.5,6.6,WHITE);
+box(0,1.1,4.6,6.6,5.5,6.83,WHITE);
 box(1.68,1.72,4.65,6.55,1.1,1.13,LINE);
 box(1.1,1.13,4.65,6.55,2.18,2.22,LINE);
 box(0,2,0,3,2,3,WHITE);box(0,2.1,3,3.12,2,3,CT);
 box(0,2.1,0,3.1,3,5.5,0xb4b4b0);box(0,2.1,3.1,3.14,3,5.5,0x222222);
-box(0,2,0,3,5.5,6.6,WHITE);box(0,2.1,3,3.12,5.5,6.6,CT);
-box(0,2.6,0,5.8,6.6,9.4,0x1c1c1c);
-box(0,2,6,6.8,6.6,9.4,WHITE);
-box(12.94,13,0,3,4.1,12.2,LW);
-box(12.94,13,0,3,12.2,26,DW);
-box(0,0.06,0,3,12.35,18.5,DW);
-box(0,13,0,2.2,25.94,26,DW);
-const dot=new THREE.Mesh(new THREE.CylinderGeometry(0.35,0.35,0.05,20),mat(0xef9f27));dot.position.set(6.5,0.05,12.6);scene.add(dot);
+box(0,2,0,3,5.5,6.83,WHITE);box(0,2.1,3,3.12,5.5,6.83,CT);
+box(0.4,3,0,5.8,6.83,9.83,0x1c1c1c);
+box(0,2,6,6.8,6.83,9.83,WHITE);
+box(12.94,13,0,2.5,5.67,12.67,LW);
+box(12.94,13,0,2.5,12.67,25.67,DW);
+box(0,0.06,0,2.5,12.67,18.67,DW);
+box(0,13,0,2.5,25.61,25.67,DW);
+const dot=new THREE.Mesh(new THREE.CylinderGeometry(0.35,0.35,0.05,20),mat(0xef9f27));dot.position.set(9,0.05,12.67);scene.add(dot);
 for(let i=0;i<11;i++){box(-3.4,-0.4,0,0.7*(i+1),22.4-(i+1)*0.9,22.4-i*0.9,STAIR);}
 box(-0.45,-0.3,0,0.7,13,22.4,0x5a3a22);
 box(-0.6,-0.2,0,3.8,22.0,22.4,0x5a3a22);
 const rl=Math.hypot(2.96,3.8);const rail=new THREE.Mesh(new THREE.BoxGeometry(0.14,0.14,rl),mat(0x5a3a22));rail.position.set(-0.4,3.1+1.48,22.2-1.9);rail.rotation.x=Math.atan2(2.96,3.8);scene.add(rail);
 for(let i=1;i<5;i++){const z=22.4-i*0.9-0.45;const top=3.1+(22.2-z)*(2.96/3.8);box(-0.45,-0.35,0.7*(i+1),top,z-0.05,z+0.05,0xf2efe8);}
-box(-3.4,-0.4,0,DH,26,26.15,0x3a2a20);
+box(-3.4,-0.4,0,DH,25.67,25.82,0x3a2a20);
 const plan=new THREE.Group();scene.add(plan);
 function zone(x0,x1,z0,z1,c){box(x0,x1,-0.08,-0.02,z0,z1,c,plan);}
 zone(13+T,25+T,0,20,0xd6d2ca);
-zone(-5.5,-T,0,8.2,0x97c459);
-zone(-5.5,-T,8.2,11,0x444444);
-zone(-3.4,-T,11,26,0xb3b3b3);
-zone(-20.6,-3.7,11,26,0xfac775);
-zone(-20.6,-5.7,-12,11,0xf0997b);
+zone(-5.5,-T,0,9.83,0x97c459);
+zone(-5.5,-T,9.83,12.67,0x444444);
+zone(-3.4,-T,12.67,25.67,0xb3b3b3);
+zone(-20.6,-3.7,12.67,25.67,0xfac775);
+zone(-20.6,-5.7,-12,12.67,0xf0997b);
 const V={v1:{p:[1.4,5,24.6],t:[8,2.8,0],c:0xd85a30},v2:{p:[11.6,5,2.6],t:[4.5,2.8,26],c:0x534ab7},v3:{p:[10.5,5,13],t:[0,3,6],c:0x0f6e56},v4:{p:[11.5,5,13.5],t:[-1,3,24],c:0xd4537e}};
 Object.values(V).forEach(v=>{box(v.p[0]-0.45,v.p[0]+0.45,7.3,7.7,v.p[2]-0.45,v.p[2]+0.45,v.c,plan);const g=new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(v.p[0],7.5,v.p[2]),new THREE.Vector3(v.p[0]+(v.t[0]-v.p[0])*0.3,7.5,v.p[2]+(v.t[2]-v.p[2])*0.3)]);plan.add(new THREE.Line(g,new THREE.LineBasicMaterial({color:v.c})));});
 const cam=new THREE.PerspectiveCamera(70,16/9,0.1,300);
