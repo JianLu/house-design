@@ -3,15 +3,14 @@ window.DESIGNS = [
   {
     id: 'design01',
     status: 'wip',
-    label: '进行中 design01：暖白竖条细槽墙裙 + 暖石灰石地面 + 岛台甲 54×36（白）+ 2 玻璃吊灯 + 2×2 筒灯',
+    label: '进行中 design01：A 暖白方框墙裙 + 暖石灰石地面 + 海军蓝岛台 54×36 配橡木台面 + 2 玻璃吊灯 + 2×2 筒灯',
     folder: 'design01',
     spec: 'design01/design_spec_design01.md',
-    desc: '暖白竖条细槽（beadboard）墙裙、浅灰褐上墙，厨房暖石灰石 LVP；岛台 54×36 in 横放在原墙线，白色柜体配白色石英台面，2 个高脚凳；岛台上 2 盏透明玻璃吊灯，餐厅 2×2 筒灯，厨房保留吸顶灯。',
-    settings: { style: 'groove', wc: 'warmwhite', up: 'lgreige', floor: 'limestone', island: 'A', icol: 'white', itop: 'whiteqz', dl: '2x2', pend: '2', iL: 54, iD: 36, iO: 12, iR: 40, iS: 0 },
+    desc: '暖白方框墙裙、浅灰褐上墙，厨房暖石灰石 LVP；岛台 54×36 in 横放在原墙线，海军蓝柜体配橡木实木（butcher block）台面，2 个高脚凳；岛台上 2 盏透明玻璃吊灯，餐厅 2×2 筒灯，厨房保留吸顶灯。',
+    settings: { style: 'frame', wc: 'warmwhite', up: 'lgreige', floor: 'limestone', island: 'A', icol: 'navy', itop: 'oak', dl: '2x2', pend: '2', iL: 54, iD: 36, iO: 12, iR: 42, iS: 0 },
     images: [
       ['render_1_dining_to_kitchen.png', '1 餐厅看厨房'],
-      ['render_3_kitchen_to_dining_stairs.png', '3 厨房玻璃门处看餐厅和楼梯'],
-      ['render_4_kitchen_to_stairs_front_door.png', '4 厨房看楼梯和正门']
+      ['render_3_kitchen_to_dining_stairs.png', '3 厨房玻璃门处看餐厅和楼梯']
     ]
   },
   {
