@@ -30,6 +30,14 @@ p.sub{color:var(--mute);margin:0 0 18px}
 .row button[aria-pressed=true]{border-color:var(--acc);color:var(--acc);font-weight:600;box-shadow:inset 0 0 0 1px var(--acc)}
 .row button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 .sw{width:18px;height:18px;border-radius:4px;border:1px solid rgba(0,0,0,.2);flex:none}
+.sl{display:inline-flex;align-items:center;gap:6px;font-size:14px;min-height:44px;padding:0 10px;border:1px solid var(--line);border-radius:8px;background:var(--card)}
+.sl input{width:110px;accent-color:var(--acc)}.sl b{min-width:4.5em;font-weight:600}
+.clr{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin:0 0 16px}
+.clr h3{margin:0 0 6px;font-size:16px}
+.clr table{width:100%;border-collapse:collapse;font-size:14px}
+.clr td{padding:4px 6px;border-top:1px solid var(--line);vertical-align:top}
+.clr td.v{font-weight:600}.clr .ok{color:#2f7d32}.clr .warn{color:#b26a00}.clr .bad{color:#c0392b}
+.clr p{margin:8px 0 0;font-size:13px;color:var(--mute)}
 </style>
 <div class="ctl">
 <div class="row" id="r-preset"><span class="lab">预设方案</span></div>
@@ -39,7 +47,18 @@ p.sub{color:var(--mute);margin:0 0 18px}
 <div class="row" id="r-floor"><span class="lab">厨房地面</span></div>
 <div class="row" id="r-island"><span class="lab">岛台</span></div>
 <div class="row" id="r-icolor"><span class="lab">岛台颜色</span></div>
+<div class="row" id="r-isize"><span class="lab">岛台尺寸</span>
+<label class="sl">台面长 <input type="range" id="i-iL" min="36" max="96" step="3"><b id="o-iL"></b></label>
+<label class="sl">台面深 <input type="range" id="i-iD" min="30" max="48" step="1"><b id="o-iD"></b></label>
+<label class="sl">座位悬挑 <input type="range" id="i-iO" min="0" max="18" step="1"><b id="o-iO"></b></label>
+<label class="sl">到右墙 <input type="range" id="i-iR" min="30" max="72" step="1"><b id="o-iR"></b></label>
+<label class="sl">前后位置 <input type="range" id="i-iS" min="-54" max="18" step="1"><b id="o-iS"></b></label>
+<button id="i-reset" type="button">恢复效果图尺寸</button>
 </div>
+<div class="row" id="r-dl"><span class="lab">餐厅筒灯</span></div>
+<div class="row" id="r-pend"><span class="lab">岛台吊灯</span></div>
+</div>
+<div id="clr" class="clr"></div>
 
 <style>
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:14px}
@@ -129,13 +148,17 @@ const UPS={whitedove:['White Dove','#efede4'],alabaster:['Alabaster','#ece8dc'],
 const STYLES={frame:'方框',bb:'竖条',groove:'竖条细槽（Copilot 款）',paint:'现有木板直接刷'};
 const FLOORS={limestone:['暖石灰石',[220,212,196],'#ddd4c4'],pearl:['珍珠灰',[198,197,193],'#c6c5c1'],marble:['柔白大理石',[236,234,228],'#ecEAE4'],travertine:['浅洞石',[226,212,188],'#e2d4bc']};
 const PRESETS={A:['A 经典暖白方框','frame','warmwhite','lgreige','limestone'],B:['B 鼠尾草绿竖条','bb','saybrook','whitedove','limestone'],C:['C 暖灰褐方框','frame','greige','white','limestone'],D:['D 现有木板直接刷','paint','bluegray','white','limestone'],P1:['Copilot 1 暖石灰石','groove','wood','cream','limestone'],P2:['Copilot 2 珍珠灰','groove','cwhite','lgray','pearl'],P3:['Copilot 3 柔白大理石','groove','taupe','cream','marble'],P4:['Copilot 4 鼠尾草与浅洞石','groove','csage','cream','travertine']};
-const ISL={A:'甲：横放原墙位置（4.5 ft）',P:'半岛：从右墙伸出',B:'乙：纵向平行左墙',none:'不要岛台'};const ICOL={wc:['同墙裙色',''],white:['白色','#f7f6f2'],wood:['木色','#8a5a32'],navy:['海军蓝','#3f4b5e']};
-const st={style:'bb',wc:'saybrook',up:'whitedove',floor:'limestone',island:'A',icol:'wc'};
+const ISL={A:'甲：横放原墙位置（可调尺寸）',P:'半岛：从右墙伸出',B:'乙：纵向平行左墙',none:'不要岛台'};const ICOL={wc:['同墙裙色',''],white:['白色','#f7f6f2'],wood:['木色','#8a5a32'],navy:['海军蓝','#3f4b5e']};
+const DL={'2x2':'2×2（4 个）','2x3':'2×3（6 个）'};const PEND={'2':'2 盏小吊灯','3':'3 盏小吊灯',lin:'1 条线形吊灯'};
+const IDEF={iL:54,iD:36,iO:12,iR:42,iS:0};
+const st={style:'bb',wc:'saybrook',up:'whitedove',floor:'limestone',island:'A',icol:'wc',dl:'2x2',pend:'2',...IDEF};
 const el=id=>document.getElementById(id);
 function btns(row,obj,key,sw){el(row).insertAdjacentHTML('beforeend',Object.entries(obj).map(([k,v])=>`<button data-k="${k}">${sw?`<span class="sw" style="background:${v[2]||v[1]}"></span>`:''}${Array.isArray(v)?v[0]:v}</button>`).join(''));el(row).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(key==='preset'){const p=PRESETS[b.dataset.k];st.style=p[1];st.wc=p[2];st.up=p[3];st.floor=p[4];}else st[key]=b.dataset.k;update();});}
-btns('r-preset',PRESETS,'preset');btns('r-style',STYLES,'style');btns('r-wc',COLORS,'wc',true);btns('r-up',UPS,'up',true);btns('r-floor',FLOORS,'floor',true);btns('r-island',ISL,'island');btns('r-icolor',ICOL,'icol');
-function sync(){const pk=Object.keys(PRESETS).find(k=>{const p=PRESETS[k];return p[1]===st.style&&p[2]===st.wc&&p[3]===st.up&&p[4]===st.floor;});
-for(const[r,v]of[['r-preset',pk],['r-style',st.style],['r-wc',st.wc],['r-up',st.up],['r-floor',st.floor],['r-island',st.island],['r-icolor',st.icol]])el(r).querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===v));}
+btns('r-preset',PRESETS,'preset');btns('r-style',STYLES,'style');btns('r-wc',COLORS,'wc',true);btns('r-up',UPS,'up',true);btns('r-floor',FLOORS,'floor',true);btns('r-island',ISL,'island');btns('r-icolor',ICOL,'icol');btns('r-dl',DL,'dl');btns('r-pend',PEND,'pend');
+const ifmt={iL:v=>v+' in',iD:v=>v+' in',iO:v=>v+' in',iR:v=>v+' in',iS:v=>v===0?'在原墙线':v<0?'往厨房 '+(-v)+' in':'往餐厅 '+v+' in'};
+function syncI(){const on=st.island==='A';el('r-isize').style.display=on?'':'none';el('clr').style.display=on?'':'none';el('r-pend').style.display=st.island==='none'?'none':'';for(const k in IDEF){el('i-'+k).value=st[k];el('o-'+k).textContent=ifmt[k](st[k]);}}
+function sync(){syncI();const pk=Object.keys(PRESETS).find(k=>{const p=PRESETS[k];return p[1]===st.style&&p[2]===st.wc&&p[3]===st.up&&p[4]===st.floor;});
+for(const[r,v]of[['r-preset',pk],['r-style',st.style],['r-wc',st.wc],['r-up',st.up],['r-floor',st.floor],['r-island',st.island],['r-icolor',st.icol],['r-dl',st.dl],['r-pend',st.pend]])el(r).querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===v));}
 
 const renderer=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});
 renderer.setSize(1280,720,false);renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
@@ -168,8 +191,9 @@ const kfloor=floor(0,13,0,12.67,makeStone('limestone'),6);
 floor(0,13,12.67,25.67,oakTex,8);
 floor(-3.4,-T,9.83,25.67,oakTex,8);
 const glass=(...a)=>{const m=box(...a,glassMat);m.castShadow=false;return m;};
-box(-T,13+T,HT,HT+0.1,-T,25.67+T,0xfbfaf8);
-[[5,5],[5,19]].forEach(([_,z])=>{const m=box(5.7,7.3,HT-0.14,HT,z-0.8,z+0.8,lampMat);m.castShadow=false;});
+const ceilM=box(-T,13+T,HT,HT+0.1,-T,25.67+T,0xfbfaf8);
+{const m=box(5.7,7.3,HT-0.14,HT,4.2,5.8,lampMat);m.castShadow=false;}
+const pwrDot=new THREE.Mesh(new THREE.CylinderGeometry(0.25,0.25,0.04,20),new THREE.MeshBasicMaterial({color:0xef7f1a}));pwrDot.position.set(9,0.03,12.67);pwrDot.visible=false;scene.add(pwrDot);
 box(-T,13+T,0,HT,-T,0,wallMat);
 box(-T,13+T,0,HT,25.67,25.67+T,wallMat);
 box(13,13+T,0,HT,0,25.67,wallMat);
@@ -223,22 +247,24 @@ function buildW(){scene.remove(wg);wg=new THREE.Group();scene.add(wg);
 const V=[['视角1：楼梯口看厨房',[1.4,5,24.6],[8,2.8,0]],['视角2：厨房角看餐厅',[11.6,5,2.6],[4.5,2.8,26]],['视角3：右墙长墙（厨房门到前窗）',[1.3,4.6,3.2],[13,2.2,17]],['视角4：楼梯和正门',[11.5,5,13.5],[-1,3,24]]];
 const EN={frame:'picture-frame (shaker style) wainscoting with applied square moulding panels',bb:'board-and-batten wainscoting with vertical battens about 16 inches apart',groove:'vertical tongue-and-groove beadboard-style wainscoting with narrow V-grooves',paint:'the existing wood panel wainscoting simply painted'};
 const FEN={limestone:'warm beige limestone-look',pearl:'light pearl gray stone-look',marble:'soft white marble-look',travertine:'light travertine-look'};
-function makePrompt(){const wc=COLORS[st.wc][0],up=UPS[st.up][0],hx=COLORS[st.wc][1];return `Photorealistic interior photo of a colonial house, open kitchen and dining room after removing the wall between them, 7.5 ft (90-inch) ceiling, flat white ceiling with two flush-mount lights. Two views side by side: (1) from the dining room front-left corner looking back toward the kitchen; (2) from the kitchen back-right corner looking toward the dining room front wall.
+function makePrompt(){const wc=COLORS[st.wc][0],up=UPS[st.up][0],hx=COLORS[st.wc][1];return `Photorealistic interior photo of a colonial house, open kitchen and dining room after removing the wall between them, 7.5 ft (90-inch) ceiling, flat white ceiling with one existing flush-mount LED light over the kitchen${st.island==='none'?'':st.pend==='lin'?', one slim linear pendant light over the island':`, ${st.pend==='2'?'two':'three'} small pendant lights over the island`}, and ${st.dl==='2x2'?'four':'six'} slim recessed LED lights in a ${st.dl.replace('x',' by ')} grid over the dining room. Two views side by side: (1) from the dining room front-left corner looking back toward the kitchen; (2) from the kitchen back-right corner looking toward the dining room front wall.
 Kitchen: white raised-panel cabinets; sink under the back-wall window; tall white double-door pantry at the right end of the back wall; wood door with glass panes on the right wall near the back corner; L-shaped run on the left wall with range and hood under upper cabinets, then a black French-door refrigerator, then a doorway.
 Dining room: 9 ft wide bay window centered on the front wall; a regular window on the right wall near the front; the left wall opens to a staircase with a wood handrail and white balusters, front door visible beyond.
 Floors: kitchen in ${FEN[st.floor]} LVP, large 18x36 tiles; dining room in honey red oak hardwood; clean straight transition where the wall used to be.
 Walls: continuous 30-inch ${EN[st.style]}, painted ${wc} (approx ${hx}), running along the right wall through both rooms and around the dining room, with a cap rail and matching baseboard; upper walls ${up}; door and window trim white.
-${st.island==='A'?`Kitchen island: 4.5 ft long, where the wall used to be, running left-right across the room (about 5 ft clear in front of the left-wall hallway doorway, 42-inch walkway to the right wall, which is the main daily path from the side entry door), ${st.icol==='wc'?COLORS[st.wc][0]:{white:'white',wood:'wood-tone',navy:'navy blue'}[st.icol]} cabinets with a white quartz top and 12-inch overhang on the dining side, two counter stools facing the dining room; dining table placed crosswise near the front window.\n`:st.island==='P'?`Kitchen peninsula: 7 ft long, attached to the right wall where the wall used to be and extending left, leaving a 6 ft opening on the left side, ${st.icol==='wc'?COLORS[st.wc][0]:{white:'white',wood:'wood-tone',navy:'navy blue'}[st.icol]} cabinets with a white quartz top and 12-inch overhang on the dining side, three counter stools facing the dining room.\n`:st.island==='B'?`Kitchen island: 6 ft long, parallel to the left-wall cabinet run, white quartz top, three counter stools on the side facing the right wall.\n`:''}Natural daylight, realistic materials, no people, no clutter.`;}
+${st.island==='A'?`Kitchen island: ${st.iL} in long with a ${st.iD}-inch-deep countertop, running left-right across the room, ${st.iS===0?'its dining-side cabinet face exactly on the line where the wall used to be':st.iS<0?`set ${-st.iS} in back into the kitchen from the line where the wall used to be`:`extending ${st.iS} in past the old wall line toward the dining room`} (${st.iR}-inch walkway to the right wall, which is the main daily path from the inward-swinging side entry door; open floor in front of the left-wall hallway doorway), ${st.icol==='wc'?COLORS[st.wc][0]:{white:'white',wood:'wood-tone',navy:'navy blue'}[st.icol]} cabinets with a white quartz top and ${st.iO}-inch overhang on the dining side, ${seats()} counter stools facing the dining room; dining table placed crosswise near the front window.\n`:st.island==='P'?`Kitchen peninsula: 7 ft long, attached to the right wall where the wall used to be and extending left, leaving a 6 ft opening on the left side, ${st.icol==='wc'?COLORS[st.wc][0]:{white:'white',wood:'wood-tone',navy:'navy blue'}[st.icol]} cabinets with a white quartz top and 12-inch overhang on the dining side, three counter stools facing the dining room.\n`:st.island==='B'?`Kitchen island: 6 ft long, parallel to the left-wall cabinet run, white quartz top, three counter stools on the side facing the right wall.\n`:''}Natural daylight, realistic materials, no people, no clutter.`;}
 const cam=new THREE.PerspectiveCamera(68,16/9,0.1,300);
-el('grid').innerHTML=V.map((v,i)=>`<figure><img id="im${i}" alt="${v[0]}"><figcaption>${v[0]}</figcaption></figure>`).join('');
+el('grid').innerHTML=V.map((v,i)=>`<figure><img id="im${i}" alt="${v[0]}"><figcaption>${v[0]}</figcaption></figure>`).join('')+'<figure><img id="implan" alt="俯视平面"><figcaption>俯视平面：左 = 后墙（厨房），右 = 前墙（餐厅），上 = 右墙（玻璃门）；橙点 = 岛台预留电线，亮圆 = 灯具</figcaption></figure>';
+const ocam=new THREE.OrthographicCamera(-16,16,9,-9,0.1,100);ocam.position.set(4.8,30,12.8);ocam.up.set(1,0,0);ocam.lookAt(4.8,0,12.8);
 let ig=new THREE.Group();scene.add(ig);
 function buildI(){scene.remove(ig);ig=new THREE.Group();scene.add(ig);const add=(a,c)=>{const m=box(...a,c);scene.remove(m);ig.add(m);};
  const ic=st.icol==='wc'?COLORS[st.wc][1]:ICOL[st.icol][1];const QZ=0xeceae4,STOOL=0x6e4e33,TBL=0x6b4a2f,CH=0x9a7a58;
  const stool=(x,z)=>{add([x-0.6,x+0.6,2.05,2.2,z-0.6,z+0.6],STOOL);add([x-0.08,x+0.08,0,2.05,z-0.08,z+0.08],0x333333);add([x-0.45,x+0.45,0.75,0.8,z-0.45,z+0.45],0x333333);};
  const chair=(x,z,bx,bz)=>{add([x-0.7,x+0.7,1.45,1.6,z-0.7,z+0.7],CH);for(const[dx,dz]of[[-0.6,-0.6],[0.6,-0.6],[-0.6,0.6],[0.6,0.6]])add([x+dx-0.05,x+dx+0.05,0,1.45,z+dz-0.05,z+dz+0.05],CH);add([x+bx*0.62-(bx?0.06:0.7),x+bx*0.62+(bx?0.06:0.7),1.6,3.0,z+bz*0.62-(bz?0.06:0.7),z+bz*0.62+(bz?0.06:0.7)],CH);};
  const table=(x0,x1,z0,z1)=>{add([x0,x1,2.4,2.52,z0,z1],TBL);for(const[x,z]of[[x0+0.3,z0+0.3],[x1-0.3,z0+0.3],[x0+0.3,z1-0.3],[x1-0.3,z1-0.3]])add([x-0.09,x+0.09,0,2.4,z-0.09,z+0.09],TBL);};
- if(st.island==='A'){add([5,9.5,0.35,3,10.67,12.67],ic);add([5.1,9.4,0,0.35,10.77,12.57],0x55524c);add([4.9,9.6,3,3.13,10.57,13.67],QZ);
-  for(let x=6.5;x<9.5;x+=1.5)add([x-0.015,x+0.015,0.4,2.95,10.65,10.67],0x000000);[6.1,8.4].forEach(x=>stool(x,14.4));
+ if(st.island==='A'){const g=iGeo();add([g.x0+0.1,g.x1-0.1,0.35,3,g.tb+0.1,g.zf],ic);add([g.x0+0.2,g.x1-0.2,0,0.35,g.tb+0.2,g.zf-0.1],0x55524c);add([g.x0,g.x1,3,3.13,g.tb,g.tf],QZ);
+  for(let x=g.x0+1.5;x<g.x1-0.3;x+=1.5)add([x-0.015,x+0.015,0.4,2.95,g.tb+0.08,g.tb+0.1],0x000000);
+  const n=seats();for(let i=0;i<n;i++)stool(g.x0+(i+0.5)*g.L/n,g.tf+0.73);
   table(3.5,9.5,19.6,22.6);[5,8].forEach(x=>{chair(x,18.9,0,-1);chair(x,23.3,0,1);});chair(2.8,21.1,-1,0);chair(10.2,21.1,1,0);}
  else if(st.island==='P'){add([6,13,0.35,3,10.67,12.67],ic);add([6.1,13,0,0.35,10.77,12.57],0x55524c);add([5.9,13,3,3.13,10.57,13.67],QZ);
   for(let x=7;x<13;x+=1)add([x-0.015,x+0.015,0.4,2.95,10.65,10.67],0x000000);[7.3,9.3,11.3].forEach(x=>stool(x,14.4));
@@ -247,12 +273,54 @@ function buildI(){scene.remove(ig);ig=new THREE.Group();scene.add(ig);const add=
   for(let z=6.5;z<11.5;z+=1)add([5.98,6,0.4,2.95,z-0.015,z+0.015],0x000000);[6.5,8.5,10.5].forEach(z=>stool(9.6,z));}
   table(4.85,8.15,16.5,22.5);[18,21].forEach(z=>{chair(4.1,z,-1,0);chair(8.9,z,1,0);});chair(6.5,15.8,0,-1);chair(6.5,23.2,0,1);}
 }
-function update(){sync();buildI();wallMat.color.set(UPS[st.up][1]);kfloor.material.map=texFor(makeStone(st.floor),13,12.67,6);kfloor.material.needsUpdate=true;buildW();
+function iGeo(){const W=12.67,L=st.iL/12,x1=13-st.iR/12,zf=W+st.iS/12,tf=zf+st.iO/12;return{L,x0:x1-L,x1,zf,tf,tb:tf-st.iD/12};}
+function seats(){return st.iO>=9?Math.floor(st.iL/24):0;}
+function topRect(){if(st.island==='A'){const g=iGeo();return[g.x0,g.x1,g.tb,g.tf];}if(st.island==='P')return[5.9,13,10.57,13.67];if(st.island==='B')return[5.9,9,5.4,11.6];return null;}
+function pendPos(){const t=topRect();if(!t)return[];const ax=(t[1]-t[0])>=(t[3]-t[2]),L=ax?t[1]-t[0]:t[3]-t[2],cx=(t[0]+t[1])/2,cz=(t[2]+t[3])/2;
+ if(st.pend==='lin')return[{x:cx,z:cz,lin:true,ax,len:Math.min(L-1,4)}];const n=+st.pend;
+ return Array.from({length:n},(_,i)=>{const u=(ax?t[0]:t[2])+(i+0.5)*L/n;return ax?{x:u,z:cz,ax,L}:{x:cx,z:u,ax,L};});}
+function canPos(){const W=12.67,xs=[3.25,9.75],zs=st.dl==='2x2'?[W+3.25,W+9.75]:[W+13/6,W+6.5,W+65/6];return xs.flatMap(x=>zs.map(z=>({x,z})));}
+const PB=5.67,SHADE=new THREE.MeshStandardMaterial({color:0x2e2e2e,roughness:0.5,metalness:0.3,side:THREE.DoubleSide});
+let lg=new THREE.Group();scene.add(lg);
+function buildL(){scene.remove(lg);lg=new THREE.Group();scene.add(lg);const a=m=>{lg.add(m);return m;};
+ canPos().forEach(p=>{const m=a(new THREE.Mesh(new THREE.CylinderGeometry(0.25,0.25,0.03,24),lampMat));m.position.set(p.x,HT-0.015,p.z);});
+ pendPos().forEach(p=>{if(p.lin){const lx=p.ax?p.len:0.35,lz=p.ax?0.35:p.len;a(new THREE.Mesh(new THREE.BoxGeometry(lx,0.3,lz),SHADE)).position.set(p.x,PB+0.15,p.z);a(new THREE.Mesh(new THREE.BoxGeometry(lx-0.1,0.02,lz-0.1),lampMat)).position.set(p.x,PB-0.005,p.z);
+   for(const sg of[-1,1])a(new THREE.Mesh(new THREE.CylinderGeometry(0.015,0.015,HT-PB-0.3,6),SHADE)).position.set(p.x+(p.ax?sg*lx*0.4:0),(HT+PB+0.3)/2,p.z+(p.ax?0:sg*lz*0.4));}
+  else{a(new THREE.Mesh(new THREE.CylinderGeometry(0.12,0.42,0.75,24,1,true),SHADE)).position.set(p.x,PB+0.375,p.z);const d=a(new THREE.Mesh(new THREE.CircleGeometry(0.38,24),lampMat));d.rotation.x=Math.PI/2;d.position.set(p.x,PB+0.05,p.z);
+   a(new THREE.Mesh(new THREE.CylinderGeometry(0.015,0.015,HT-PB-0.75,6),SHADE)).position.set(p.x,(HT+PB+0.75)/2,p.z);}
+  a(new THREE.PointLight(0xfff0d8,0.12,12,1.5)).position.set(p.x,PB-0.2,p.z);});}
+function rd(a,b){const dx=Math.max(0,b[0]-a[1],a[0]-b[1]),dz=Math.max(0,b[2]-a[3],a[2]-b[3]);return Math.round(Math.hypot(dx,dz)*12);}
+function clearance(){const g=iGeo(),top=[g.x0,g.x1,g.tb,g.tf],bx=[g.x0+0.35,g.x1-0.35,g.tb+0.1,g.zf];
+ const C=(v,ok,warn)=>v>=ok?'ok':v>=warn?'warn':'bad',I={ok:'✓',warn:'△',bad:'✗'},rows=[];
+ const r=(name,v,tgt,cls,note)=>rows.push(`<tr><td>${name}</td><td class="v ${cls}">${I[cls]} ${v}</td><td>${tgt}</td><td>${note||''}</td></tr>`);
+ const back=Math.min(rd(top,[0,9.6,0,2]),rd(top,[9.6,12.2,0,2.5]));r('后墙台面/水槽 ↔ 岛台',back+' in','42–48 in',C(back,42,36),back>60?'很宽：从水槽转身到岛台要走几步':'');
+ const left=rd(top,[0,2.1,2,6.83]);r('左墙台面/灶台 ↔ 岛台',left+' in','≥ 42 in',C(left,42,36));
+ const fr=rd(top,[0.4,3,6.83,9.83]);r('冰箱 ↔ 岛台',fr+' in','≥ 36 in',C(fr,36,30),'冰箱前角到岛台最近点');
+ const hw=rd(top,[0,0,9.95,12.5]);r('走廊门洞前',hw+' in','≥ 36 in',C(hw,36,30));
+ r('岛台 ↔ 右墙（玻璃门主通道）',st.iR+' in','≥ 36 in，建议 42',C(st.iR,42,36));
+ const dr=rd(top,[13-32/12,13,2.75,5.42]);r('玻璃门向内开门范围',dr>0?'不碰（'+dr+' in）':'会碰到','门扇按 32 in 估',dr>0?'ok':'bad');
+ const n=seats();r('座位',n+' 个','每座 24 in；悬挑 ≥ 12 in，15 in 更舒服',st.iO<9?'bad':n>=3?'ok':'warn',st.iO<9?'悬挑太小，坐着顶膝盖':st.iO<12?'悬挑偏小':'');
+ const bh=Math.round((18.2-g.tf)*12);r('台面边 ↔ 餐椅背',bh+' in','≥ 44 in（后面要过人）',C(bh,44,36),'餐桌横放时');
+ const inside=9>=bx[0]&&9<=bx[1]&&12.67>=bx[2]&&12.67<=bx[3];const mv=inside?0:Math.round(Math.hypot(Math.max(0,bx[0]-9,9-bx[1]),Math.max(0,bx[2]-12.67,12.67-bx[3]))*12);
+ r('岛台预留电线',inside?'在柜体内':'需移 '+mv+' in','在柜体内，离边 ≥ 4 in',inside?'ok':mv<=12?'warn':'bad',inside?'':'电线在原墙线上、离右墙约 48 in');
+ const pp=pendPos();if(pp.length){const ze=Math.round((12.67-pp[0].z)*12),xs=pp.map(p=>Math.round((13-p.x)*12));
+  if(pp[0].lin)r('岛台吊灯接线盒','1 个，离右墙 '+xs[0]+' in · '+(ze>=0?'原墙线往厨房 '+ze+' in':'原墙线往餐厅 '+(-ze)+' in'),'灯底离台面 30–36 in','ok','线形灯约 '+Math.round(pp[0].len*12)+' in 长；接线盒居中，岛台尺寸改了也好调');
+  else{const sp=pp.length>1?Math.round(st.iL/pp.length):0,end=Math.round(st.iL/pp.length/2-5);
+   r('岛台吊灯接线盒',pp.length+' 个，离右墙 '+xs.join(' / ')+' in · '+(ze>=0?'原墙线往厨房 '+ze+' in':'原墙线往餐厅 '+(-ze)+' in'),'灯罩边离台面两端 ≥ 6 in',end>=6?'ok':'warn','中心间距 '+sp+' in；按 10 in 灯罩，离台面端 '+end+' in');}
+  r('吊灯高度','灯罩底离地 68 in（台面上 32 in）','台面上 30–36 in','ok','7.5 ft 天花：吊杆/吊线约 13 in + 灯罩 9 in。灯罩底正好在站立视线附近，建议选小号或玻璃、镂空灯罩，不挡厨房看餐厅的视线');}
+ const cp=canPos(),cx=[...new Set(cp.map(p=>Math.round((13-p.x)*12)))],cz=[...new Set(cp.map(p=>Math.round((p.z-12.67)*12)))];
+ r('餐厅筒灯 '+st.dl,cp.length+' 个','离墙约为间距的一半','ok','离右墙 '+cx.join(' / ')+' in；离原墙线 '+cz.join(' / ')+' in（遇到天花龙骨左右挪几 in）');
+ el('clr').innerHTML=`<h3>岛台与灯具检查 · 台面 ${st.iL}×${st.iD} in（${(st.iL*st.iD/144).toFixed(1)} sq ft）</h3><table>${rows.join('')}</table><p>按实测尺寸计算，通道标准参考 NKBA 厨房规划建议。✓ 达标 · △ 偏紧 · ✗ 不够。灯具位置从墙面完成面量起。施工前请现场再量。</p>`;}
+function update(){sync();buildI();buildL();wallMat.color.set(UPS[st.up][1]);kfloor.material.map=texFor(makeStone(st.floor),13,12.67,6);kfloor.material.needsUpdate=true;buildW();
  V.forEach((v,i)=>{cam.position.set(...v[1]);cam.lookAt(...v[2]);cam.updateProjectionMatrix();renderer.render(scene,cam);el('im'+i).src=renderer.domElement.toDataURL('image/jpeg',0.9);});
+ ceilM.visible=false;pwrDot.visible=true;renderer.render(scene,ocam);el('implan').src=renderer.domElement.toDataURL('image/jpeg',0.9);ceilM.visible=true;pwrDot.visible=false;
+ if(st.island==='A')clearance();
  const pk=Object.values(PRESETS).find(p=>p[1]===st.style&&p[2]===st.wc&&p[3]===st.up);
- el('status').textContent='当前：'+(pk?pk[0]:'自定义')+' · 造型 '+STYLES[st.style]+' · 墙裙 '+COLORS[st.wc][0]+' · 上半墙 '+UPS[st.up][0]+' · 厨房地面 '+FLOORS[st.floor][0]+' · 岛台 '+ISL[st.island];el('prompt').value=makePrompt();}
+ el('status').textContent='当前：'+(pk?pk[0]:'自定义')+' · 造型 '+STYLES[st.style]+' · 墙裙 '+COLORS[st.wc][0]+' · 上半墙 '+UPS[st.up][0]+' · 厨房地面 '+FLOORS[st.floor][0]+' · 岛台 '+ISL[st.island]+(st.island==='A'?` ${st.iL}×${st.iD} in`:'')+' · 餐厅筒灯 '+DL[st.dl]+(st.island==='none'?'':' · '+PEND[st.pend]);el('prompt').value=makePrompt();}
 update();
-el('show-real').addEventListener('click',()=>{Object.assign(st,{style:'frame',wc:'warmwhite',up:'lgreige',floor:'marble',island:'A',icol:'white'});update();el('status').scrollIntoView({behavior:'smooth',block:'start'});});
+let rq=0;for(const k in IDEF)el('i-'+k).addEventListener('input',e=>{st[k]=+e.target.value;if(!rq)rq=requestAnimationFrame(()=>{rq=0;update();});});
+el('i-reset').addEventListener('click',()=>{Object.assign(st,IDEF);update();});
+el('show-real').addEventListener('click',()=>{Object.assign(st,{style:'frame',wc:'warmwhite',up:'lgreige',floor:'marble',island:'A',icol:'white'},IDEF);update();el('status').scrollIntoView({behavior:'smooth',block:'start'});});
 el('copy').addEventListener('click',async()=>{const t=el('prompt');try{await navigator.clipboard.writeText(t.value);el('copied').textContent='已复制';}catch(e){t.select();el('copied').textContent='请按 Ctrl+C 复制';}});
 el('mine').addEventListener('change',e=>{const box=el('minebox');box.textContent='';[...e.target.files].forEach(f=>{const fig=document.createElement('figure');const im=document.createElement('img');im.src=URL.createObjectURL(f);im.alt='';const cap=document.createElement('figcaption');cap.textContent=f.name;fig.append(im,cap);box.append(fig);});});
 }
