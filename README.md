@@ -6,5 +6,5 @@
 | --- | --- |
 | [01_current_photos](01_current_photos) | 现状照片 |
 | [02_layout](02_layout) | 平面图、立面图、[3D 布局模型](02_layout/layout_3d_model.html)、[布局说明](02_layout/layout_notes.md) |
-| [03_design](03_design) | [方案设计](03_design/design.html)页面和效果图 |
+| [03_design](03_design) | [方案设计](03_design/design.html)页面；`wip_*` 是正在改的设计，`archive/` 是旧版本（见 [03_design/README.md](03_design/README.md)） |
 | 04_materials_and_quotes | 材料与报价（待补充） |

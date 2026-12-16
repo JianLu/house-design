@@ -102,7 +102,7 @@ p.sub{color:var(--mute);margin:0 0 18px}
 .real figure{margin:0;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
 .real img{display:block;width:100%;height:auto}
 .real figcaption{font-size:14px;padding:8px 12px;color:var(--mute)}
-#prompt{width:100%;min-height:210px;font:14px/1.5 ui-monospace,Menlo,Consolas,monospace;padding:12px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);resize:vertical}
+#prompt{width:100%;min-height:360px;font:14px/1.5 ui-monospace,Menlo,Consolas,monospace;padding:12px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);resize:vertical}
 .pbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:8px 0 0}
 .pbar button,.pbar label{font:inherit;font-size:15px;min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--acc);background:var(--card);color:var(--acc);cursor:pointer;display:inline-flex;align-items:center}
 .pbar input[type=file]{position:absolute;opacity:0;width:1px;height:1px}
@@ -118,9 +118,9 @@ p.sub{color:var(--mute);margin:0 0 18px}
 <h3 style="margin:6px 0 6px;font-size:16px">A 经典暖白方框 + 岛台甲（白色）+ 柔白大理石地面</h3>
 <p style="margin:0 0 10px;color:var(--mute);font-size:15px">暖白方框墙裙、浅灰褐上墙，厨房为白色石纹 LVP，岛台 4.5 ft 横放在原墙位置，白色柜体配白色石英台面，餐厅侧悬挑放两张高脚凳；餐厅用嵌入式筒灯。<button id="show-real" type="button" style="font:inherit;font-size:14px;min-height:36px;padding:0 12px;margin-left:6px;border-radius:8px;border:1px solid var(--acc);background:var(--card);color:var(--acc);cursor:pointer">在上面的 3D 视角里切换到这个方案</button></p>
 <div id="realbox">
-<figure><a href="render_A_island_A_1_dining_to_kitchen.png"><img src="render_A_island_A_1_dining_to_kitchen.png" alt="餐厅看厨房，带岛台" loading="lazy"></a><figcaption>餐厅看厨房</figcaption></figure>
-<figure><a href="render_A_island_A_2_dining_to_kitchen_wide.png"><img src="render_A_island_A_2_dining_to_kitchen_wide.png" alt="餐厅前部看厨房远景，带岛台，餐桌横放" loading="lazy"></a><figcaption>餐厅看厨房（远景，餐桌横放）</figcaption></figure>
-<figure><a href="render_A_island_A_3_kitchen_to_dining_stairs.png"><img src="render_A_island_A_3_kitchen_to_dining_stairs.png" alt="厨房玻璃门处看餐厅和楼梯，带岛台" loading="lazy"></a><figcaption>厨房玻璃门处看餐厅和楼梯</figcaption></figure>
+<figure><a href="archive/2026-12-16_A_island_A_54in/render_A_island_A_1_dining_to_kitchen.png"><img src="archive/2026-12-16_A_island_A_54in/render_A_island_A_1_dining_to_kitchen.png" alt="餐厅看厨房，带岛台" loading="lazy"></a><figcaption>餐厅看厨房</figcaption></figure>
+<figure><a href="archive/2026-12-16_A_island_A_54in/render_A_island_A_2_dining_to_kitchen_wide.png"><img src="archive/2026-12-16_A_island_A_54in/render_A_island_A_2_dining_to_kitchen_wide.png" alt="餐厅前部看厨房远景，带岛台，餐桌横放" loading="lazy"></a><figcaption>餐厅看厨房（远景，餐桌横放）</figcaption></figure>
+<figure><a href="archive/2026-12-16_A_island_A_54in/render_A_island_A_3_kitchen_to_dining_stairs.png"><img src="archive/2026-12-16_A_island_A_54in/render_A_island_A_3_kitchen_to_dining_stairs.png" alt="厨房玻璃门处看餐厅和楼梯，带岛台" loading="lazy"></a><figcaption>厨房玻璃门处看餐厅和楼梯</figcaption></figure>
 </div>
 <p style="margin:8px 0 0;color:var(--mute);font-size:13px">AI 生成，点击看大图。岛台位置和通道宽度为示意，施工前以现场测量为准。</p>
 </section>
@@ -129,11 +129,11 @@ p.sub{color:var(--mute);margin:0 0 18px}
 <figure style="margin-top:10px"><img src="copilot_4_color_schemes.png" alt="Copilot 生成的四种方案" loading="lazy"></figure>
 </details>
 <section>
-<h3 style="margin:6px 0 6px;font-size:16px">为当前选中的方案生成实物图</h3>
-<ol class="steps"><li>在上面选好方案，下面的英文提示词会自动更新</li><li>选好要生成的视角，点「复制提示词」</li><li>粘贴到 VS Code 的 Copilot 聊天里发送。Copilot 会按开头的「设计规格」，用对应的现状照片做底图生成效果图，存进 03_design</li></ol>
+<h3 style="margin:6px 0 6px;font-size:16px">生成设计文档</h3>
+<ol class="steps"><li>在上面选好配色、岛台和灯具，下面的设计文档会自动更新</li><li>选要生成效果图的视角</li><li>点「下载设计文档」存进 03_design/wip_&lt;设计编号&gt;/ 工作文件夹，或点「复制」直接粘贴到 VS Code 的 Copilot 聊天</li><li>对 Copilot 说「按这份设计文档生成效果图」</li></ol>
 <div class="row" id="r-views" style="margin:8px 0"><span class="lab">生成视角</span></div>
 <textarea id="prompt" readonly></textarea>
-<div class="pbar"><button id="copy" type="button">复制提示词</button><span id="copied" style="color:var(--mute);font-size:14px"></span>
+<div class="pbar"><button id="copy" type="button">复制设计文档</button><button id="dlmd" type="button">下载设计文档 .md</button><span id="copied" style="color:var(--mute);font-size:14px"></span>
 <label for="mine">临时预览我生成的图</label><input id="mine" type="file" accept="image/*" multiple></div>
 <p style="color:var(--mute);font-size:13px;margin:6px 0 0">临时预览只在你这台电脑的浏览器里显示，刷新后消失，也不会上传。</p>
 </section>
@@ -151,7 +151,21 @@ const FLOORS={limestone:['暖石灰石',[220,212,196],'#ddd4c4'],pearl:['珍珠�
 const PRESETS={A:['A 经典暖白方框','frame','warmwhite','lgreige','limestone'],B:['B 鼠尾草绿竖条','bb','saybrook','whitedove','limestone'],C:['C 暖灰褐方框','frame','greige','white','limestone'],D:['D 现有木板直接刷','paint','bluegray','white','limestone'],P1:['Copilot 1 暖石灰石','groove','wood','cream','limestone'],P2:['Copilot 2 珍珠灰','groove','cwhite','lgray','pearl'],P3:['Copilot 3 柔白大理石','groove','taupe','cream','marble'],P4:['Copilot 4 鼠尾草与浅洞石','groove','csage','cream','travertine']};
 const ISL={A:'甲：横放原墙位置（可调尺寸）',P:'半岛：从右墙伸出',B:'乙：纵向平行左墙',none:'不要岛台'};const ICOL={wc:['同墙裙色',''],white:['白色','#f7f6f2'],wood:['木色','#8a5a32'],navy:['海军蓝','#3f4b5e']};
 const DL={'2x2':'2×2（4 个）','2x3':'2×3（6 个）'};const PEND={'2':'2 盏小吊灯','3':'3 盏小吊灯',lin:'1 条线形吊灯'};
-const VIEWS={1:['餐厅看厨房','from the dining room looking back into the kitchen (black refrigerator and hallway doorway on the left, glass door on the right)','01_current_photos/dining_to_kitchen.jpg'],2:['餐厅看厨房远景','from the front of the dining room, a wide view back toward the kitchen, dining table in the foreground','01_current_photos/dining_to_kitchen_wide.jpg'],3:['厨房玻璃门处看餐厅和楼梯','from the kitchen back-right corner at the glass door, looking diagonally toward the dining room, the bay window, the staircase and the front door, refrigerator on the right','01_current_photos/kitchen_to_dining.jpg'],4:['厨房看楼梯和正门','from the kitchen looking toward the staircase and the front door','01_current_photos/kitchen_to_stairs_and_front_door.jpg']};
+const VIEWS={
+1:['餐厅看厨房','from the dining room looking back into the kitchen (black refrigerator and hallway doorway on the left, glass door on the right)','01_current_photos/dining_to_kitchen.jpg','最左边是白框走廊门洞，紧挨冰箱，中间没有墙；玻璃门在右墙靠后；右墙厨房段没有窗','dining_to_kitchen'],
+2:['餐厅看厨房远景','from the front of the dining room, a wide view back toward the kitchen, dining table in the foreground','01_current_photos/dining_to_kitchen_wide.jpg','餐桌在前景；玻璃门右边是连续墙裙，右墙厨房段没有窗','dining_to_kitchen_wide'],
+3:['厨房玻璃门处看餐厅和楼梯','from the kitchen back-right corner at the glass door, looking diagonally toward the dining room, the bay window, the staircase and the front door, refrigerator on the right','03_design/archive/2026-12-16_A_white_floor_no_island/render_A_white_floor_3_kitchen_to_dining_stairs.png（已确认布局）；参考 01_current_photos/kitchen_to_stairs_and_front_door.jpg','右边是冰箱和紧挨着的门洞，门洞里看到走廊左侧墙上的地下室门；楼梯缩在墙线后面，正门在楼梯底端正对楼梯；凸窗要有角度','kitchen_to_dining_stairs'],
+4:['厨房看楼梯和正门','from the kitchen looking toward the staircase and the front door','01_current_photos/kitchen_to_stairs_and_front_door.jpg','楼梯扶手、立柱、栏杆和花边楼梯侧板保持原样；正门在楼梯底端','kitchen_to_stairs_front_door']};
+const LAYOUT_FACTS=`- 殖民式住宅一楼。厨房（后）和餐厅（前）之间的非承重墙已拆除，打通成 13 ft × 25 ft 8 in；天花 90 in 平顶，补平后无梁、无下吊
+- 厨房后墙到原墙线 152 in。后墙从左到右：转角台面 → 水槽（窗下）→ 吊柜 → 白色双开高立柜（最右，深约 30 in）
+- 厨房左墙（L 形，从后往前）：灶台和抽油烟机 → 小台面柜 → 黑色法式对开门冰箱（宽 36 in、深 31.5 in，上方有吊柜）→ 紧挨冰箱的走廊门洞，两者之间没有墙；门洞在原墙线厨房一侧
+- 走廊和厨房墙垂直，往房子左侧延伸；地下室门在走廊左侧墙（楼梯一侧），和门洞垂直；走廊右侧是卫生间
+- 厨房右墙：带玻璃的木门（含门框宽 38 in，门框离后墙约 30 in，与立柜正面齐平），向厨房里开；其余是墙裙，厨房这段没有窗
+- 餐厅前墙正中是 9 ft 宽凸窗；右墙离前墙 55 in 有一扇 37×52 in 的窗，窗台和墙裙顶齐平
+- 餐厅左墙（从原墙线往前）：实墙 6 ft → 楼梯扶手三角段 45 in → 约 39 in 入口区。楼梯缩在墙线后面，从正门往厨房方向上楼；正门在楼梯底端正对楼梯，和前墙平齐
+- 地面：餐厅保留蜂蜜色红橡木；厨房换 LVP，在原墙线处直线平接
+- 墙裙高 30 in，连续贯穿厨房和餐厅`;
+let CLR=[];
 const IDEF={iL:54,iD:36,iO:12,iR:42,iS:0};
 const st={style:'bb',wc:'saybrook',up:'whitedove',floor:'limestone',island:'A',icol:'wc',dl:'2x2',pend:'2',views:[1,3],...IDEF};
 const el=id=>document.getElementById(id);
@@ -249,23 +263,30 @@ function buildW(){scene.remove(wg);wg=new THREE.Group();scene.add(wg);
 const V=[['视角1：楼梯口看厨房',[1.4,5,24.6],[8,2.8,0]],['视角2：厨房角看餐厅',[11.6,5,2.6],[4.5,2.8,26]],['视角3：右墙长墙（厨房门到前窗）',[1.3,4.6,3.2],[13,2.2,17]],['视角4：楼梯和正门',[11.5,5,13.5],[-1,3,24]]];
 const EN={frame:'picture-frame (shaker style) wainscoting with applied square moulding panels',bb:'board-and-batten wainscoting with vertical battens about 16 inches apart',groove:'vertical tongue-and-groove beadboard-style wainscoting with narrow V-grooves',paint:'the existing wood panel wainscoting simply painted'};
 const FEN={limestone:'warm beige limestone-look',pearl:'light pearl gray stone-look',marble:'soft white marble-look',travertine:'light travertine-look'};
-function specText(){const isl=st.island,p=Object.values(PRESETS).find(p=>p[1]===st.style&&p[2]===st.wc&&p[3]===st.up&&p[4]===st.floor);
+function docId(){const p=Object.keys(PRESETS).find(k=>{const q=PRESETS[k];return q[1]===st.style&&q[2]===st.wc&&q[3]===st.up;});
+ return (p||'custom')+'_'+st.floor+'_'+(st.island==='A'?'isl'+st.iL+'x'+st.iD:'isl'+st.island)+(st.island==='none'?'':'_'+st.pend+'p')+'_'+st.dl;}
+function choices(){const isl=st.island,p=Object.values(PRESETS).find(q=>q[1]===st.style&&q[2]===st.wc&&q[3]===st.up);
  const icn=st.icol==='wc'?COLORS[st.wc][0]+'（同墙裙）':ICOL[st.icol][0],pos=st.iS===0?'柜体靠餐厅一面在原墙线':st.iS<0?'柜体往厨房缩 '+(-st.iS)+' in':'柜体往餐厅伸 '+st.iS+' in';
- return ['[HomeReno 设计规格]',
-  '视角：'+st.views.map(v=>v+' '+VIEWS[v][0]+'（底图 '+VIEWS[v][2]+'）').join('；'),
-  '配色：'+(p?p[0]:'自定义')+' · 墙裙 '+STYLES[st.style]+' '+COLORS[st.wc][0]+' '+COLORS[st.wc][1]+'，高 30 in · 上半墙 '+UPS[st.up][0]+' '+UPS[st.up][1]+' · 厨房地面 '+FLOORS[st.floor][0]+' LVP · 餐厅红橡木（保留）',
-  '岛台：'+(isl==='A'?`甲，台面 ${st.iL}×${st.iD} in，悬挑 ${st.iO} in，${pos}，到右墙 ${st.iR} in，${seats()} 个高脚凳，柜体${icn}，白色石英台面`:ISL[isl]+(isl==='none'?'':'，柜体'+icn+'，白色石英台面')),
-  '灯具：厨房保留吸顶 LED'+(isl==='none'?'':' · 岛台'+PEND[st.pend]+'（灯罩底离地约 68 in）')+' · 餐厅筒灯 '+DL[st.dl],
-  '餐桌：'+(isl==='A'||isl==='P'?'横放，靠近凸窗':'纵放，居中')].join('\n');}
-function viewText(){return (st.views.length===1?'Render one image':'Render one separate image per view')+': '+st.views.map(v=>`(${v}) ${VIEWS[v][1]}`).join('; ')+'.';}
-function makePrompt(){const wc=COLORS[st.wc][0],up=UPS[st.up][0],hx=COLORS[st.wc][1];return specText()+`
-
-Photorealistic interior photo of a colonial house, open kitchen and dining room after removing the wall between them, 7.5 ft (90-inch) ceiling, flat white ceiling with one existing flush-mount LED light over the kitchen${st.island==='none'?'':st.pend==='lin'?', one slim linear pendant light over the island':`, ${st.pend==='2'?'two':'three'} small pendant lights over the island`}, and ${st.dl==='2x2'?'four':'six'} slim recessed LED lights in a ${st.dl.replace('x',' by ')} grid over the dining room. No beam or soffit where the wall was removed. ${viewText()}
+ return [['配色方案',p?p[0]:'自定义'],['墙裙',STYLES[st.style]+'，'+COLORS[st.wc][0]+' '+COLORS[st.wc][1]+'，高 30 in，satin 或 semi-gloss'],['上半墙',UPS[st.up][0]+' '+UPS[st.up][1]+'，平光或蛋壳光'],
+  ['门窗框','白色，和墙裙一起处理'],['橱柜','保留白色凸板门橱柜，五金换拉丝镍'],['厨房地面',FLOORS[st.floor][0]+' LVP，18×36 in 大板'],['餐厅地面','红橡木，保留并翻新'],
+  ['岛台',isl==='A'?`甲：横放，台面 ${st.iL}×${st.iD} in，座位悬挑 ${st.iO} in，${pos}，到右墙 ${st.iR} in，${seats()} 个高脚凳`:ISL[isl]],
+  ...(isl==='none'?[]:[['岛台柜体',icn+'，白色石英台面'],['岛台吊灯',PEND[st.pend]+'，灯罩底离地约 68 in']]),
+  ['厨房灯','保留现有吸顶 LED'],['餐厅筒灯','超薄 LED 筒灯 '+DL[st.dl]],['餐桌',isl==='A'||isl==='P'?'横放，靠近凸窗':'纵放，居中'],['色温','所有灯统一，例如 3000K，可调光']];}
+function makeDoc(){const id=docId(),vs=st.views,md=[];const tb=(h,rows)=>md.push('| '+h.join(' | ')+' |','|'+h.map(()=>' --- |').join(''),...rows.map(r=>'| '+r.join(' | ')+' |'));
+ md.push('# 厨房餐厅改造设计文档：'+id,'','生成于 '+new Date().toLocaleString('zh-CN')+'，来源：方案设计页面','','工作文件夹：03_design/wip_'+id+'/（本文档存为 design_spec_'+id+'.md，效果图也放这里；定稿后改名为 03_design/archive/<日期>_'+id+'/）','','## 1. 房屋布局（实测，生成效果图时不要改）',LAYOUT_FACTS,'','## 2. 设计选择');
+ tb(['项目','选择'],choices());md.push('','## 3. 岛台与灯具检查');
+ if(CLR.length)tb(['项目','结果','标准','说明'],CLR);else md.push('只有「岛台甲」有尺寸检查。');
+ md.push('','## 4. 要生成的效果图');tb(['视角','底图','注意','输出文件'],vs.map(v=>[v+' '+VIEWS[v][0],VIEWS[v][2],VIEWS[v][3],'03_design/wip_'+id+'/render_'+v+'_'+VIEWS[v][4]+'.png']));
+ md.push('','## 5. Render brief (English)','',makePrompt(),'',...vs.map(v=>'- View '+v+': '+VIEWS[v][1]+'. Edit the base image for this view; keep its camera, perspective and all architecture; change only finishes, furniture and lighting as described above.'));
+ md.push('','## 6. 给 Copilot 的说明','','按第 4 节逐张生成：每张用对应底图做编辑。第 1 节的布局不能改，第 2 节是要改的装修。生成后存成表里的文件名，放在工作文件夹里，并加到 03_design/design.html 的「模拟实物图」里。定稿后把工作文件夹改名为 03_design/archive/<日期>_<编号>/，并更新页面里的图片路径。');
+ return md.join('\n');}
+const CEN={warmwhite:'warm white',wood:'medium stained wood',cwhite:'creamy off-white',taupe:'taupe',csage:'grayish sage green',greige:'warm greige',sage:'sage green',bluegray:'misty blue-gray',navy:'navy blue'},UEN={white:'warm white',cream:'soft cream',lgray:'light gray',lgreige:'light greige'};
+function makePrompt(){const wc=CEN[st.wc]||COLORS[st.wc][0],up=UEN[st.up]||UPS[st.up][0],hx=COLORS[st.wc][1];return `Photorealistic interior photo of a colonial house, open kitchen and dining room after removing the wall between them, 7.5 ft (90-inch) ceiling, flat white ceiling with one existing flush-mount LED light over the kitchen${st.island==='none'?'':st.pend==='lin'?', one slim linear pendant light over the island':`, ${st.pend==='2'?'two':'three'} small pendant lights over the island`}, and ${st.dl==='2x2'?'four':'six'} slim recessed LED lights in a ${st.dl.replace('x',' by ')} grid over the dining room. No beam or soffit where the wall was removed.
 Kitchen: white raised-panel cabinets; sink under the back-wall window; tall white double-door pantry at the right end of the back wall; wood door with glass panes on the right wall near the back corner; L-shaped run on the left wall with range and hood under upper cabinets, then a black French-door refrigerator, then a white-trimmed doorway to a hallway directly next to the refrigerator at the old wall line; through it the stained-wood basement door is seen on the hallway's left wall.
 Dining room: 9 ft wide bay window centered on the front wall; a regular window on the right wall near the front; the front part of the left wall opens to a staircase tucked behind the wall line, with a honey-oak handrail, newel post and spindle balusters, rising toward the kitchen; the dark wood front door is at the foot of the stairs, facing straight up the stairs.
 Floors: kitchen in ${FEN[st.floor]} LVP, large 18x36 tiles; dining room in honey red oak hardwood; clean straight transition where the wall used to be.
 Walls: continuous 30-inch ${EN[st.style]}, painted ${wc} (approx ${hx}), running along the right wall through both rooms and around the dining room, with a cap rail and matching baseboard; upper walls ${up} (approx ${UPS[st.up][1]}); door and window trim white.
-${st.island==='A'?`Kitchen island: ${st.iL} in long with a ${st.iD}-inch-deep countertop, running left-right across the room, ${st.iS===0?'its dining-side cabinet face exactly on the line where the wall used to be':st.iS<0?`set ${-st.iS} in back into the kitchen from the line where the wall used to be`:`extending ${st.iS} in past the old wall line toward the dining room`} (${st.iR}-inch walkway to the right wall, which is the main daily path from the inward-swinging side entry door; open floor in front of the left-wall hallway doorway), ${st.icol==='wc'?COLORS[st.wc][0]:{white:'white',wood:'wood-tone',navy:'navy blue'}[st.icol]} cabinets with a white quartz top and ${st.iO}-inch overhang on the dining side, ${seats()} counter stools facing the dining room; dining table placed crosswise near the front window.\n`:st.island==='P'?`Kitchen peninsula: 7 ft long, attached to the right wall where the wall used to be and extending left, leaving a 6 ft opening on the left side, ${st.icol==='wc'?COLORS[st.wc][0]:{white:'white',wood:'wood-tone',navy:'navy blue'}[st.icol]} cabinets with a white quartz top and 12-inch overhang on the dining side, three counter stools facing the dining room.\n`:st.island==='B'?`Kitchen island: 6 ft long, parallel to the left-wall cabinet run, white quartz top, three counter stools on the side facing the right wall.\n`:''}Natural daylight, realistic materials, no people, no clutter.`;}
+${st.island==='A'?`Kitchen island: ${st.iL} in long with a ${st.iD}-inch-deep countertop, running left-right across the room, ${st.iS===0?'its dining-side cabinet face exactly on the line where the wall used to be':st.iS<0?`set ${-st.iS} in back into the kitchen from the line where the wall used to be`:`extending ${st.iS} in past the old wall line toward the dining room`} (${st.iR}-inch walkway to the right wall, which is the main daily path from the inward-swinging side entry door; open floor in front of the left-wall hallway doorway), ${st.icol==='wc'?wc:{white:'white',wood:'wood-tone',navy:'navy blue'}[st.icol]} cabinets with a white quartz top and ${st.iO}-inch overhang on the dining side, ${seats()} counter stools facing the dining room; dining table placed crosswise near the front window.\n`:st.island==='P'?`Kitchen peninsula: 7 ft long, attached to the right wall where the wall used to be and extending left, leaving a 6 ft opening on the left side, ${st.icol==='wc'?wc:{white:'white',wood:'wood-tone',navy:'navy blue'}[st.icol]} cabinets with a white quartz top and 12-inch overhang on the dining side, three counter stools facing the dining room.\n`:st.island==='B'?`Kitchen island: 6 ft long, parallel to the left-wall cabinet run, white quartz top, three counter stools on the side facing the right wall.\n`:''}Natural daylight, realistic materials, no people, no clutter.`;}
 const cam=new THREE.PerspectiveCamera(68,16/9,0.1,300);
 el('grid').innerHTML=V.map((v,i)=>`<figure><img id="im${i}" alt="${v[0]}"><figcaption>${v[0]}</figcaption></figure>`).join('')+'<figure><img id="implan" alt="俯视平面"><figcaption>俯视平面：左 = 后墙（厨房），右 = 前墙（餐厅），上 = 右墙（玻璃门）；橙点 = 岛台预留电线，亮圆 = 灯具</figcaption></figure>';
 const ocam=new THREE.OrthographicCamera(-16,16,9,-9,0.1,100);ocam.position.set(4.8,30,12.8);ocam.up.set(1,0,0);ocam.lookAt(4.8,0,12.8);
@@ -305,7 +326,7 @@ function buildL(){scene.remove(lg);lg=new THREE.Group();scene.add(lg);const a=m=
 function rd(a,b){const dx=Math.max(0,b[0]-a[1],a[0]-b[1]),dz=Math.max(0,b[2]-a[3],a[2]-b[3]);return Math.round(Math.hypot(dx,dz)*12);}
 function clearance(){const g=iGeo(),top=[g.x0,g.x1,g.tb,g.tf],bx=[g.x0+0.35,g.x1-0.35,g.tb+0.1,g.zf];
  const C=(v,ok,warn)=>v>=ok?'ok':v>=warn?'warn':'bad',I={ok:'✓',warn:'△',bad:'✗'},rows=[];
- const r=(name,v,tgt,cls,note)=>rows.push(`<tr><td>${name}</td><td class="v ${cls}">${I[cls]} ${v}</td><td>${tgt}</td><td>${note||''}</td></tr>`);
+ const r=(name,v,tgt,cls,note)=>CLR.push([name,I[cls]+' '+v,tgt,note||''])&&rows.push(`<tr><td>${name}</td><td class="v ${cls}">${I[cls]} ${v}</td><td>${tgt}</td><td>${note||''}</td></tr>`);
  const back=Math.min(rd(top,[0,9.6,0,2]),rd(top,[9.6,12.2,0,2.5]));r('后墙台面/水槽 ↔ 岛台',back+' in','42–48 in',C(back,42,36),back>60?'很宽：从水槽转身到岛台要走几步':'');
  const left=rd(top,[0,2.1,2,6.83]);r('左墙台面/灶台 ↔ 岛台',left+' in','≥ 42 in',C(left,42,36));
  const fr=rd(top,[0.4,3,6.83,9.83]);r('冰箱 ↔ 岛台',fr+' in','≥ 36 in',C(fr,36,30),'冰箱前角到岛台最近点');
@@ -327,17 +348,18 @@ function clearance(){const g=iGeo(),top=[g.x0,g.x1,g.tb,g.tf],bx=[g.x0+0.35,g.x1
 function update(){sync();buildI();buildL();wallMat.color.set(UPS[st.up][1]);kfloor.material.map=texFor(makeStone(st.floor),13,12.67,6);kfloor.material.needsUpdate=true;buildW();
  V.forEach((v,i)=>{cam.position.set(...v[1]);cam.lookAt(...v[2]);cam.updateProjectionMatrix();renderer.render(scene,cam);el('im'+i).src=renderer.domElement.toDataURL('image/jpeg',0.9);});
  ceilM.visible=false;pwrDot.visible=true;renderer.render(scene,ocam);el('implan').src=renderer.domElement.toDataURL('image/jpeg',0.9);ceilM.visible=true;pwrDot.visible=false;
- if(st.island==='A')clearance();
+ CLR=[];if(st.island==='A')clearance();
  const pk=Object.values(PRESETS).find(p=>p[1]===st.style&&p[2]===st.wc&&p[3]===st.up);
- el('status').textContent='当前：'+(pk?pk[0]:'自定义')+' · 造型 '+STYLES[st.style]+' · 墙裙 '+COLORS[st.wc][0]+' · 上半墙 '+UPS[st.up][0]+' · 厨房地面 '+FLOORS[st.floor][0]+' · 岛台 '+ISL[st.island]+(st.island==='A'?` ${st.iL}×${st.iD} in`:'')+' · 餐厅筒灯 '+DL[st.dl]+(st.island==='none'?'':' · '+PEND[st.pend]);el('prompt').value=makePrompt();}
+ el('status').textContent='当前：'+(pk?pk[0]:'自定义')+' · 造型 '+STYLES[st.style]+' · 墙裙 '+COLORS[st.wc][0]+' · 上半墙 '+UPS[st.up][0]+' · 厨房地面 '+FLOORS[st.floor][0]+' · 岛台 '+ISL[st.island]+(st.island==='A'?` ${st.iL}×${st.iD} in`:'')+' · 餐厅筒灯 '+DL[st.dl]+(st.island==='none'?'':' · '+PEND[st.pend]);el('prompt').value=makeDoc();}
 update();
 el('r-views').insertAdjacentHTML('beforeend',Object.entries(VIEWS).map(([k,v])=>`<button data-k="${k}">${k} ${v[0]}</button>`).join(''));
 function syncV(){el('r-views').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',st.views.includes(+b.dataset.k)));}
-el('r-views').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const k=+b.dataset.k,i=st.views.indexOf(k);if(i>=0){if(st.views.length>1)st.views.splice(i,1);}else{st.views.push(k);st.views.sort();}syncV();el('prompt').value=makePrompt();});
-syncV();el('prompt').value=makePrompt();
+el('r-views').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const k=+b.dataset.k,i=st.views.indexOf(k);if(i>=0){if(st.views.length>1)st.views.splice(i,1);}else{st.views.push(k);st.views.sort();}syncV();el('prompt').value=makeDoc();});
+syncV();el('prompt').value=makeDoc();
 let rq=0;for(const k in IDEF)el('i-'+k).addEventListener('input',e=>{st[k]=+e.target.value;if(!rq)rq=requestAnimationFrame(()=>{rq=0;update();});});
 el('i-reset').addEventListener('click',()=>{Object.assign(st,IDEF);update();});
 el('show-real').addEventListener('click',()=>{Object.assign(st,{style:'frame',wc:'warmwhite',up:'lgreige',floor:'marble',island:'A',icol:'white'},IDEF);update();el('status').scrollIntoView({behavior:'smooth',block:'start'});});
+el('dlmd').addEventListener('click',()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([makeDoc()],{type:'text/markdown;charset=utf-8'}));a.download='design_spec_'+docId()+'.md';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1000);});
 el('copy').addEventListener('click',async()=>{const t=el('prompt');try{await navigator.clipboard.writeText(t.value);el('copied').textContent='已复制';}catch(e){t.select();el('copied').textContent='请按 Ctrl+C 复制';}});
 el('mine').addEventListener('change',e=>{const box=el('minebox');box.textContent='';[...e.target.files].forEach(f=>{const fig=document.createElement('figure');const im=document.createElement('img');im.src=URL.createObjectURL(f);im.alt='';const cap=document.createElement('figcaption');cap.textContent=f.name;fig.append(im,cap);box.append(fig);});});
 }
