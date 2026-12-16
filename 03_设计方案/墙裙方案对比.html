@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>墙面与墙裙方案</title>
+<meta name="claude:search" content="厨房和餐厅打通后的墙面与墙裙设计方案对比页。用简化的3D模型同时显示四个室内视角，可切换预设方案，或单独调整墙裙造型、墙裙颜色和上半墙颜色。类似室内配色可视化工具。">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f6f4f0,#17171a);--ink:light-dark(#1d1d1f,#ececec);--mute:light-dark(#5d5b57,#a8a6a2);--line:light-dark(#dcd8d0,#33333a);--card:light-dark(#ffffff,#202024);--acc:#b3572a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans SC",system-ui,sans-serif;overflow-x:clip}
+main{max-width:1240px;margin:0 auto;padding:26px 18px 48px}
+h1{font-size:32px;line-height:1.1;margin:0 0 6px;font-weight:600}
+h2{font-size:19px;margin:30px 0 10px;font-weight:600}
+p.sub{color:var(--mute);margin:0 0 18px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<h1>墙面与墙裙方案对比</h1>
+<p class="sub">厨房地面统一为暖调浅石纹 LVP，餐厅保留红橡木。墙纸去掉，上半墙重新刷漆；墙裙高约 32"，门窗框刷白。颜色为屏幕示意，实际以色卡为准。</p>
+
+<style>
+.ctl{display:grid;gap:10px;margin-bottom:16px}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.row .lab{width:92px;flex:none;color:var(--mute);font-size:14px}
+.row button{font:inherit;font-size:15px;min-height:44px;padding:0 14px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+.row button[aria-pressed=true]{border-color:var(--acc);color:var(--acc);font-weight:600;box-shadow:inset 0 0 0 1px var(--acc)}
+.row button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.sw{width:18px;height:18px;border-radius:4px;border:1px solid rgba(0,0,0,.2);flex:none}
+</style>
+<div class="ctl">
+<div class="row" id="r-preset"><span class="lab">预设方案</span></div>
+<div class="row" id="r-style"><span class="lab">墙裙造型</span></div>
+<div class="row" id="r-wc"><span class="lab">墙裙颜色</span></div>
+<div class="row" id="r-up"><span class="lab">上半墙</span></div>
+</div>
+
+<style>
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:14px}
+.grid figure{margin:0;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.grid img{display:block;width:100%;aspect-ratio:16/9;background:#eeeae4}
+.grid figcaption{font-size:14px;padding:8px 12px;color:var(--mute)}
+#status{font-size:14px;color:var(--mute);margin:0 0 10px}
+</style>
+<p id="status">正在加载 3D 模型…</p>
+<div class="grid" id="grid"></div>
+
+<style>
+.notes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:14px}
+.notes section{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.notes h3{margin:0 0 4px;font-size:16px}
+.notes .tag{font-size:13px;color:var(--acc);margin:0 0 6px}
+.notes p{margin:0;font-size:15px}
+.tips{margin:0;padding-left:1.2em}
+.tips li{margin:4px 0}
+</style>
+<h2>四个预设方案</h2>
+<div class="notes">
+<section><h3>A 经典暖白方框</h3><p class="tag">最亮 · 最百搭</p><p>暖白方框墙裙配浅灰褐上墙，跟白橱柜连成一体。7 ft 天花下最显空间，是最不容易出错的选择。</p></section>
+<section><h3>B 鼠尾草绿竖条</h3><p class="tag">有个性 · 配橡木最好</p><p>绿色竖条墙裙配暖白上墙，跟橙黄的橡木和暖色石纹地面最协调，有温暖的农舍或殖民式味道。</p></section>
+<section><h3>C 暖灰褐方框</h3><p class="tag">耐脏 · 低调</p><p>介于白和彩色之间，有狗、有孩子的家里最省心。效果比较安静，适合以后靠家具和软装出彩。</p></section>
+<section><h3>D 现有木板直接刷</h3><p class="tag">最省钱 · 最快</p><p>不贴面、不加线条，只上封闭底漆再刷雾蓝灰。可以看到厨房和餐厅两段造型还是不同，这就是只刷漆的效果。</p></section>
+</div>
+
+<h2>不管选哪个都要做的事</h2>
+<ul class="tips">
+<li>撕掉墙纸和葡萄花边，上半墙刷平光或蛋壳光漆</li>
+<li>墙裙、压顶线、踢脚线用 satin 或 semi-gloss，好擦洗</li>
+<li>旧木板刷漆前先上 shellac 或油性封闭底漆，防止单宁透黄</li>
+<li>门窗框和橱柜顶线跟墙裙一起处理，避免橙色木线条到处跳出来</li>
+<li>贴面后插座加延长圈；1978 年前的房子打磨前先测铅</li>
+</ul>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+{
+const COLORS={warmwhite:['暖白','#f7f5f0'],greige:['暖灰褐','#c9bfae'],sage:['鼠尾草绿','#9aa58c'],bluegray:['雾蓝灰','#8e9aa3'],navy:['海军蓝','#3f4b5e']};
+const UPS={white:['暖白','#f3efe7'],lgreige:['浅灰褐','#e4ded2']};
+const STYLES={frame:'方框',bb:'竖条',paint:'现有木板直接刷'};
+const PRESETS={A:['A 经典暖白方框','frame','warmwhite','lgreige'],B:['B 鼠尾草绿竖条','bb','sage','white'],C:['C 暖灰褐方框','frame','greige','white'],D:['D 现有木板直接刷','paint','bluegray','white']};
+const st={style:'frame',wc:'warmwhite',up:'lgreige'};
+const el=id=>document.getElementById(id);
+function btns(row,obj,key,sw){el(row).insertAdjacentHTML('beforeend',Object.entries(obj).map(([k,v])=>`<button data-k="${k}">${sw?`<span class="sw" style="background:${v[1]}"></span>`:''}${Array.isArray(v)?v[0]:v}</button>`).join(''));el(row).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(key==='preset'){const p=PRESETS[b.dataset.k];st.style=p[1];st.wc=p[2];st.up=p[3];}else st[key]=b.dataset.k;update();});}
+btns('r-preset',PRESETS,'preset');btns('r-style',STYLES,'style');btns('r-wc',COLORS,'wc',true);btns('r-up',UPS,'up',true);
+function sync(){const pk=Object.keys(PRESETS).find(k=>{const p=PRESETS[k];return p[1]===st.style&&p[2]===st.wc&&p[3]===st.up;});
+for(const[r,v]of[['r-preset',pk],['r-style',st.style],['r-wc',st.wc],['r-up',st.up]])el(r).querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===v));}
+
+const renderer=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});
+renderer.setSize(960,540,false);
+const scene=new THREE.Scene();scene.background=new THREE.Color(0xeeeae4);
+scene.add(new THREE.AmbientLight(0xffffff,0.7));
+const dl=new THREE.DirectionalLight(0xffffff,0.45);dl.position.set(20,30,10);scene.add(dl);
+const dl2=new THREE.DirectionalLight(0xffffff,0.25);dl2.position.set(-10,20,-20);scene.add(dl2);
+const mat=c=>c instanceof THREE.Material?c:new THREE.MeshLambertMaterial({color:c});
+function box(x0,x1,y0,y1,z0,z1,c,g){const m=new THREE.Mesh(new THREE.BoxGeometry(x1-x0,y1-y0,z1-z0),mat(c));m.position.set((x0+x1)/2,(y0+y1)/2,(z0+z1)/2);(g||scene).add(m);return m;}
+const wallMat=new THREE.MeshLambertMaterial({color:0xf3efe7});
+const T=0.35,HT=7,DH=6.7,WH=2.67;
+const WHITE=0xfafafa,TRIM=0xf8f7f3,CT=0xbdb6a8,GL=0x8fb8de,DOOR=0x9a5b2e,LINE=0xdcdcdc,STAIR=0xa8642e,OAK=0xc28a4c,STONE=0xdcd3c3;
+box(0,13,-0.05,0,0,12.05,STONE);
+for(let x=3;x<13;x+=3)box(x-0.015,x+0.015,0,0.004,0,12.05,0xc9bfae);
+for(let z=1.5;z<12;z+=1.5)box(0,13,0,0.004,z-0.015,z+0.015,0xc9bfae);
+box(0,13,-0.05,0,12.05,26,OAK);
+for(let z=12.6;z<26;z+=0.55)box(0,13,0,0.003,z-0.01,z+0.01,0xb07a40);
+box(-3.4,-T,-0.05,0,11,26,OAK);
+box(-T,13+T,HT,HT+0.1,-T,26+T,0xf9f8f5);
+box(5.6,7.4,HT-0.15,HT,4.3,5.7,0xfff4d6);box(5.6,7.4,HT-0.15,HT,18.3,19.7,0xfff4d6);
+box(-T,13+T,0,HT,-T,0,wallMat);
+box(-T,13+T,0,HT,26,26+T,wallMat);
+box(13,13+T,0,HT,0,26,wallMat);
+box(-T,0,0,HT,0,9.6,wallMat);box(-T,0,DH,HT,9.6,11.9,wallMat);
+box(-T,0,0,HT,11.9,18.5,wallMat);box(-T,0,0,HT,25.7,26,wallMat);
+box(-3.7,-3.4,0,HT,11,26,wallMat);
+box(3.3,9.7,2.75,6.6,25.86,25.9,TRIM);box(3.5,9.5,2.95,6.4,25.84,25.88,GL);
+box(12.88,12.92,2.7,6.5,21.3,24.7,TRIM);box(12.86,12.9,2.9,6.3,21.5,24.5,GL);
+box(3.3,6.8,3.4,6.5,0.02,0.05,TRIM);box(3.5,6.6,3.6,6.3,0.05,0.08,GL);
+box(12.88,12.95,0,6.95,0.85,4.15,TRIM);
+box(12.85,12.92,0,DH,1.1,3.9,DOOR);box(12.8,12.85,3.6,6.1,1.4,3.6,GL);
+box(0,9.6,0,3,0,2,WHITE);box(0,9.7,3,3.12,0,2.1,CT);
+box(4.3,5.8,3.02,3.13,0.4,1.6,0x9a9a9a);
+box(9.6,12.2,0,6.6,0,2,WHITE);
+box(6.8,9.6,4.6,6.6,0,1.1,WHITE);
+box(0,3.4,4.6,6.6,0,1.1,WHITE);
+box(0,1.1,4.6,6.6,1.1,3,WHITE);
+box(0,1.1,5.5,6.6,3,5.5,WHITE);
+box(0,1.7,5.05,5.5,3,5.5,0x9c9c98);
+box(0,1.1,4.6,6.6,5.5,6.6,WHITE);
+box(1.68,1.72,4.65,6.55,1.1,1.13,LINE);
+box(0,2,0,3,2,3,WHITE);box(0,2.1,3,3.12,2,3,CT);
+box(0,2.1,0,3.1,3,5.5,0xb4b4b0);box(0,2.1,3.1,3.14,3,5.5,0x222222);
+box(0,2,0,3,5.5,6.6,WHITE);box(0,2.1,3,3.12,5.5,6.6,CT);
+box(0,2.6,0,5.8,6.6,9.4,0x1c1c1c);
+box(0,2,6,6.8,6.6,9.4,WHITE);
+for(let i=0;i<11;i++){box(-3.4,-0.4,0,0.7*(i+1),22.4-(i+1)*0.9,22.4-i*0.9,STAIR);box(-3.4,-0.4,0.7*(i+1),0.7*(i+1)+0.01,22.4-(i+1)*0.9,22.4-i*0.9,0x8a4f22);}
+box(-0.45,-0.3,0,0.7,13,22.4,TRIM);
+box(-0.6,-0.2,0,3.8,22.0,22.4,0x5a3a22);
+const rail=new THREE.Mesh(new THREE.BoxGeometry(0.14,0.14,Math.hypot(2.96,3.8)),mat(0x5a3a22));rail.position.set(-0.4,4.58,20.3);rail.rotation.x=Math.atan2(2.96,3.8);scene.add(rail);
+for(let i=1;i<5;i++){const z=22.4-i*0.9-0.45;box(-0.45,-0.35,0.7*(i+1),3.1+(22.2-z)*(2.96/3.8),z-0.05,z+0.05,TRIM);}
+box(-3.4,-0.4,0,DH,26,26.15,0x3a2a20);
+
+const SEG=[{a:'x',p:13,n:-1,u0:4.15,u1:12.15,k:'kit'},{a:'x',p:13,n:-1,u0:12.15,u1:21.3,k:'din'},{a:'x',p:13,n:-1,u0:21.3,u1:24.7,k:'din',low:true},{a:'x',p:13,n:-1,u0:24.7,u1:26,k:'din'},{a:'x',p:0,n:1,u0:12.05,u1:18.5,k:'din'},{a:'z',p:26,n:-1,u0:0,u1:13,k:'din'}];
+let wg=new THREE.Group();scene.add(wg);
+function pc(s,u0,u1,y0,y1,d0,d1,c){if(s.a==='x'){const xa=s.p+s.n*d0,xb=s.p+s.n*d1;box(Math.min(xa,xb),Math.max(xa,xb),y0,y1,u0,u1,c,wg);}else{const za=s.p+s.n*d0,zb=s.p+s.n*d1;box(u0,u1,y0,y1,Math.min(za,zb),Math.max(za,zb),c,wg);}}
+function buildW(){scene.remove(wg);wg=new THREE.Group();scene.add(wg);
+ const base=new THREE.Color(COLORS[st.wc][1]);const m0=new THREE.MeshLambertMaterial({color:base});const m1=new THREE.MeshLambertMaterial({color:base.clone().multiplyScalar(0.9)});const mg=new THREE.MeshLambertMaterial({color:base.clone().multiplyScalar(0.72)});
+ SEG.forEach(s=>{const{u0,u1}=s;const H=WH;
+  pc(s,u0,u1,0,H,0,0.06,m0);
+  pc(s,u0,u1,H-0.02,H+0.12,0,0.18,m0);
+  pc(s,u0,u1,0,0.42,0,0.12,m0);
+  if(st.style==='frame'){const n=Math.max(1,Math.round((u1-u0)/2.3)),w=(u1-u0)/n;for(let i=0;i<n;i++){const a=u0+i*w+0.3,b=u0+(i+1)*w-0.3;if(b-a<0.4)continue;const y0=0.7,y1=H-0.3,t=0.08;pc(s,a,b,y1-t,y1,0.06,0.11,m1);pc(s,a,b,y0,y0+t,0.06,0.11,m1);pc(s,a,a+t,y0,y1,0.06,0.11,m1);pc(s,b-t,b,y0,y1,0.06,0.11,m1);}}
+  else if(st.style==='bb'){for(let u=u0+0.7;u<u1-0.3;u+=1.35)pc(s,u-0.13,u+0.13,0.42,H,0.06,0.12,m0);pc(s,u0,u1,H-0.4,H-0.02,0.06,0.12,m0);}
+  else{if(s.k==='kit'){for(let u=u0;u<=u1;u+=2)pc(s,u-0.15,u+0.15,0.42,H,0.06,0.1,m0);pc(s,u0,u1,1.3,1.55,0.06,0.1,m0);}else{for(let y=0.9;y<H-0.2;y+=0.45)pc(s,u0,u1,y-0.015,y+0.015,0.06,0.065,mg);}}
+ });}
+const V=[['视角1：楼梯口看厨房',[1.4,5,24.6],[8,2.8,0]],['视角2：厨房角看餐厅',[11.6,5,2.6],[4.5,2.8,26]],['视角3：右墙长墙（厨房门到前窗）',[1.3,4.6,3.2],[13,2.2,17]],['视角4：楼梯和正门',[11.5,5,13.5],[-1,3,24]]];
+const cam=new THREE.PerspectiveCamera(74,16/9,0.1,300);
+el('grid').innerHTML=V.map((v,i)=>`<figure><img id="im${i}" alt="${v[0]}"><figcaption>${v[0]}</figcaption></figure>`).join('');
+function update(){sync();wallMat.color.set(UPS[st.up][1]);buildW();
+ V.forEach((v,i)=>{cam.position.set(...v[1]);cam.lookAt(...v[2]);cam.updateProjectionMatrix();renderer.render(scene,cam);el('im'+i).src=renderer.domElement.toDataURL('image/jpeg',0.9);});
+ const pk=Object.values(PRESETS).find(p=>p[1]===st.style&&p[2]===st.wc&&p[3]===st.up);
+ el('status').textContent='当前：'+(pk?pk[0]:'自定义')+' · 造型 '+STYLES[st.style]+' · 墙裙 '+COLORS[st.wc][0]+' · 上半墙 '+UPS[st.up][0];}
+update();
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>厨房餐厅布局模型</title>
+<meta name="claude:search" content="一栋殖民式住宅一楼厨房和餐厅打通后的3D布局示意模型。页面同时显示平面图和四个室内视角，可点击切换大图，并附有布局说明。类似于简化的室内建模或平面图存档。">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f6f4f0,#17171a);--ink:light-dark(#1d1d1f,#ececec);--mute:light-dark(#5d5b57,#a8a6a2);--line:light-dark(#dcd8d0,#33333a);--card:light-dark(#ffffff,#202024);--acc:#c2622d}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans SC",system-ui,sans-serif;overflow-x:clip}
+main{max-width:1180px;margin:0 auto;padding:28px 18px 48px}
+h1{font-size:34px;line-height:1.1;margin:0 0 6px;font-weight:600}
+h2{font-size:20px;margin:36px 0 10px;font-weight:600}
+p.sub{color:var(--mute);margin:0 0 20px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<h1>一楼厨房与餐厅布局模型</h1>
+<p class="sub">原墙已拆除，厨房约 13×12 ft，餐厅约 13×13 ft，天花约 7 ft。示意模型，尺寸为估计值。</p>
+
+<style>
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.tabs button{font:inherit;font-size:15px;min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.tabs button[aria-pressed=true]{border-color:var(--acc);color:var(--acc);font-weight:600}
+.tabs button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+#stage{width:100%;aspect-ratio:16/9;border-radius:12px;overflow:hidden;border:1px solid var(--line);background:#eeeae4}
+#stage canvas{display:block;width:100%!important;height:100%!important}
+.legend{font-size:13px;color:var(--mute);margin-top:10px}
+</style>
+<div class="tabs" id="tabs">
+<button id="b-plan" data-v="plan">平面（上 = 后墙）</button>
+<button id="b-v1" data-v="v1">视角1：楼梯口 → 厨房</button>
+<button id="b-v2" data-v="v2">视角2：厨房角 → 餐厅</button>
+<button id="b-v3" data-v="v3">视角3：冰箱和门洞</button>
+<button id="b-v4" data-v="v4">视角4：楼梯和正门</button>
+</div>
+<div id="stage"></div>
+<p class="legend">平面颜色：绿 = 卫生间 · 黑 = 走廊 · 灰 = 楼梯 · 黄 = 客厅 · 橙 = 游戏室 · 右侧浅灰 = 240 sf 扩建 · 深棕 = 正门。红线 = 原墙位置 · 黄点 = 岛台预留电线 · 彩色方块 = 各视角相机位置。</p>
+
+<style>
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px}
+.grid figure{margin:0;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;cursor:pointer}
+.grid img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:#eeeae4}
+.grid figcaption{font-size:14px;padding:8px 12px;color:var(--mute)}
+</style>
+<h2>全部视角一览</h2>
+<div class="grid" id="grid"></div>
+
+<style>
+.notes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:14px}
+.notes section{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.notes h3{margin:0 0 6px;font-size:16px}
+.notes ul{margin:0;padding-left:1.2em}
+.notes li{margin:3px 0}
+</style>
+<h2>布局说明</h2>
+<div class="notes">
+<section><h3>整体</h3><ul>
+<li>主体 34×26 ft 两层殖民式（garrison colonial），前墙二楼悬挑 1 ft</li>
+<li>厨房在后、餐厅在前，宽约 13 ft，总进深 26 ft</li>
+<li>原墙非承重，墙面和天花将补平；无梁</li>
+<li>右侧为 12×20 ft 一层扩建，其右为 22×22 ft 车库</li>
+</ul></section>
+<section><h3>厨房</h3><ul>
+<li>后墙：转角台面 → 水槽（窗下）→ 吊柜 → 双开立柜（最右）</li>
+<li>左墙（L 形）：灶台（上方吊柜带抽油烟机）→ 小台面柜 → 冰箱（上方吊柜）→ 通往走廊的门洞</li>
+<li>吊柜从冰箱上方沿左墙连续到窗户左侧</li>
+<li>右墙靠后：带玻璃的木门，通往扩建</li>
+<li>现有地面为地板革，墙裙为浅木色</li>
+</ul></section>
+<section><h3>餐厅</h3><ul>
+<li>前墙：大窗（实际为凸窗，模型简化为平窗）</li>
+<li>右墙靠前：普通窗</li>
+<li>左墙：后段实墙；前段对楼梯敞开，有扶手栏杆</li>
+<li>现有地面为红橡木实木地板，墙裙为深色</li>
+</ul></section>
+<section><h3>周边</h3><ul>
+<li>正门进来约 3 ft 是楼梯，往后墙方向上二楼；右为餐厅，左为客厅</li>
+<li>地下室楼梯在上楼楼梯下方，从走廊进入</li>
+<li>厨房门洞 → 走廊：左为地下室楼梯，右为卫生间，往里通客厅和游戏室</li>
+<li>原墙中间有从地下室上来的电线，留给未来的岛台</li>
+</ul></section>
+</div>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+{
+const stage=document.getElementById('stage');
+const renderer=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});
+renderer.setPixelRatio(Math.min(2,window.devicePixelRatio));
+stage.appendChild(renderer.domElement);
+const scene=new THREE.Scene();scene.background=new THREE.Color(0xeeeae4);
+scene.add(new THREE.AmbientLight(0xffffff,0.72));
+const dl=new THREE.DirectionalLight(0xffffff,0.45);dl.position.set(20,30,10);scene.add(dl);
+const dl2=new THREE.DirectionalLight(0xffffff,0.22);dl2.position.set(-10,20,-20);scene.add(dl2);
+const mat=c=>new THREE.MeshLambertMaterial({color:c});
+function box(x0,x1,y0,y1,z0,z1,c,g){const m=new THREE.Mesh(new THREE.BoxGeometry(x1-x0,y1-y0,z1-z0),mat(c));m.position.set((x0+x1)/2,(y0+y1)/2,(z0+z1)/2);(g||scene).add(m);return m;}
+const WALL=0xeae7e0,T=0.35,HT=7,DH=6.7;
+const WHITE=0xfafafa,CT=0xbdb6a8,LW=0xc8904f,DW=0x5b3a26,GL=0x8fb8de,DOOR=0x9a5b2e,LINE=0xdcdcdc,STAIR=0xa8642e;
+box(0,13,-0.05,0,0,12.2,0x8f9484);
+box(0,13,-0.05,0,12.2,26,0xc28a4c);
+box(-3.4,-T,-0.05,0,11,26,0xc28a4c);
+box(0,13,0,0.03,12.05,12.35,0xe24b4a);
+const ceil=new THREE.Group();scene.add(ceil);
+box(-T,13+T,HT,HT+0.1,-T,26+T,0xf7f5f0,ceil);
+box(0,13,HT-0.03,HT,12.05,12.35,0xe24b4a,ceil);
+box(5.6,7.4,HT-0.15,HT,4.3,5.7,0xfff4d6,ceil);box(5.6,7.4,HT-0.15,HT,18.3,19.7,0xfff4d6,ceil);
+box(-T,13+T,0,HT,-T,0,WALL);
+box(-T,13+T,0,HT,26,26+T,WALL);
+box(3.5,9.5,2.2,6.4,25.92,25.98,GL);
+box(13,13+T,0,HT,0,26,WALL);
+box(-T,0,0,HT,0,9.6,WALL);box(-T,0,DH,HT,9.6,11.9,WALL);
+box(-T,0,0,HT,11.9,18.5,WALL);box(-T,0,0,HT,25.7,26,WALL);
+box(-3.7,-3.4,0,HT,11,26,WALL);
+box(3.5,6.6,3.6,6.3,0.02,0.08,GL);
+box(12.92,12.98,2.8,6.3,21.5,24.5,GL);
+box(12.85,12.95,0,DH,1.1,3.9,DOOR);box(12.8,12.85,3.6,6.1,1.4,3.6,GL);
+box(0,9.6,0,3,0,2,WHITE);box(0,9.7,3,3.12,0,2.1,CT);
+box(4.3,5.8,3.02,3.13,0.4,1.6,0x9a9a9a);
+box(9.6,12.2,0,6.6,0,2,WHITE);
+box(6.8,9.6,4.6,6.6,0,1.1,WHITE);
+box(0,3.4,4.6,6.6,0,1.1,WHITE);
+box(0,1.1,4.6,6.6,1.1,3,WHITE);
+box(0,1.1,5.5,6.6,3,5.5,WHITE);
+box(0,1.7,5.05,5.5,3,5.5,0x9c9c98);
+box(1.55,1.7,5.0,5.1,3.05,5.45,0x6e6e6a);
+box(0,1.1,4.6,6.6,5.5,6.6,WHITE);
+box(1.68,1.72,4.65,6.55,1.1,1.13,LINE);
+box(1.1,1.13,4.65,6.55,2.18,2.22,LINE);
+box(0,2,0,3,2,3,WHITE);box(0,2.1,3,3.12,2,3,CT);
+box(0,2.1,0,3.1,3,5.5,0xb4b4b0);box(0,2.1,3.1,3.14,3,5.5,0x222222);
+box(0,2,0,3,5.5,6.6,WHITE);box(0,2.1,3,3.12,5.5,6.6,CT);
+box(0,2.6,0,5.8,6.6,9.4,0x1c1c1c);
+box(0,2,6,6.8,6.6,9.4,WHITE);
+box(12.94,13,0,3,4.1,12.2,LW);
+box(12.94,13,0,3,12.2,26,DW);
+box(0,0.06,0,3,12.35,18.5,DW);
+box(0,13,0,2.2,25.94,26,DW);
+const dot=new THREE.Mesh(new THREE.CylinderGeometry(0.35,0.35,0.05,20),mat(0xef9f27));dot.position.set(6.5,0.05,12.6);scene.add(dot);
+for(let i=0;i<11;i++){box(-3.4,-0.4,0,0.7*(i+1),22.4-(i+1)*0.9,22.4-i*0.9,STAIR);}
+box(-0.45,-0.3,0,0.7,13,22.4,0x5a3a22);
+box(-0.6,-0.2,0,3.8,22.0,22.4,0x5a3a22);
+const rl=Math.hypot(2.96,3.8);const rail=new THREE.Mesh(new THREE.BoxGeometry(0.14,0.14,rl),mat(0x5a3a22));rail.position.set(-0.4,3.1+1.48,22.2-1.9);rail.rotation.x=Math.atan2(2.96,3.8);scene.add(rail);
+for(let i=1;i<5;i++){const z=22.4-i*0.9-0.45;const top=3.1+(22.2-z)*(2.96/3.8);box(-0.45,-0.35,0.7*(i+1),top,z-0.05,z+0.05,0xf2efe8);}
+box(-3.4,-0.4,0,DH,26,26.15,0x3a2a20);
+const plan=new THREE.Group();scene.add(plan);
+function zone(x0,x1,z0,z1,c){box(x0,x1,-0.08,-0.02,z0,z1,c,plan);}
+zone(13+T,25+T,0,20,0xd6d2ca);
+zone(-5.5,-T,0,8.2,0x97c459);
+zone(-5.5,-T,8.2,11,0x444444);
+zone(-3.4,-T,11,26,0xb3b3b3);
+zone(-20.6,-3.7,11,26,0xfac775);
+zone(-20.6,-5.7,-12,11,0xf0997b);
+const V={v1:{p:[1.4,5,24.6],t:[8,2.8,0],c:0xd85a30},v2:{p:[11.6,5,2.6],t:[4.5,2.8,26],c:0x534ab7},v3:{p:[10.5,5,13],t:[0,3,6],c:0x0f6e56},v4:{p:[11.5,5,13.5],t:[-1,3,24],c:0xd4537e}};
+Object.values(V).forEach(v=>{box(v.p[0]-0.45,v.p[0]+0.45,7.3,7.7,v.p[2]-0.45,v.p[2]+0.45,v.c,plan);const g=new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(v.p[0],7.5,v.p[2]),new THREE.Vector3(v.p[0]+(v.t[0]-v.p[0])*0.3,7.5,v.p[2]+(v.t[2]-v.p[2])*0.3)]);plan.add(new THREE.Line(g,new THREE.LineBasicMaterial({color:v.c})));});
+const cam=new THREE.PerspectiveCamera(70,16/9,0.1,300);
+const names={plan:'平面（上 = 后墙）',v1:'视角1：楼梯口 → 厨房',v2:'视角2：厨房角 → 餐厅',v3:'视角3：冰箱和门洞',v4:'视角4：楼梯和正门'};
+let cur='plan';
+function place(v){
+ if(v==='plan'){ceil.visible=false;plan.visible=true;cam.fov=44;cam.position.set(2,56,7);cam.up.set(0,0,-1);cam.lookAt(2,0,7);}
+ else{ceil.visible=true;plan.visible=false;cam.fov=74;cam.up.set(0,1,0);cam.position.set(...V[v].p);cam.lookAt(...V[v].t);}
+ cam.updateProjectionMatrix();}
+function size(){const w=stage.clientWidth,h=Math.round(w*9/16);renderer.setSize(w,h,false);}
+function show(v){cur=v;place(v);renderer.render(scene,cam);document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));}
+document.getElementById('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(b.dataset.v);});
+const ro=new ResizeObserver(()=>{size();show(cur);});ro.observe(stage);
+size();
+const grid=document.getElementById('grid');
+grid.innerHTML=Object.keys(names).map(k=>{place(k);renderer.render(scene,cam);return `<figure data-v="${k}"><img alt="${names[k]}" src="${renderer.domElement.toDataURL('image/png')}"><figcaption>${names[k]}</figcaption></figure>`;}).join('');
+grid.addEventListener('click',e=>{const f=e.target.closest('figure');if(f){show(f.dataset.v);stage.scrollIntoView({behavior:'smooth',block:'center'});}});
+show('plan');
+}
+</script>
+</body>
+</html>
