@@ -47,18 +47,6 @@ window.DESIGNS = [
     ]
   },
   {
-    id: '2026-12-16_A_island_A_54in',
-    status: 'archive',
-    label: '存档 2026-12-16：A + 柔白大理石 + 岛台甲 54 in（白）',
-    folder: 'archive/2026-12-16_A_island_A_54in',
-    desc: '暖白方框墙裙、浅灰褐上墙，厨房白色石纹 LVP；岛台 4.5 ft 横放在原墙位置，白色柜体配白色石英台面，餐厅侧悬挑放两张高脚凳；餐厅用嵌入式筒灯。',
-    settings: { style: 'frame', wc: 'warmwhite', up: 'lgreige', floor: 'marble', island: 'A', icol: 'white', itop: 'whiteqz', iL: 54, iD: 36, iO: 12, iR: 42, iS: 0 },
-    images: [
-      ['render_A_island_A_1_dining_to_kitchen.png', '1 餐厅看厨房'],
-      ['render_A_island_A_2_kitchen_to_dining_stairs.png', '2 厨房入口看餐厅及楼梯']
-    ]
-  },
-  {
     id: '2026-12-16_A_white_floor_no_island',
     status: 'archive',
     label: '存档 2026-12-16：A + 柔白大理石，无岛台',
