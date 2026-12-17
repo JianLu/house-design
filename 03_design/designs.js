@@ -1,6 +1,22 @@
 // 「模拟实物图」下拉列表里的设计。新增或存档一个设计时，在这里加一条（路径相对于 03_design）。
 window.DESIGNS = [
   {
+    id: 'design02',
+    name: '纵向岛台',
+    status: 'wip',
+    label: '进行中 纵向岛台：鼠尾草绿竖条墙裙 + 柔白大理石地面 + 纵向绿色岛台 6 ft 配白石英 + 线形吊灯 + 2×2 筒灯',
+    folder: 'design02',
+    spec: 'design02/design_spec.md',
+    desc: 'Saybrook Sage 鼠尾草绿竖条（board-and-batten）墙裙、暖白上墙，厨房柔白大理石 LVP；岛台乙：6 ft 纵向放置、平行左墙，鼠尾草绿柜体配白色石英台面，3 个高脚凳朝右墙；岛台上 1 条线形吊灯，餐厅 2×2 筒灯，餐桌纵放居中。',
+    settings: { style: 'bb', wc: 'saybrook', up: 'white', floor: 'marble', island: 'B', icol: 'wc', itop: 'whiteqz', dl: '2x2', pend: 'lin' },
+    images: [
+      ['render_1_dining_to_kitchen.png', '1 餐厅看厨房'],
+      ['render_2_kitchen_to_dining_stairs.png', '2 厨房入口看餐厅及楼梯'],
+      ['render_3_center_to_dining.png', '3 中央看餐厅'],
+      ['render_4_center_to_island.png', '4 中央看岛台']
+    ]
+  },
+  {
     id: 'design_white',
     name: '白色岛台',
     status: 'wip',
