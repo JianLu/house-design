@@ -38,7 +38,7 @@ Base images in §4 are already-confirmed layouts. Prefer them over the raw photo
 - **Everywhere**:
   - The ceiling is flat with no beam or soffit at the old wall line.
   - The fridge is **black**, not stainless.
-  - Wainscoting is continuous, 30 in high.
+  - Wainscoting is continuous, 30 in high. The image tool tends to draw it too tall (36–40 in), so always say in the prompt: "top of the cap rail exactly 30 inches above the floor, about 6 inches lower than the 36-inch island countertop, below door-knob height, about 3/8 of an 80-inch door". Check it against a door: the cap rail should sit about 3/8 of the way up the door.
   - The tile-to-oak transition is a straight line at the old wall line.
   - If 岛台 is 不要岛台, there must be no island or cart.
 
