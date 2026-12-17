@@ -1,6 +1,20 @@
 // 「模拟实物图」下拉列表里的设计。新增或存档一个设计时，在这里加一条（路径相对于 03_design）。
 window.DESIGNS = [
   {
+    id: 'design_white',
+    name: '白色岛台',
+    status: 'wip',
+    label: '进行中 白色岛台：暖白竖条细槽墙裙 + 暖石灰石地面 + 暖白岛台 54×36 配橡木台面 + 2 玻璃吊灯 + 2×2 筒灯',
+    folder: 'design_white',
+    spec: 'design_white/design_spec.md',
+    desc: '暖白竖条细槽（beadboard）墙裙、浅灰褐上墙，厨房暖石灰石 LVP；岛台 54×36 in 横放在原墙线，暖白柜体（同墙裙）配橡木实木（butcher block）台面，2 个黑色高脚凳；岛台上 2 盏透明玻璃吊灯，餐厅 2×2 筒灯，厨房保留吸顶灯。',
+    settings: { style: 'groove', wc: 'warmwhite', up: 'lgreige', floor: 'limestone', island: 'A', icol: 'wc', itop: 'oak', dl: '2x2', pend: '2', iL: 54, iD: 36, iO: 12, iR: 42, iS: 0 },
+    images: [
+      ['render_1_dining_to_kitchen.png', '1 餐厅看厨房'],
+      ['render_2_kitchen_to_dining_stairs.png', '2 厨房入口看餐厅及楼梯']
+    ]
+  },
+  {
     id: 'design01',
     name: 'design01',
     status: 'archive',

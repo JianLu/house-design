@@ -15,5 +15,5 @@
 5. 在 [designs.js](designs.js) 里新增或更新这个设计的一条（文件夹、说明、3D 设置、效果图列表），design.html「模拟实物图」的下拉列表就能选到它
 
 ## 当前
-- 进行中：暂无（新设计在 design.html 填好名称后下载设计文档开始）
+- 进行中：[白色岛台](design_white)（暖白竖条细槽墙裙 + 暖石灰石地面 + 暖白岛台 54×36 配橡木台面 + 2 吊灯 + 2×2 筒灯）
 - 存档：[2026-12-16_design01](archive/2026-12-16_design01)（A 暖白方框墙裙 + 暖石灰石地面 + 海军蓝岛台 54×36 配橡木台面 + 2 吊灯 + 2×2 筒灯）、[2026-12-16_A_white_floor_no_island](archive/2026-12-16_A_white_floor_no_island)（A 方案，白色石纹地面，无岛台）、[2026-12-16_A_island_A_54in](archive/2026-12-16_A_island_A_54in)（A 方案，岛台甲 54 in）
