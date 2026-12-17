@@ -1,6 +1,22 @@
 // 「模拟实物图」下拉列表里的设计。新增或存档一个设计时，在这里加一条（路径相对于 03_design）。
 window.DESIGNS = [
   {
+    id: 'design03',
+    name: '半岛蓝灰',
+    status: 'wip',
+    label: '进行中 半岛蓝灰：雾蓝灰竖条墙裙 + 柔白大理石地面 + 雾蓝灰半岛 7 ft 配卡拉卡塔石英 + 3 玻璃吊灯 + 2×2 筒灯',
+    folder: 'design03',
+    spec: 'design03/design_spec.md',
+    desc: '雾蓝灰竖条（board-and-batten）墙裙、米黄上墙，厨房柔白大理石 LVP；半岛 7 ft 沿原墙线从右墙伸出，左侧留约 6 ft 通道，雾蓝灰柜体配卡拉卡塔石英台面，餐厅一侧 3 个高脚凳；半岛上 3 盏透明玻璃吊灯，餐厅 2×2 筒灯，餐桌横放靠近凸窗。',
+    settings: { style: 'bb', wc: 'bluegray', up: 'cream', floor: 'marble', island: 'P', icol: 'wc', itop: 'calacatta', dl: '2x2', pend: '3' },
+    images: [
+      ['render_1_dining_to_kitchen.png', '1 餐厅看厨房'],
+      ['render_2_kitchen_to_dining_stairs.png', '2 厨房入口看餐厅及楼梯'],
+      ['render_3_center_to_dining.png', '3 中央看餐厅'],
+      ['render_4_center_to_island.png', '4 中央看岛台']
+    ]
+  },
+  {
     id: 'design02',
     name: '纵向岛台',
     status: 'archive',
