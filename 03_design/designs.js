@@ -11,7 +11,9 @@ window.DESIGNS = [
     settings: { style: 'groove', wc: 'warmwhite', up: 'lgreige', floor: 'limestone', island: 'A', icol: 'wc', itop: 'oak', dl: '2x2', pend: '2', iL: 54, iD: 36, iO: 12, iR: 42, iS: 0 },
     images: [
       ['render_1_dining_to_kitchen.png', '1 餐厅看厨房'],
-      ['render_2_kitchen_to_dining_stairs.png', '2 厨房入口看餐厅及楼梯']
+      ['render_2_kitchen_to_dining_stairs.png', '2 厨房入口看餐厅及楼梯'],
+      ['render_3_center_to_dining.png', '3 中央看餐厅'],
+      ['render_4_center_to_island.png', '4 中央看岛台']
     ]
   },
   {

@@ -1,10 +1,10 @@
-# 厨房餐厅改造设计文档：白色岛台
+# 厨房餐厅改造设计文档：白色+岛台
 
-- 设计名称：白色岛台
-- 设计编号：custom_limestone_isl54x36_oak_2p_2x2（按设计选择自动生成，用来区分版本）
-- 生成于 2026/12/16 18:57:55，来源：方案设计页面
+- 设计名称：白色+岛台
+- 设计编号：B_limestone_isl54x36_2p_2x2（按设计选择自动生成，用来区分版本）
+- 生成于 2026/12/16 19:06:35，来源：方案设计页面
 
-工作文件夹：03_design/design_white/。本文档在文件夹里统一存为 design_spec.md，效果图也放在同一个文件夹；定稿后把文件夹移到 03_design/archive/<日期>_design_white/
+工作文件夹：03_design/白色+岛台/。本文档在文件夹里统一存为 design_spec.md，效果图也放在同一个文件夹；定稿后把文件夹移到 03_design/archive/<日期>_白色+岛台/
 
 ## 1. 房屋布局（实测，生成效果图时不要改）
 - 殖民式住宅一楼。厨房（后）和餐厅（前）之间的非承重墙已拆除，打通成 13 ft × 25 ft 8 in；天花 90 in 平顶，补平后无梁、无下吊
@@ -20,16 +20,16 @@
 ## 2. 设计选择
 | 项目 | 选择 |
 | --- | --- |
-| 配色方案 | 自定义 |
-| 墙裙 | 竖条细槽（Copilot 款），暖白 #f7f5f0，高 30 in，satin 或 semi-gloss |
-| 上半墙 | 浅灰褐 #e4ded2，平光或蛋壳光 |
+| 配色方案 | B 鼠尾草绿竖条 |
+| 墙裙 | 竖条，Saybrook Sage #a5ab8c，高 30 in，satin 或 semi-gloss |
+| 上半墙 | White Dove #efede4，平光或蛋壳光 |
 | 门窗框 | 白色，和墙裙一起处理 |
 | 橱柜 | 保留白色凸板门橱柜，五金换拉丝镍 |
 | 厨房地面 | 暖石灰石 LVP，18×36 in 大板 |
 | 餐厅地面 | 红橡木，保留并翻新 |
 | 岛台 | 甲：横放，台面 54×36 in，座位悬挑 12 in，柜体靠餐厅一面在原墙线，到右墙 42 in，2 个高脚凳 |
-| 岛台柜体 | 暖白（同墙裙） |
-| 岛台台面 | 橡木实木（butcher block） #b98a55，厚约 1½ in；暖，和餐厅红橡木呼应；要定期上油，怕长时间泡水 |
+| 岛台柜体 | Saybrook Sage（同墙裙） |
+| 岛台台面 | 白色石英 #eceae4，厚约 1¼ in（3 cm）；耐污、免保养，最稳妥 |
 | 岛台吊灯 | 2 盏小吊灯，灯罩底离地约 68 in |
 | 厨房灯 | 保留现有吸顶 LED |
 | 餐厅筒灯 | 超薄 LED 筒灯 2×2（4 个） |
@@ -57,6 +57,10 @@
 | --- | --- | --- | --- |
 | 1 餐厅看厨房 | 01_current_photos/dining_to_kitchen.jpg | 最左边是白框走廊门洞，紧挨冰箱，中间没有墙；玻璃门在右墙靠后；右墙厨房段没有窗 | render_1_dining_to_kitchen.png |
 | 2 厨房入口看餐厅及楼梯 | 03_design/archive/2026-12-16_design01/render_2_kitchen_to_dining_stairs.png（已确认布局，天花上没有吸顶灯）；参考 01_current_photos/kitchen_to_stairs_and_front_door.jpg | 画面里不要出现厨房吸顶灯（它在相机身后上方）；右边是冰箱和紧挨着的门洞，门洞里看到走廊左侧墙上的地下室门；楼梯缩在墙线后面，正门在楼梯底端正对楼梯；凸窗要有角度 | render_2_kitchen_to_dining_stairs.png |
+| 3 中央看餐厅 | 03_design/layout_refs/view3_center_to_dining_3d.jpg（3D 布局参考，定相机和位置）；风格参考：同一设计的视角 1/2 效果图 | 岛台在相机身后，画面里只看到餐厅；凸窗居中且要有角度；左边是右墙的窗，右边依次是实墙、楼梯扶手栏杆和楼梯底端的正门；天花上只有餐厅筒灯（吊灯在相机身后） | render_3_center_to_dining.png |
+| 4 中央看岛台 | 03_design/layout_refs/view4_center_to_island_3d.jpg（3D 布局参考，定相机和位置）；风格参考：同一设计的视角 1/2 效果图 | 岛台居中，座位一侧和高脚凳朝向相机；左边冰箱和紧挨着的门洞，中间没有墙；右边玻璃门，右墙厨房段没有窗；相机站在餐桌处，画面底边可能露出两把餐椅椅背 | render_4_center_to_island.png |
+| 3 中央看餐厅 | 03_design/layout_refs/view3_center_to_dining_3d.png（3D 布局参考，定相机和位置）；风格参考：同一设计的视角 1/2 效果图 | 岛台在相机身后，画面里只看到餐厅；凸窗居中且要有角度；左边是右墙的窗，右边依次是实墙、楼梯扶手栏杆和楼梯底端的正门；天花上只有餐厅筒灯（吊灯在相机身后） | render_3_center_to_dining.png |
+| 4 中央看岛台 | 03_design/layout_refs/view4_center_to_island_3d.png（3D 布局参考，定相机和位置）；风格参考：同一设计的视角 1/2 效果图 | 岛台居中，座位一侧和高脚凳朝向相机；左边冰箱和紧挨着的门洞，中间没有墙；右边玻璃门，右墙厨房段没有窗；餐桌在相机身后，不出现 | render_4_center_to_island.png |
 
 ## 5. Render brief (English)
 
@@ -64,12 +68,16 @@ Photorealistic interior photo of a colonial house, open kitchen and dining room 
 Kitchen: white raised-panel cabinets; sink under the back-wall window; tall white double-door pantry at the right end of the back wall; wood door with glass panes on the right wall near the back corner; L-shaped run on the left wall with range and hood under upper cabinets, then a black French-door refrigerator, then a white-trimmed doorway to a hallway directly next to the refrigerator at the old wall line; through it the stained-wood basement door is seen on the hallway's left wall.
 Dining room: 9 ft wide bay window centered on the front wall; a regular window on the right wall near the front; the front part of the left wall opens to a staircase tucked behind the wall line, with a honey-oak handrail, newel post and spindle balusters, rising toward the kitchen; the dark wood front door is at the foot of the stairs, facing straight up the stairs.
 Floors: kitchen in warm beige limestone-look LVP, large 18x36 tiles; dining room in honey red oak hardwood; clean straight transition where the wall used to be.
-Walls: continuous 30-inch vertical tongue-and-groove beadboard-style wainscoting with narrow V-grooves, painted warm white (approx #f7f5f0), running along the right wall through both rooms and around the dining room, with a cap rail and matching baseboard; upper walls light greige (approx #e4ded2); door and window trim white.
-Kitchen island: 54 in long with a 36-inch-deep countertop, running left-right across the room, its dining-side cabinet face exactly on the line where the wall used to be (42-inch walkway to the right wall, which is the main daily path from the inward-swinging side entry door; open floor in front of the left-wall hallway doorway), warm white cabinets with a natural white-oak butcher block countertop and 12-inch overhang on the dining side, 2 counter stools facing the dining room; dining table placed crosswise near the front window.
+Walls: continuous 30-inch board-and-batten wainscoting with vertical battens about 16 inches apart, painted Saybrook Sage (approx #a5ab8c), running along the right wall through both rooms and around the dining room, with a cap rail and matching baseboard; upper walls White Dove (approx #efede4); door and window trim white.
+Kitchen island: 54 in long with a 36-inch-deep countertop, running left-right across the room, its dining-side cabinet face exactly on the line where the wall used to be (42-inch walkway to the right wall, which is the main daily path from the inward-swinging side entry door; open floor in front of the left-wall hallway doorway), Saybrook Sage cabinets with a white quartz countertop and 12-inch overhang on the dining side, 2 counter stools facing the dining room; dining table placed crosswise near the front window.
 Natural daylight, realistic materials, no people, no clutter.
 
 - View 1: from the dining room looking back into the kitchen (black refrigerator and hallway doorway on the left, glass door on the right). Edit the base image for this view; keep its camera, perspective and all architecture; change only finishes, furniture and lighting as described above.
 - View 2: from the kitchen back-right corner at the glass door, looking diagonally toward the dining room, the bay window, the staircase and the front door, refrigerator on the right. The kitchen flush-mount ceiling light is above and behind the camera and must NOT appear anywhere in this image; the only ceiling fixtures visible are the island pendants and the dining-room recessed lights. Edit the base image for this view; keep its camera, perspective and all architecture; change only finishes, furniture and lighting as described above.
+- View 3: from the center of the room, standing just on the dining side of the island (the island and stools are behind the camera), at about 5 ft eye height, looking straight toward the front wall: the bay window centered with the dining table in front of it, the right-wall window with blinds on the left of the frame, and on the right the solid wainscoted wall, then the open stair section with balusters and the front door at the foot of the stairs. Use the 3D layout reference for camera and positions and the view 1/2 renders of this design for finishes; render a new photorealistic image.
+- View 4: from the center of the dining room, standing at the dining table at about 5 ft eye height (the tops of two dining-chair backs may show at the bottom edge), looking back toward the kitchen with the island centered in the frame: the island seating side with the stools facing the camera, the pendants above it, and behind it the sink under the back-wall window and the pantry; the black refrigerator and the hallway doorway right next to it on the left, the wood door with glass panes on the right wall. Use the 3D layout reference for camera and positions and the view 1/2 renders of this design for finishes; render a new photorealistic image.
+- View 3: from the center of the room, standing just on the dining side of the island (the island and stools are behind the camera), at about 5 ft eye height, looking straight toward the front wall: the bay window centered with the dining table in front of it, the right-wall window with blinds on the left of the frame, and on the right the solid wainscoted wall, then the open stair section with balusters and the front door at the foot of the stairs. Edit the base image for this view; keep its camera, perspective and all architecture; change only finishes, furniture and lighting as described above.
+- View 4: from the center of the dining room at about 5 ft eye height, looking back toward the kitchen with the island centered in the frame: the island seating side with the stools facing the camera, the pendants above it, and behind it the sink under the back-wall window and the pantry; the black refrigerator and the hallway doorway right next to it on the left, the wood door with glass panes on the right wall. Edit the base image for this view; keep its camera, perspective and all architecture; change only finishes, furniture and lighting as described above.
 
 ## 6. 给 Copilot 的说明
 

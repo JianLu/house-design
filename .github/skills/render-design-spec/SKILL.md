@@ -22,6 +22,8 @@ For each row in §4, call the image tool once, as an **edit** of the base image:
 - `input_images`: the base image path from §4. Paths are relative to the repo root; skip the 参考 photo unless the view needs it for stairs/door detail.
 - Prompt: "Edit this image. Keep the camera, perspective and all architecture …" + the §5 common brief + that view's `- View N:` line + the 注意 notes translated into English + "Photorealistic, no people, no clutter, no text."
 
+Views 3 and 4 have no photo base: their 底图 is a 3D layout reference in `03_design/layout_refs/` (captured from design.html's 效果图视角3/4). For these, call the image tool with the 3D reference **first** (camera and positions) and this design's view 1 or 2 render **second** (finishes), and ask it to *create* a photorealistic image matching image 1's composition and image 2's finishes. Render views 1 and 2 first.
+
 Base images in §4 are already-confirmed layouts. Prefer them over the raw photos in `01_current_photos/`, which need much larger edits and often break the layout.
 
 ### Layout rules confirmed with the user (check every render against these)
@@ -31,6 +33,8 @@ Base images in §4 are already-confirmed layouts. Prefer them over the raw photo
   - Through the doorway, the stained-wood basement door is on the hallway's **left** wall, perpendicular to the doorway. The hallway runs away to the right, perpendicular to the kitchen wall.
   - The staircase is tucked behind the right wall line, with its balusters flush with the wainscoted wall, rising toward the camera. The front door is at the foot of the stairs, facing straight up them.
   - The bay window should look angled, not flat.
+- **View 3 中央看餐厅**: the island is behind the camera, so it isn't visible. The bay window is centered. The right-wall window with blinds is on the left of the frame. On the right: solid wall, then the stair railing, then the front door at the foot of the stairs. The only ceiling lights are the dining recessed lights.
+- **View 4 中央看岛台**: the island is centered with its seating side and stools facing the camera, and the pendants are above it. On the left, the fridge stands directly against the doorway casing. On the right is the glass door, and there's no window on the kitchen part of that wall. Two dining-chair backs may show at the bottom edge.
 - **Everywhere**:
   - The ceiling is flat with no beam or soffit at the old wall line.
   - The fridge is **black**, not stainless.
@@ -53,7 +57,7 @@ Add or update the entry for this folder in `03_design/designs.js`, at the top of
 { id: '<folder>', name: '<name>', status: 'wip', label: '进行中 <name>：<short summary of §2>', folder: '<folder>',
   spec: '<folder>/design_spec.md', desc: '<one-sentence Chinese summary of §2>',
   settings: { style, wc, up, floor, island, icol, itop, dl, pend, iL, iD, iO, iR, iS },
-  images: [['render_1_dining_to_kitchen.png','1 餐厅看厨房'], ['render_2_kitchen_to_dining_stairs.png','2 厨房入口看餐厅及楼梯']] }
+  images: [['render_1_dining_to_kitchen.png','1 餐厅看厨房'], ['render_2_kitchen_to_dining_stairs.png','2 厨房入口看餐厅及楼梯'], ['render_3_center_to_dining.png','3 中央看餐厅'], ['render_4_center_to_island.png','4 中央看岛台']] }   // only the views listed in §4
 ```
 Map the §2 Chinese labels to `settings` keys using the constants in `03_design/design.html`:
 - `STYLES`, `COLORS` (墙裙), `UPS` (上半墙), `FLOORS`, `ISL`, `ICOL` (岛台柜体; "（同墙裙）" means `wc`), `ITOP` (岛台台面), `DL`, `PEND`.
