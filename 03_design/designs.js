@@ -3,10 +3,10 @@ window.DESIGNS = [
   {
     id: 'design02',
     name: '纵向岛台',
-    status: 'wip',
-    label: '进行中 纵向岛台：鼠尾草绿竖条墙裙 + 柔白大理石地面 + 纵向绿色岛台 6 ft 配白石英 + 线形吊灯 + 2×2 筒灯',
-    folder: 'design02',
-    spec: 'design02/design_spec.md',
+    status: 'archive',
+    label: '存档 2026-12-16：纵向岛台 鼠尾草绿竖条墙裙 + 柔白大理石地面 + 纵向绿色岛台 6 ft 配白石英 + 线形吊灯 + 2×2 筒灯',
+    folder: 'archive/2026-12-16_design02',
+    spec: 'archive/2026-12-16_design02/design_spec.md',
     desc: 'Saybrook Sage 鼠尾草绿竖条（board-and-batten）墙裙、暖白上墙，厨房柔白大理石 LVP；岛台乙：6 ft 纵向放置、平行左墙，鼠尾草绿柜体配白色石英台面，3 个高脚凳朝右墙；岛台上 1 条线形吊灯，餐厅 2×2 筒灯，餐桌纵放居中。',
     settings: { style: 'bb', wc: 'saybrook', up: 'white', floor: 'marble', island: 'B', icol: 'wc', itop: 'whiteqz', dl: '2x2', pend: 'lin' },
     images: [
@@ -19,10 +19,10 @@ window.DESIGNS = [
   {
     id: 'design_white',
     name: '白色岛台',
-    status: 'wip',
-    label: '进行中 白色岛台：暖白竖条细槽墙裙 + 暖石灰石地面 + 暖白岛台 54×36 配橡木台面 + 2 玻璃吊灯 + 2×2 筒灯',
-    folder: 'design_white',
-    spec: 'design_white/design_spec.md',
+    status: 'archive',
+    label: '存档 2026-12-16：白色岛台 暖白竖条细槽墙裙 + 暖石灰石地面 + 暖白岛台 54×36 配橡木台面 + 2 玻璃吊灯 + 2×2 筒灯',
+    folder: 'archive/2026-12-16_design_white',
+    spec: 'archive/2026-12-16_design_white/design_spec.md',
     desc: '暖白竖条细槽（beadboard）墙裙、浅灰褐上墙，厨房暖石灰石 LVP；岛台 54×36 in 横放在原墙线，暖白柜体（同墙裙）配橡木实木（butcher block）台面，2 个黑色高脚凳；岛台上 2 盏透明玻璃吊灯，餐厅 2×2 筒灯，厨房保留吸顶灯。',
     settings: { style: 'groove', wc: 'warmwhite', up: 'lgreige', floor: 'limestone', island: 'A', icol: 'wc', itop: 'oak', dl: '2x2', pend: '2', iL: 54, iD: 36, iO: 12, iR: 42, iS: 0 },
     images: [
