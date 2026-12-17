@@ -63,7 +63,7 @@ Map the §2 Chinese labels to `settings` keys using the constants in `03_design/
 - `STYLES`, `COLORS` (墙裙), `UPS` (上半墙), `FLOORS`, `ISL`, `ICOL` (岛台柜体; "（同墙裙）" means `wc`), `ITOP` (岛台台面), `DL`, `PEND`.
 - Take island sizes from the 岛台 row: 台面 L×D → `iL`/`iD`, 悬挑 → `iO`, 到右墙 → `iR`. 前后位置 gives `iS`: 0 at the old wall line, negative toward the kitchen.
 
-Also update the 当前 list in `03_design/README.md`.
+The homepage (`index.html`) reads the same `designs.js`, so it picks up the new entry automatically and needs no edit. Also update the 当前 list in `03_design/README.md`.
 
 Verify by opening `03_design/design.html` in the browser:
 - choose the design in the dropdown; every image should load (scroll the gallery into view, since images are lazy-loaded);

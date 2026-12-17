@@ -21,6 +21,10 @@ p.sub{color:var(--mute);margin:0 0 18px}
 .grid figure{margin:0;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
 .grid a{display:block}
 .grid img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;background:#eeeae4}
+.pick{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.pick label{color:var(--mute);font-size:15px}
+#dsel{font:inherit;font-size:15px;min-height:44px;padding:0 10px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);max-width:100%}
+#dsel:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 .grid figcaption{font-size:14px;padding:8px 12px;color:var(--mute)}
 </style>
 </head>
@@ -35,18 +39,23 @@ p.sub{color:var(--mute);margin:0 0 18px}
 <a href="02_layout/House_Layout_Brief.pdf"><strong>布局说明 PDF →</strong><span>平面图、立面图、现状照片和文字说明</span></a>
 </div>
 
-<h2>效果图：A 方案 + 岛台甲（白色）</h2>
-<div class="grid">
-<figure><a href="03_design/archive/2026-12-16_A_island_A_54in/render_A_island_A_1_dining_to_kitchen.png"><img src="03_design/archive/2026-12-16_A_island_A_54in/render_A_island_A_1_dining_to_kitchen.png" alt="餐厅看厨房，带岛台" loading="lazy"></a><figcaption>餐厅看厨房</figcaption></figure>
-<figure><a href="03_design/archive/2026-12-16_A_island_A_54in/render_A_island_A_2_kitchen_to_dining_stairs.png"><img src="03_design/archive/2026-12-16_A_island_A_54in/render_A_island_A_2_kitchen_to_dining_stairs.png" alt="厨房看餐厅和楼梯，带岛台" loading="lazy"></a><figcaption>厨房入口看餐厅及楼梯</figcaption></figure>
-</div>
-
-<h2>效果图：A 方案，无岛台</h2>
-<div class="grid">
-<figure><a href="03_design/archive/2026-12-16_A_white_floor_no_island/render_A_white_floor_1_dining_to_kitchen.png"><img src="03_design/archive/2026-12-16_A_white_floor_no_island/render_A_white_floor_1_dining_to_kitchen.png" alt="餐厅看厨房，无岛台" loading="lazy"></a><figcaption>餐厅看厨房</figcaption></figure>
-<figure><a href="03_design/archive/2026-12-16_A_white_floor_no_island/render_A_white_floor_2_kitchen_to_dining_stairs.png"><img src="03_design/archive/2026-12-16_A_white_floor_no_island/render_A_white_floor_2_kitchen_to_dining_stairs.png" alt="厨房看餐厅和楼梯，无岛台" loading="lazy"></a><figcaption>厨房入口看餐厅及楼梯</figcaption></figure>
-</div>
-<p class="sub" style="margin-top:14px">A 方案：暖白方框墙裙、浅灰褐上墙、白色石纹 LVP 厨房地面、红橡木餐厅地面，餐厅用嵌入式筒灯。效果图为 AI 生成，尺寸和细节以实际测量为准。</p>
+<h2>效果图</h2>
+<div class="pick"><label for="dsel">选择设计</label><select id="dsel"></select></div>
+<p id="ddesc" class="sub" style="margin:8px 0 12px"></p>
+<div class="grid" id="dgrid"></div>
+<p class="sub" style="margin-top:14px"><span id="dnote"></span>效果图为 AI 生成，尺寸和细节以实际测量为准。在<a href="03_design/design.html">方案设计</a>页面可以把这个设计切换到 3D 视角查看。</p>
+<script src="03_design/designs.js"></script>
+<script>
+{const DS=(window.DESIGNS||[]).filter(d=>d.images&&d.images.length),el=id=>document.getElementById(id);
+ const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+ el('dsel').innerHTML=DS.map((d,i)=>`<option value="${i}">${esc(d.label)}</option>`).join('');
+ function show(i){const d=DS[i];if(!d)return;el('ddesc').textContent=d.desc;
+  el('dgrid').innerHTML=d.images.map(([f,c])=>{const p='03_design/'+d.folder+'/'+f;return `<figure><a href="${esc(p)}"><img src="${esc(p)}" alt="${esc(c)}" loading="lazy"></a><figcaption>${esc(c)}</figcaption></figure>`;}).join('');
+  el('dnote').textContent=(d.status==='wip'?'进行中':'存档')+' · 文件夹 03_design/'+d.folder+(d.spec?' · ':'。');
+  if(d.spec){const a=document.createElement('a');a.href='03_design/'+d.spec;a.textContent='设计文档';el('dnote').append(a,'。');}}
+ el('dsel').addEventListener('change',e=>show(+e.target.value));
+ if(DS.length)show(0);else el('dgrid').textContent='还没有效果图。';}
+</script>
 </main>
 </body>
 </html>
