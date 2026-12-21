@@ -2,8 +2,8 @@
 // 新增文档（比如新的分项工程 README）时，在这里加一行。
 window.DOCS = [
   {group: '分项工程', path: '05_trades/flooring/README.md', title: '地面', desc: '现状分层与高差、方案比较、推荐做法、施工顺序、石棉'},
-  {group: '分项工程', path: '05_trades/electrical/README.md', title: '电气', desc: '原墙上的开关、岛台电源、插座怎么移'},
-  {group: '分项工程', path: '05_trades/drywall_patch/README.md', title: '墙面修补', desc: '拆墙后墙面与天花修补、批灰打磨'},
+  {group: '分项工程', path: '05_trades/electrical/README.md', title: '电气', desc: '原墙上的开关、岛台电源、插座怎么移；餐厅筒灯'},
+  {group: '分项工程', path: '05_trades/drywall_patch/README.md', title: '墙面修补', desc: '铁网抹灰墙怎么切、怎么补，这次要补的位置'},
   {group: '分项工程', path: '05_trades/README.md', title: '分项工程总览', desc: '所有工种文件夹，以及新增分项的方法'},
   {group: '资料', path: '02_layout/layout_notes.md', title: '布局说明', desc: '实测尺寸、厨房餐厅布局、电路和照明初定'},
   {group: '资料', path: '03_design/README.md', title: '方案设计说明', desc: '设计版本：进行中和存档'},
