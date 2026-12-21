@@ -56,12 +56,15 @@ Add or update the entry for this folder in `03_design/designs.js`, at the top of
 ```js
 { id: '<folder>', name: '<name>', status: 'wip', label: '进行中 <name>：<short summary of §2>', folder: '<folder>',
   spec: '<folder>/design_spec.md', desc: '<one-sentence Chinese summary of §2>',
-  settings: { style, wc, up, floor, island, icol, itop, dl, pend, iL, iD, iO, iR, iS },
+  settings: { style, wc, up, floor, island, icol, itop, dl, pend, pfin, hw, /* plus the size keys for the chosen island, see below */ },
   images: [['render_1_dining_to_kitchen.png','1 餐厅看厨房'], ['render_2_kitchen_to_dining_stairs.png','2 厨房入口看餐厅及楼梯'], ['render_3_center_to_dining.png','3 中央看餐厅'], ['render_4_center_to_island.png','4 中央看岛台']] }   // only the views listed in §4
 ```
 Map the §2 Chinese labels to `settings` keys using the constants in `03_design/design.html`:
-- `STYLES`, `COLORS` (墙裙), `UPS` (上半墙), `FLOORS`, `ISL`, `ICOL` (岛台柜体; "（同墙裙）" means `wc`), `ITOP` (岛台台面), `DL`, `PEND`.
-- Take island sizes from the 岛台 row: 台面 L×D → `iL`/`iD`, 悬挑 → `iO`, 到右墙 → `iR`. 前后位置 gives `iS`: 0 at the old wall line, negative toward the kitchen.
+- `STYLES`, `COLORS` (墙裙), `UPS` (上半墙), `FLOORS`, `ISL`, `ICOL` (岛台柜体; "（同墙裙）" means `wc`), `ITOP` (岛台台面), `DL`, `PEND`, `PFIN` (岛台吊灯 color, default `glass`), `HW` (岛台五金, default `nickel`).
+- Take island sizes from the 岛台 row. All distances are clear walkway widths in inches:
+  - 甲: 台面 L×D → `iL`/`iD`, 座位悬挑 → `iO`, 离右墙距离 → `iR`, 离水槽柜体距离 → `iK`.
+  - 乙: 台面 L×D → `bL`/`bD`, 座位悬挑 → `bO`, 离冰箱距离 → `bF`, 离水槽柜体距离 → `bS`.
+  - 半岛: 台面 L×D → `pL`/`pD`, 座位悬挑 → `pO`, 离水槽柜体距离 → `pK`.
 
 The homepage (`index.html`) reads the same `designs.js`, so it picks up the new entry automatically and needs no edit. Also update the 当前 list in `03_design/README.md`.
 
