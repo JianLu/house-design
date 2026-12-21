@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="680" viewBox="0 0 1240 680" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, Arial, sans-serif">
+  <defs>
+    <pattern id="subfloorHatch" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="12" height="12" fill="#d9c7a3"/>
+      <line x1="0" y1="0" x2="0" y2="12" stroke="#b89f74" stroke-width="2"/>
+    </pattern>
+    <pattern id="woodGrain" width="40" height="8" patternUnits="userSpaceOnUse">
+      <rect width="40" height="8" fill="#c8894f"/>
+      <path d="M0 4 Q10 2 20 4 T40 4" stroke="#a96d38" stroke-width="1" fill="none"/>
+    </pattern>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto-start-reverse">
+      <path d="M0,0 L8,4 L0,8 z" fill="#c0392b"/>
+    </marker>
+    <marker id="arrowGray" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto-start-reverse">
+      <path d="M0,0 L8,4 L0,8 z" fill="#555"/>
+    </marker>
+  </defs>
+
+  <rect width="1240" height="680" fill="#ffffff"/>
+
+  <text x="620" y="40" text-anchor="middle" font-size="24" font-weight="bold" fill="#222">现状地面剖面（侧视）：餐厅 ↔ 原墙缺口 ↔ 厨房</text>
+  <text x="620" y="68" text-anchor="middle" font-size="15" fill="#666">竖向按比例（1/16″ = 8 px），横向压缩示意</text>
+
+  <!-- room titles -->
+  <text x="344" y="150" text-anchor="middle" font-size="20" font-weight="bold" fill="#333">餐厅 Dining（保留）</text>
+  <text x="752" y="150" text-anchor="middle" font-size="20" font-weight="bold" fill="#333">厨房 Kitchen</text>
+
+  <!-- subfloor, continuous -->
+  <rect x="200" y="420" width="696" height="96" fill="url(#subfloorHatch)" stroke="#8a7350" stroke-width="1.5"/>
+
+  <!-- dining: 3/4" hardwood -->
+  <rect x="200" y="324" width="288" height="96" fill="url(#woodGrain)" stroke="#7a4a22" stroke-width="1.5"/>
+  <text x="344" y="368" text-anchor="middle" font-size="16" font-weight="bold" fill="#fff">红橡木实木地板</text>
+  <text x="344" y="390" text-anchor="middle" font-size="16" fill="#fff">3/4″</text>
+
+  <!-- kitchen layers, bottom to top -->
+  <rect x="608" y="324" width="288" height="96" fill="#e8d3a8" stroke="#8a7350" stroke-width="1.5"/>
+  <text x="752" y="368" text-anchor="middle" font-size="16" font-weight="bold" fill="#5a4630">3/4″ plywood</text>
+  <text x="752" y="390" text-anchor="middle" font-size="14" fill="#5a4630">（当年为与实木地板齐平而加）</text>
+  <rect x="608" y="308" width="288" height="16" fill="#f0dfbd" stroke="#8a7350" stroke-width="1"/>
+  <rect x="608" y="300" width="288" height="8" fill="#f7f7f7" stroke="#999" stroke-width="1"/>
+  <rect x="608" y="284" width="288" height="16" fill="#f0dfbd" stroke="#8a7350" stroke-width="1"/>
+  <rect x="608" y="276" width="288" height="8" fill="#3d3d3d" stroke="#222" stroke-width="1"/>
+
+  <!-- gap (old wall location) -->
+  <line x1="488" y1="190" x2="488" y2="560" stroke="#888" stroke-width="1" stroke-dasharray="5,4"/>
+  <line x1="608" y1="190" x2="608" y2="560" stroke="#888" stroke-width="1" stroke-dasharray="5,4"/>
+  <text x="548" y="372" text-anchor="middle" font-size="15" fill="#666">原墙位置</text>
+  <text x="548" y="394" text-anchor="middle" font-size="15" fill="#666">（已拆）</text>
+
+  <!-- height difference -->
+  <line x1="488" y1="324" x2="608" y2="324" stroke="#c0392b" stroke-width="1.5" stroke-dasharray="6,4"/>
+  <line x1="530" y1="276" x2="608" y2="276" stroke="#c0392b" stroke-width="1.5" stroke-dasharray="6,4"/>
+  <line x1="586" y1="280" x2="586" y2="320" stroke="#c0392b" stroke-width="2" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+  <text x="548" y="230" text-anchor="middle" font-size="20" font-weight="bold" fill="#c0392b">高差 ≈ 3/8″</text>
+  <line x1="560" y1="238" x2="582" y2="290" stroke="#c0392b" stroke-width="1"/>
+
+  <!-- kitchen layer labels -->
+  <g font-size="15" fill="#333">
+    <polyline points="896,280 935,200 950,200" fill="none" stroke="#555"/>
+    <text x="956" y="205">⑤ 暗色地板革（现表面）≈1/16″</text>
+    <polyline points="896,292 935,240 950,240" fill="none" stroke="#555"/>
+    <text x="956" y="245">④ 1/8″ plywood</text>
+    <polyline points="896,304 935,280 950,280" fill="none" stroke="#555"/>
+    <text x="956" y="285">③ 白色地板革（最早一层）≈1/16″</text>
+    <polyline points="896,316 935,320 950,320" fill="none" stroke="#555"/>
+    <text x="956" y="325">② 1/8″ plywood</text>
+    <polyline points="896,372 950,372" fill="none" stroke="#555"/>
+    <text x="956" y="377">① 3/4″ plywood（加高垫层）</text>
+  </g>
+
+  <!-- subfloor label -->
+  <text x="548" y="474" text-anchor="middle" font-size="16" font-weight="bold" fill="#4a3a20">Subfloor（两侧同一标高，厚度未测）</text>
+
+  <!-- gap width dimension -->
+  <line x1="492" y1="545" x2="604" y2="545" stroke="#555" stroke-width="1.5" marker-start="url(#arrowGray)" marker-end="url(#arrowGray)"/>
+  <text x="548" y="572" text-anchor="middle" font-size="16" fill="#333">≈ 5″ 墙缺口</text>
+
+  <!-- stack totals -->
+  <line x1="180" y1="328" x2="180" y2="416" stroke="#555" stroke-width="1.5" marker-start="url(#arrowGray)" marker-end="url(#arrowGray)"/>
+  <text x="170" y="377" text-anchor="end" font-size="16" fill="#333">3/4″</text>
+
+  <!-- calculation box -->
+  <rect x="200" y="600" width="840" height="60" rx="6" fill="#fbf6ec" stroke="#d6c7a8"/>
+  <text x="220" y="625" font-size="15" fill="#333">餐厅（subfloor 以上）：3/4″ 实木 = <tspan font-weight="bold">3/4″</tspan></text>
+  <text x="220" y="648" font-size="15" fill="#333">厨房（subfloor 以上）：3/4 + 1/8 + 1/16 + 1/8 + 1/16 = <tspan font-weight="bold">1 1/8″</tspan>　→　高差 1 1/8 − 3/4 = <tspan font-weight="bold" fill="#c0392b">3/8″</tspan></text>
+</svg>
