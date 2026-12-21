@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>文档 · 厨房餐厅改造</title>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f6f4f0,#17171a);--ink:light-dark(#1d1d1f,#ececec);--mute:light-dark(#5d5b57,#a8a6a2);--line:light-dark(#dcd8d0,#33333a);--card:light-dark(#ffffff,#202024);--code:light-dark(#f0ece4,#2a2a30);--acc:#b3572a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Noto Sans SC",system-ui,sans-serif}
+main{max-width:980px;margin:0 auto;padding:20px 18px 56px}
+a{color:var(--acc)}
+nav.top{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin-bottom:14px;font-size:15px}
+nav.top a{text-decoration:none}
+nav.top .gh{margin-left:auto;color:var(--mute)}
+#dnav{font:inherit;font-size:15px;min-height:40px;padding:0 10px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);max-width:100%}
+#dnav:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 28px 28px}
+article h1{font-size:30px;line-height:1.2;font-weight:600;margin:20px 0 12px}
+article h2{font-size:22px;font-weight:600;margin:32px 0 10px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+article h3{font-size:18px;font-weight:600;margin:24px 0 8px}
+article img{max-width:100%;height:auto;border-radius:8px;border:1px solid var(--line);background:#fff}
+article code{background:var(--code);padding:1px 5px;border-radius:4px;font-size:.92em}
+article pre{background:var(--code);padding:12px 14px;border-radius:8px;overflow-x:auto}
+article pre code{padding:0;background:none}
+article blockquote{margin:12px 0;padding:4px 14px;border-left:4px solid var(--line);color:var(--mute)}
+.tbl{overflow-x:auto;margin:12px 0}
+article table{border-collapse:collapse;width:100%;font-size:15px}
+article th,article td{border:1px solid var(--line);padding:6px 10px;text-align:left;vertical-align:top}
+article th{background:var(--code);font-weight:600}
+article li:has(>input[type=checkbox]){list-style:none;margin-left:-1.3em}
+article li>input[type=checkbox]{margin-right:6px}
+.err{color:var(--acc)}
+pre.raw{white-space:pre-wrap}
+</style>
+</head>
+<body>
+<main>
+<nav class="top">
+  <a href="./">← 首页</a>
+  <select id="dnav" aria-label="切换文档"></select>
+  <a class="gh" id="gh" href="https://github.com/JianLu/house-design">在 GitHub 上查看</a>
+</nav>
+<article id="doc"><p>加载中…</p></article>
+</main>
+<script src="docs.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/marked@15.0.12/marked.min.js"></script>
+<script>
+{
+const REPO = 'https://github.com/JianLu/house-design';
+const DOCS = window.DOCS || [];
+const el = id => document.getElementById(id);
+const esc = t => String(t).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+const p = new URLSearchParams(location.search).get('p') || 'README.md';
+const valid = /^[\w\-./]+\.md$/.test(p) && !p.split('/').includes('..');
+const dir = p.includes('/') ? p.slice(0, p.lastIndexOf('/') + 1) : '';
+
+const groups = [...new Set(DOCS.map(d => d.group))];
+el('dnav').innerHTML = (DOCS.some(d => d.path === p) ? '' : `<option selected>${esc(p)}</option>`) +
+  groups.map(g => `<optgroup label="${esc(g)}">` + DOCS.filter(d => d.group === g)
+    .map(d => `<option value="${esc(d.path)}"${d.path === p ? ' selected' : ''}>${esc(d.title)}</option>`).join('') + '</optgroup>').join('');
+el('dnav').addEventListener('change', e => { if (e.target.value.endsWith('.md')) location.search = '?p=' + encodeURI(e.target.value); });
+el('gh').href = `${REPO}/blob/main/${encodeURI(p)}`;
+
+function normalize(path) {
+  const out = [];
+  for (const s of path.split('/')) {
+    if (s === '' || s === '.') continue;
+    if (s === '..') out.pop(); else out.push(s);
+  }
+  return out.join('/');
+}
+function docHref(path) { return 'doc.html?p=' + encodeURI(path); }
+
+function rewrite(root) {
+  for (const img of root.querySelectorAll('img[src]')) {
+    const s = img.getAttribute('src');
+    if (!/^([a-z][\w+.-]*:|\/\/|#)/i.test(s)) img.src = normalize(s.startsWith('/') ? s : dir + s);
+  }
+  for (const a of root.querySelectorAll('a[href]')) {
+    const h = a.getAttribute('href');
+    if (/^([a-z][\w+.-]*:|\/\/)/i.test(h)) { a.target = '_blank'; a.rel = 'noopener'; continue; }
+    if (h.startsWith('#')) continue;
+    const i = h.indexOf('#'), hash = i >= 0 ? h.slice(i) : '', raw = decodeURI(i >= 0 ? h.slice(0, i) : h);
+    const target = normalize(raw.startsWith('/') ? raw : dir + raw);
+    const last = target.split('/').pop();
+    if (/\.md$/i.test(target)) a.href = docHref(target) + hash;
+    else if (!last.includes('.')) {
+      const readme = target ? target + '/README.md' : 'README.md';
+      a.href = DOCS.some(d => d.path === readme) ? docHref(readme) : `${REPO}/tree/main/${encodeURI(target)}`;
+    } else a.href = target + hash;
+  }
+  for (const t of root.querySelectorAll('table')) {
+    const w = document.createElement('div'); w.className = 'tbl';
+    t.replaceWith(w); w.append(t);
+  }
+}
+
+if (!valid) {
+  el('doc').innerHTML = `<p class="err">文档路径不对：${esc(p)}</p>`;
+} else {
+  fetch(encodeURI(p)).then(r => { if (!r.ok) throw new Error(r.status); return r.text(); }).then(md => {
+    const doc = el('doc');
+    if (window.marked) { doc.innerHTML = marked.parse(md, {gfm: true}); rewrite(doc); }
+    else { doc.innerHTML = '<p class="err">Markdown 渲染库没加载上，下面是原文。</p>'; const pre = document.createElement('pre'); pre.className = 'raw'; pre.textContent = md; doc.append(pre); }
+    const h1 = doc.querySelector('h1');
+    if (h1) document.title = h1.textContent + ' · 厨房餐厅改造';
+  }).catch(e => {
+    el('doc').innerHTML = `<p class="err">打不开 ${esc(p)}（${esc(e.message)}）。<a href="${esc(el('gh').href)}">在 GitHub 上查看</a></p>`;
+  });
+}
+}
+</script>
+</body>
+</html>

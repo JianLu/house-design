@@ -17,6 +17,7 @@ p.sub{color:var(--mute);margin:0 0 18px}
 .links a:hover,.links a:focus-visible{border-color:var(--acc);outline:none}
 .links strong{display:block;font-size:17px;color:var(--acc)}
 .links span{color:var(--mute);font-size:15px}
+h3.grp{font-size:15px;font-weight:600;color:var(--mute);margin:16px 0 8px}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:14px}
 .grid figure{margin:0;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
 .grid a{display:block}
@@ -38,6 +39,15 @@ p.sub{color:var(--mute);margin:0 0 18px}
 <a href="02_layout/layout_3d_model.html"><strong>3D 布局模型 →</strong><span>平面图和四个室内视角，核对门窗、楼梯、橱柜位置</span></a>
 <a href="02_layout/House_Layout_Brief.pdf"><strong>布局说明 PDF →</strong><span>平面图、立面图、现状照片和文字说明</span></a>
 </div>
+
+<h2>计划与说明</h2>
+<div id="docs"></div>
+<script src="docs.js"></script>
+<script>
+{const DOCS=window.DOCS||[],esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+ document.getElementById('docs').innerHTML=[...new Set(DOCS.map(d=>d.group))].map(g=>`<h3 class="grp">${esc(g)}</h3><div class="links">`+
+  DOCS.filter(d=>d.group===g).map(d=>`<a href="doc.html?p=${esc(encodeURI(d.path))}"><strong>${esc(d.title)} →</strong><span>${esc(d.desc)}</span></a>`).join('')+'</div>').join('');}
+</script>
 
 <h2>效果图</h2>
 <div class="pick"><label for="dsel">选择设计</label><select id="dsel"></select></div>
