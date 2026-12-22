@@ -32,7 +32,7 @@
 | 岛台台面 | 橡木实木（butcher block） #b98a55，厚约 1½ in；暖，和餐厅红橡木呼应；要定期上油，怕长时间泡水 |
 | 岛台吊灯 | 2 盏小吊灯，哑光黑，灯罩底离地约 68 in |
 | 岛台五金 | 哑光黑；周边橱柜保持拉丝镍 |
-| 厨房灯 | 超薄 LED 筒灯 4 个（水槽上方、窗户和立柜之间、灶台前、冰箱前过道），去掉现有吸顶灯；吊柜下加柜下 LED 灯带（2026-12-22 改） |
+| 厨房灯 | 超薄 LED 筒灯 5 个（水槽上方、窗户和立柜之间、灶台前，岛台两侧过道各一个，对准岛台中线），去掉现有吸顶灯；吊柜下加柜下 LED 灯带（2026-12-22 改） |
 | 餐厅筒灯 | 超薄 LED 筒灯 2×2（4 个） |
 | 餐桌 | 纵放，居中 |
 | 色温 | 所有灯统一，例如 3000K，可调光 |
@@ -54,7 +54,7 @@
 | 岛台吊灯接线盒 | ✓ 2 个，离右墙 65 in · 原墙线往厨房 68 / 31 in | 灯罩边离台面两端 ≥ 6 in | 中心间距 37 in；按 10 in 灯罩，离台面端 14 in |
 | 吊灯高度 | ✓ 灯罩底离地 68 in（台面上 32 in） | 台面上 30–36 in | 7.5 ft 天花：吊杆/吊线约 13 in + 灯罩 9 in。灯罩底正好在站立视线附近，建议选小号或玻璃、镂空灯罩，不挡厨房看餐厅的视线 |
 | 餐厅筒灯 2x2 | ✓ 4 个 | 离墙约为间距的一半 | 离右墙 117 / 39 in；离原墙线 39 / 117 in（遇到天花龙骨左右挪几 in） |
-| 厨房筒灯 | ✓ 4 个 | 台面前沿上方，离墙约 30 in | 水槽上方：离后墙 30 in、离左墙 61 in；窗户和立柜之间：离后墙 30 in、离右墙 58 in；灶台前：离左墙 30 in、离后墙 51 in；冰箱前过道：离左墙 54 in、离原墙线 52 in（遇到龙骨左右挪几 in） |
+| 厨房筒灯 | ✓ 5 个 | 靠墙的在台面前沿上方，离墙约 30 in；岛台两侧的对准岛台中线 | 水槽上方：离后墙 30 in、离左墙 61 in；窗户和立柜之间：离后墙 30 in、离右墙 58 in；灶台前：离左墙 30 in、离后墙 51 in；冰箱前过道：离左墙 54 in、离原墙线 49 in；右侧过道：离右墙 27 in、离原墙线 49 in（遇到龙骨左右挪几 in） |
 
 ## 4. 要生成的效果图
 | 视角 | 底图 | 注意 | 输出文件 |
@@ -63,13 +63,13 @@
 | 2 厨房入口看餐厅及楼梯 | 03_design/archive/2026-12-16_design01/render_2_kitchen_to_dining_stairs.png（已确认布局，天花上没有吸顶灯）；参考 01_current_photos/kitchen_to_stairs_and_front_door.jpg | 画面里没有吸顶灯，厨房筒灯最多在画面上沿露出一个；右边是冰箱和紧挨着的门洞，门洞里看到走廊左侧墙上的地下室门；楼梯缩在墙线后面，正门在楼梯底端正对楼梯；凸窗要有角度 | render_2_kitchen_to_dining_stairs.png |
 | 3 中央看餐厅 | 03_design/layout_refs/view3_center_to_dining_3d.jpg（3D 布局参考，定相机和位置）；风格参考：同一设计的视角 1/2 效果图 | 岛台在相机身后，画面里只看到餐厅；凸窗居中且要有角度；左边是右墙的窗，右边依次是实墙、楼梯扶手栏杆和楼梯底端的正门；天花上只有餐厅筒灯（吊灯在相机身后） | render_3_center_to_dining.png |
 | 4 中央看岛台 | 03_design/layout_refs/view4_center_to_island_3d.jpg（3D 布局参考，定相机和位置）；风格参考：同一设计的视角 1/2 效果图 | 岛台居中，座位一侧和高脚凳朝向相机；左边冰箱和紧挨着的门洞，中间没有墙；右边玻璃门，右墙厨房段没有窗；相机站在餐桌处，画面底边可能露出两把餐椅椅背 | render_4_center_to_island.png |
-| 5 原墙线右侧看厨房 | 03_design/layout_refs/view5_oldwall_right_to_kitchen_3d.jpg（3D 布局参考，定相机、位置和厨房筒灯位置）；风格参考：同一设计的视角 1/4 效果图 | 相机在原墙线、离右墙约 1 ft，斜看厨房后左角，天花占画面上方约 1/3，不要把视角拉正；左边门洞紧挨黑冰箱，中间没有墙；右边缘是右墙的玻璃门，右墙厨房段没有窗；天花没有吸顶灯，厨房 4 个筒灯按 3D 参考的位置；吊柜下面有柜下灯 | render_5_oldwall_right_to_kitchen.png |
+| 5 原墙线右侧看厨房 | 03_design/layout_refs/view5_oldwall_right_to_kitchen_3d.jpg（3D 布局参考，定相机、位置和厨房筒灯位置）；风格参考：同一设计的视角 1/4 效果图 | 相机在原墙线、离右墙约 1 ft，斜看厨房后左角，天花占画面上方约 1/3，不要把视角拉正；左边门洞紧挨黑冰箱，中间没有墙；右边缘是右墙的玻璃门，右墙厨房段没有窗；天花没有吸顶灯，厨房 5 个筒灯按 3D 参考的位置（最右边那个在岛台座位后面，在画面上沿只露出一半）；吊柜下面有柜下灯 | render_5_oldwall_right_to_kitchen.png |
 
-视角 1、4 在 2026-12-22 按「厨房 4 个筒灯 + 柜下灯」重新生成（在原图上去掉吸顶灯、加筒灯和柜下灯）；视角 4 里灶台前那个筒灯被冰箱上方的吊柜挡住，看到 3 个。视角 2、3 基本看不到厨房天花，没有重新生成。
+视角 1、4、5 在 2026-12-22 按「厨房 5 个筒灯 + 柜下灯」重新生成（在原图上去掉吸顶灯、加筒灯和柜下灯）。视角 4 里灶台前那个筒灯被冰箱上方的吊柜挡住，看到 4 个，岛台两侧的两个左右对称；视角 5 里右侧过道那个在画面上沿只露出一半。视角 2、3 基本看不到厨房天花，没有重新生成。
 
 ## 5. Render brief (English)
 
-Photorealistic interior photo of a colonial house, open kitchen and dining room after removing the wall between them, 7.5 ft (90-inch) ceiling, flat white ceiling with no flush-mount light; four slim recessed LED lights in the kitchen (one centered over the sink about 30 inches out from the back wall, one over the counter between the window and the pantry, one in front of the range about 30 inches out from the left wall, one over the aisle in front of the refrigerator) and warm LED strip lights under the front edge of the upper cabinets, two small matte black metal dome pendant lights on thin matte black stems over the island, and four slim recessed LED lights in a 2 by 2 grid over the dining room. No beam or soffit where the wall was removed.
+Photorealistic interior photo of a colonial house, open kitchen and dining room after removing the wall between them, 7.5 ft (90-inch) ceiling, flat white ceiling with no flush-mount light; five slim recessed LED lights in the kitchen (one centered over the sink about 30 inches out from the back wall, one over the counter between the window and the pantry, one in front of the range about 30 inches out from the left wall, and two flanking the island at its midpoint: one over the aisle in front of the refrigerator and one over the walkway behind the island stools, about 27 inches from the right wall) and warm LED strip lights under the front edge of the upper cabinets, two small matte black metal dome pendant lights on thin matte black stems over the island, and four slim recessed LED lights in a 2 by 2 grid over the dining room. No beam or soffit where the wall was removed.
 Kitchen: white raised-panel cabinets; sink under the back-wall window; tall white double-door pantry at the right end of the back wall; wood door with glass panes on the right wall near the back corner; L-shaped run on the left wall with range and hood under upper cabinets, then a black French-door refrigerator, then a white-trimmed doorway to a hallway directly next to the refrigerator at the old wall line; through it the stained-wood basement door is seen on the hallway's left wall.
 Dining room: 9 ft wide bay window centered on the front wall; a regular window on the right wall near the front; the front part of the left wall opens to a staircase tucked behind the wall line, with a honey-oak handrail, newel post and spindle balusters, rising toward the kitchen; the dark wood front door is at the foot of the stairs, facing straight up the stairs.
 Floors: kitchen in warm beige limestone-look LVP, large 18x36 tiles; dining room in honey red oak hardwood; clean straight transition where the wall used to be.

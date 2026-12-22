@@ -4,10 +4,10 @@ window.DESIGNS = [
     id: 'design04',
     name: 'design04',
     status: 'wip',
-    label: '进行中 design04：A 暖白方框墙裙 + 暖石灰石地面 + 暖白纵向岛台乙 74×39 配橡木台面 + 哑光黑吊灯和岛台五金 + 厨房 4 筒灯 + 餐厅 2×2 筒灯',
+    label: '进行中 design04：A 暖白方框墙裙 + 暖石灰石地面 + 暖白纵向岛台乙 74×39 配橡木台面 + 哑光黑吊灯和岛台五金 + 厨房 5 筒灯 + 餐厅 2×2 筒灯',
     folder: 'design04',
     spec: 'design04/design_spec.md',
-    desc: '暖白方框墙裙、浅灰褐上墙，厨房暖石灰石 LVP；岛台乙：74×39 in 纵向平行左墙，离冰箱距离 36 in、离水槽柜体距离 42 in，暖白柜体（同墙裙）配橡木实木（butcher block）台面和哑光黑拉手，3 个黑色高脚凳朝右墙；岛台上 2 盏哑光黑吊灯，和黑冰箱呼应；厨房 4 个筒灯加柜下灯（2026-12-22 改，视角 1、4、5 已按新灯重新生成）；餐厅 2×2 筒灯，餐桌纵放居中。',
+    desc: '暖白方框墙裙、浅灰褐上墙，厨房暖石灰石 LVP；岛台乙：74×39 in 纵向平行左墙，离冰箱距离 36 in、离水槽柜体距离 42 in，暖白柜体（同墙裙）配橡木实木（butcher block）台面和哑光黑拉手，3 个黑色高脚凳朝右墙；岛台上 2 盏哑光黑吊灯，和黑冰箱呼应；厨房 5 个筒灯加柜下灯，岛台两侧的筒灯左右对称（2026-12-22 改，视角 1、4、5 已按新灯重新生成）；餐厅 2×2 筒灯，餐桌纵放居中。',
     settings: { style: 'frame', wc: 'warmwhite', up: 'lgreige', floor: 'limestone', island: 'B', icol: 'wc', itop: 'oak', dl: '2x2', kl: 'dl4', pend: '2', pfin: 'black', hw: 'black', bL: 74, bD: 39, bO: 12, bF: 36, bS: 42 },
     images: [
       ['render_1_dining_to_kitchen.png', '1 餐厅看厨房'],
