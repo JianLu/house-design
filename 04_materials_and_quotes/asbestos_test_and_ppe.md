@@ -74,6 +74,8 @@
 
 - **样 A**：暗色地板革 ⑤ 连背衬，从拆下来的 ④⑤ 上割一块
 - **样 B**：白色地板革 ③ 连背衬和下面的胶，割到 1/8″ plywood ② 为止
+- **样 C**：墙灰，连面层（漆、批灰），从拆墙留下的墙缺口取，见 [墙面修补](../05_trades/drywall_patch/README.md)
+- **样 D**：天花抹灰，连表面的纹理涂层，从原墙线天花的缺口边上取。这次要在天花上开 9 个筒灯孔、开检修孔、打磨补缝，都会起灰，开孔前要有结果
 
 送检单上写：PLM EPA 600/R-93/116, each layer reported separately; if any vinyl or adhesive layer is ND, run NOB gravimetric (400-point) or TEM-NOB。
 
