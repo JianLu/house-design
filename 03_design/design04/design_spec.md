@@ -7,7 +7,7 @@
 工作文件夹：03_design/design04/。本文档在文件夹里统一存为 design_spec.md，效果图也放在同一个文件夹；定稿后把文件夹移到 03_design/archive/<日期>_design04/
 
 ## 1. 房屋布局（实测，生成效果图时不要改）
-- 殖民式住宅一楼。厨房（后）和餐厅（前）之间的非承重墙已拆除，打通成 13 ft × 25 ft 8 in；天花 90 in 平顶，补平后无梁、无下吊
+- 殖民式住宅一楼。厨房（后）和餐厅（前）之间的非承重墙已拆除，打通成 13 ft × 25 ft 8 in；天花 90 in 平顶，补平后无梁、无下吊；右墙从厨房后墙一直到餐厅前墙是一整面平墙，原墙位置补平后没有凸角、没有错位
 - 厨房后墙到原墙线 152 in。后墙从左到右：转角台面 → 水槽（窗下）→ 吊柜 → 白色双开高立柜（最右，深约 30 in）
 - 厨房左墙（L 形，从后往前）：灶台和抽油烟机 → 小台面柜 → 黑色法式对开门冰箱（宽 36 in、深 31.5 in，上方有吊柜）→ 紧挨冰箱的走廊门洞，两者之间没有墙；门洞在原墙线厨房一侧
 - 走廊和厨房墙垂直，往房子左侧延伸；地下室门在走廊左侧墙（楼梯一侧），和门洞垂直；走廊右侧是卫生间
@@ -65,11 +65,11 @@
 | 4 中央看岛台 | 03_design/layout_refs/view4_center_to_island_3d.jpg（3D 布局参考，定相机和位置）；风格参考：同一设计的视角 1/2 效果图 | 岛台居中，座位一侧和高脚凳朝向相机；左边冰箱和紧挨着的门洞，中间没有墙；右边玻璃门，右墙厨房段没有窗；相机站在餐桌处，画面底边可能露出两把餐椅椅背 | render_4_center_to_island.png |
 | 5 原墙线右侧看厨房 | 03_design/layout_refs/view5_oldwall_right_to_kitchen_3d.jpg（3D 布局参考，定相机、位置和厨房筒灯位置）；风格参考：同一设计的视角 1/4 效果图 | 相机在原墙线、离右墙约 1 ft，斜看厨房后左角，天花占画面上方约 1/3，不要把视角拉正；左边门洞紧挨黑冰箱，中间没有墙；右边缘是右墙的玻璃门，右墙厨房段没有窗；天花没有吸顶灯，厨房 5 个筒灯按 3D 参考的位置（最右边那个在岛台座位后面，在画面上沿只露出一半）；吊柜下面有柜下灯 | render_5_oldwall_right_to_kitchen.png |
 
-视角 1、4、5 在 2026-12-22 按「厨房 5 个筒灯 + 柜下灯」重新生成（在原图上去掉吸顶灯、加筒灯和柜下灯）。视角 4 里灶台前那个筒灯被冰箱上方的吊柜挡住，看到 4 个，岛台两侧的两个左右对称；视角 5 里右侧过道那个在画面上沿只露出一半。视角 2、3 基本看不到厨房天花，没有重新生成。
+视角 1、4、5 在 2026-12-22 按「厨房 5 个筒灯 + 柜下灯」重新生成（在原图上去掉吸顶灯、加筒灯和柜下灯），视角 1、4 同时把右墙在原墙线处的凸角修平（底图是补墙前拍的）。视角 4 里灶台前那个筒灯被冰箱上方的吊柜挡住，看到 4 个，岛台两侧的两个左右对称；视角 5 里右侧过道那个在画面上沿只露出一半。视角 2、3 基本看不到厨房天花，右墙也是平的，没有重新生成。
 
 ## 5. Render brief (English)
 
-Photorealistic interior photo of a colonial house, open kitchen and dining room after removing the wall between them, 7.5 ft (90-inch) ceiling, flat white ceiling with no flush-mount light; five slim recessed LED lights in the kitchen (one centered over the sink about 30 inches out from the back wall, one over the counter between the window and the pantry, one in front of the range about 30 inches out from the left wall, and two flanking the island at its midpoint: one over the aisle in front of the refrigerator and one over the walkway behind the island stools, about 27 inches from the right wall) and warm LED strip lights under the front edge of the upper cabinets, two small matte black metal dome pendant lights on thin matte black stems over the island, and four slim recessed LED lights in a 2 by 2 grid over the dining room. No beam or soffit where the wall was removed.
+Photorealistic interior photo of a colonial house, open kitchen and dining room after removing the wall between them, 7.5 ft (90-inch) ceiling, flat white ceiling with no flush-mount light; five slim recessed LED lights in the kitchen (one centered over the sink about 30 inches out from the back wall, one over the counter between the window and the pantry, one in front of the range about 30 inches out from the left wall, and two flanking the island at its midpoint: one over the aisle in front of the refrigerator and one over the walkway behind the island stools, about 27 inches from the right wall) and warm LED strip lights under the front edge of the upper cabinets, two small matte black metal dome pendant lights on thin matte black stems over the island, and four slim recessed LED lights in a 2 by 2 grid over the dining room. No beam or soffit where the wall was removed. The right wall (with the glass-pane door) is one continuous flat plane from the kitchen back wall to the dining-room front wall, with no jog, corner or offset where the wall was removed.
 Kitchen: white raised-panel cabinets; sink under the back-wall window; tall white double-door pantry at the right end of the back wall; wood door with glass panes on the right wall near the back corner; L-shaped run on the left wall with range and hood under upper cabinets, then a black French-door refrigerator, then a white-trimmed doorway to a hallway directly next to the refrigerator at the old wall line; through it the stained-wood basement door is seen on the hallway's left wall.
 Dining room: 9 ft wide bay window centered on the front wall; a regular window on the right wall near the front; the front part of the left wall opens to a staircase tucked behind the wall line, with a honey-oak handrail, newel post and spindle balusters, rising toward the kitchen; the dark wood front door is at the foot of the stairs, facing straight up the stairs.
 Floors: kitchen in warm beige limestone-look LVP, large 18x36 tiles; dining room in honey red oak hardwood; clean straight transition where the wall used to be.
