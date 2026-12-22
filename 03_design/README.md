@@ -8,7 +8,7 @@
 | [copilot_4_color_schemes.png](copilot_4_color_schemes.png) | 最早的四种配色参考图 |
 
 ## 流程
-1. 在 [design.html](design.html) 选好方案和视角，填好「设计名称」（例如 design02，同时用作文件夹名），下载设计文档，存进 `<设计名称>/`；每个文件夹里的设计文档统一叫 `design_spec.md`（文档标题里的设计编号，例如 `A_limestone_isl54x36_oak_2p_2x2`，只用来区分版本）
+1. 在 [design.html](design.html) 选好方案、厨房顶灯和视角（5 个视角默认全选），填好「设计名称」（例如 design02，同时用作文件夹名），下载设计文档，存进 `<设计名称>/`；每个文件夹里的设计文档统一叫 `design_spec.md`（文档标题里的设计编号，例如 `A_limestone_isl54x36_oak_2p_2x2`，只用来区分版本）
 2. 对 Copilot 说「按 <设计名称>/design_spec.md 生成效果图」，效果图会存在同一个文件夹（Copilot 使用仓库里的技能 [render-design-spec](../.github/skills/render-design-spec/SKILL.md)，里面写了生成步骤和已确认的布局规则）
 3. 有修改就改设计文档或重新生成，都在这个文件夹里进行
 4. 定稿后把文件夹改名并移到 `archive/<日期>_<设计名称>/`，然后更新首页里的图片路径
