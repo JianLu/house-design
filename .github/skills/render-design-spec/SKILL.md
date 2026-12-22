@@ -22,19 +22,21 @@ For each row in §4, call the image tool once, as an **edit** of the base image:
 - `input_images`: the base image path from §4. Paths are relative to the repo root; skip the 参考 photo unless the view needs it for stairs/door detail.
 - Prompt: "Edit this image. Keep the camera, perspective and all architecture …" + the §5 common brief + that view's `- View N:` line + the 注意 notes translated into English + "Photorealistic, no people, no clutter, no text."
 
-Views 3 and 4 have no photo base: their 底图 is a 3D layout reference in `03_design/layout_refs/` (captured from design.html's 效果图视角3/4). For these, call the image tool with the 3D reference **first** (camera and positions) and this design's view 1 or 2 render **second** (finishes), and ask it to *create* a photorealistic image matching image 1's composition and image 2's finishes. Render views 1 and 2 first.
+Views 3, 4 and 5 have no photo base: their 底图 is a 3D layout reference in `03_design/layout_refs/` (captured from design.html's 效果图视角3/4/5). For these, call the image tool with the 3D reference **first** (camera and positions) and this design's view 1 or 2 render **second** (finishes), and ask it to *create* a photorealistic image matching image 1's composition and image 2's finishes. Render views 1 and 2 first.
 
 Base images in §4 are already-confirmed layouts. Prefer them over the raw photos in `01_current_photos/`, which need much larger edits and often break the layout.
 
 ### Layout rules confirmed with the user (check every render against these)
 - **View 1 餐厅看厨房**: the white-trimmed hallway doorway is at the far left, directly next to the black fridge, with no wall between them. The glass-pane wood door is at the back of the right wall. There is **no window** on the kitchen part of the right wall.
-- **View 2 厨房入口看餐厅及楼梯**: **no kitchen flush-mount ceiling light** (it is above and behind the camera). The only ceiling fixtures are the island pendants and the dining recessed lights.
+- **View 2 厨房入口看餐厅及楼梯**: **no flush-mount ceiling light**. The ceiling fixtures are the island pendants and the dining recessed lights, plus at most one kitchen recessed light near the top edge.
   - The black fridge is at the right edge, with the hallway doorway right next to it.
   - Through the doorway, the stained-wood basement door is on the hallway's **left** wall, perpendicular to the doorway. The hallway runs away to the right, perpendicular to the kitchen wall.
   - The staircase is tucked behind the right wall line, with its balusters flush with the wainscoted wall, rising toward the camera. The front door is at the foot of the stairs, facing straight up them.
   - The bay window should look angled, not flat.
 - **View 3 中央看餐厅**: the island is behind the camera, so it isn't visible. The bay window is centered. The right-wall window with blinds is on the left of the frame. On the right, from the frame edge toward the front: the end of the solid wainscoted wall; then the open railing section (handrail on balusters along the wall line, sloping down toward the front; the stairs are outside the dining room, behind the wall line, and do not project into it); a newel post at the bottom; about 3 ft of entry landing; then the front door in the front-wall plane, just right of the dining room's front-right corner, centered on the stairs and seen almost face-on. Pass the 3D reference, this view's previous render (finishes) and view 2's render (stair and door style) as images 1–3. The only ceiling lights are the dining recessed lights.
 - **View 4 中央看岛台**: the island is centered with its seating side and stools facing the camera, and the pendants are above it. On the left, the fridge stands directly against the doorway casing. On the right is the glass door, and there's no window on the kitchen part of that wall. Two dining-chair backs may show at the bottom edge.
+- **View 5 原墙线右侧看厨房**: an oblique view from the old wall line about 1 ft from the right wall, looking toward the back-left corner, with the ceiling filling the top third. The image tool tends to re-center it into a straight-on view like view 4, so pass only the 3D reference and one finishes reference (view 4), and say "keep image 1's oblique camera, do not re-center". Left: hallway doorway right next to the black fridge, then range and hood, corner, sink window, pantry. Right edge: the glass door, seen at a steep angle. The ceiling has exactly the kitchen recessed lights shown in the 3D reference (no flush-mount light), and under-cabinet light strips glow under the upper cabinets. If the light count or positions are off, do a corrective edit with the 3D reference as image 2.
+- **Kitchen lights (designs from 2026-12-22 on)**: 4 kitchen recessed lights (over the sink, between the window and the pantry, in front of the range, over the aisle in front of the fridge) and under-cabinet lights; no flush-mount light. Older designs' renders still show the flush-mount light.
 - **Everywhere**:
   - The ceiling is flat with no beam or soffit at the old wall line.
   - The fridge is **black**, not stainless.
@@ -57,7 +59,7 @@ Add or update the entry for this folder in `03_design/designs.js`, at the top of
 { id: '<folder>', name: '<name>', status: 'wip', label: '进行中 <name>：<short summary of §2>', folder: '<folder>',
   spec: '<folder>/design_spec.md', desc: '<one-sentence Chinese summary of §2>',
   settings: { style, wc, up, floor, island, icol, itop, dl, pend, pfin, hw, /* plus the size keys for the chosen island, see below */ },
-  images: [['render_1_dining_to_kitchen.png','1 餐厅看厨房'], ['render_2_kitchen_to_dining_stairs.png','2 厨房入口看餐厅及楼梯'], ['render_3_center_to_dining.png','3 中央看餐厅'], ['render_4_center_to_island.png','4 中央看岛台']] }   // only the views listed in §4
+  images: [['render_1_dining_to_kitchen.png','1 餐厅看厨房'], ['render_2_kitchen_to_dining_stairs.png','2 厨房入口看餐厅及楼梯'], ['render_3_center_to_dining.png','3 中央看餐厅'], ['render_4_center_to_island.png','4 中央看岛台'], ['render_5_oldwall_right_to_kitchen.png','5 原墙线右侧看厨房']] }   // only the views listed in §4
 ```
 Map the §2 Chinese labels to `settings` keys using the constants in `03_design/design.html`:
 - `STYLES`, `COLORS` (墙裙), `UPS` (上半墙), `FLOORS`, `ISL`, `ICOL` (岛台柜体; "（同墙裙）" means `wc`), `ITOP` (岛台台面), `DL`, `PEND`, `PFIN` (岛台吊灯 color, default `glass`), `HW` (岛台五金, default `nickel`).
